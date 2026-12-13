@@ -32,7 +32,6 @@ public class PatientController {
     //Modifier patient 
     public void modifierPatient(String cin, Patient nouvellesInfos) {
         try {
-            // On suppose que votre PatientService possède une méthode modifier()
             patientService.modifier(cin, nouvellesInfos); 
             System.out.println("Les informations du patient ont été mises à jour !");
         } catch (Exception e) {
@@ -42,7 +41,15 @@ public class PatientController {
 
     // ensuite on va traiter supprimerPatient 
     public void supprimerPatient(String CIN){
+        if (CIN == null) {
+            System.out.println("Erreur : aucun patient sélectionné.");
+            return;
+        }
         try{
+            if (patientService.rechercher(CIN) == null) {
+                System.out.println("Erreur : aucun patient sélectionné.");
+                return;
+            }
             patientService.supprimer(CIN);
             System.out.println("le patient avec un CIN = "+CIN+" a été supprimer du systéme .");
         }catch(EntiteIntrouvableException e){
@@ -52,16 +59,20 @@ public class PatientController {
 
     //afficher un patient 
     public void chercherPatient(String CIN){
-        Patient patient = patientService.rechercher(CIN);
+        try{
+            Patient patient = patientService.rechercher(CIN);
 
-        if (patient==null){
-            System.out.println("le patient avec CIN = "+CIN+" n'existe pas dans le systéme .");
-        }else{
-            System.out.println("***** les informations du patient *****");
-            System.out.println("l'identifiant : CIN = "+CIN);
-            System.out.println("le nom est "+patient.getNom()+" et le prenom "+patient.getPrenom());
-            System.out.println("N° de téléphone  : " + patient.getTelephone());
-            System.out.println("****************************************\n");
+            if (patient==null){
+                System.out.println("le patient avec CIN = "+CIN+" n'existe pas dans le systéme .");
+            }else{
+                System.out.println("***** les informations du patient *****");
+                System.out.println("l'identifiant : CIN = "+CIN);
+                System.out.println("le nom est "+patient.getNom()+" et le prenom "+patient.getPrenom());
+                System.out.println("N° de téléphone  : " + patient.getTelephone());
+                System.out.println("****************************************\n");
+            }
+        }catch(EntiteIntrouvableException e){
+            System.out.println("Erreur : le patient avec CIN = "+CIN+" n'existe pas dans le systéme .");
         }
     }
 

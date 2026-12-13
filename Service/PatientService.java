@@ -36,7 +36,7 @@ public class PatientService implements CRUDService<Patient> {
             throw new ValidationException("le CIN est obligatoire ");
 
         }
-        if(rechercher(patient.getCIN_Matricule())!=null){
+        if(patientDao.findById(patient.getCIN_Matricule())!=null){
             throw new ConflitException("le CIN du patient existe deja");
 
         }
@@ -61,9 +61,12 @@ public class PatientService implements CRUDService<Patient> {
         }
     }
     @Override
-    public Patient rechercher(String cin){
-        return patientDao.findById(cin);
-
+    public Patient rechercher(String cin) throws EntiteIntrouvableException {
+        Patient patient = patientDao.findById(cin);
+        if (patient == null) {
+            throw new EntiteIntrouvableException("le patient avec CIN = " + cin + " n'existe pas dans le système.");
+        }
+        return patient;
     }
     @Override
     public List<Patient> lister() {
