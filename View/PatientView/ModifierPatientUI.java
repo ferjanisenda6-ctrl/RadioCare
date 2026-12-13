@@ -66,12 +66,12 @@ public class ModifierPatientUI{
             controller.modifierPatient(cinAModifier, updPatient);
 
         } catch (DateTimeParseException e) {
-            System.out.println("❌ Erreur : Format de date incorrect (utilisez JJ/MM/AAAA).");
+            System.out.println("Erreur : Format de date incorrect (utilisez JJ/MM/AAAA).");
         } catch (InputMismatchException e) {
-            System.out.println("❌ Erreur : Vous devez taper des chiffres pour l'assurance et le solde !");
-            clavier.nextLine(); // Nettoyage
+            System.out.println("Erreur : Vous devez taper des chiffres pour l'assurance et le solde !");
+            clavier.nextLine(); 
         } catch (Exception e) {
-            System.out.println("❌ Erreur : " + e.getMessage());
+            System.out.println("Erreur : " + e.getMessage());
         }
     }
 }
