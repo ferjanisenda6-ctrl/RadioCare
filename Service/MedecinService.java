@@ -41,19 +41,14 @@ public class MedecinService implements CRUDService<MedecinRadiologue>{
         
         validerMedecin(medecin);// on va verifier la validité du medecin qui est en parametre
 
-        MedecinRadiologue medecinRadiologue = medecinDao.findById(medecin.getID_Medecin());
-        // si le medecin n'eexiste pas
+        MedecinRadiologue medecinRadiologue = medecinDao.findById(id);
+        // si le medecin n'existe pas
         if (medecinRadiologue == null){
-            throw new EntiteIntrouvableException("le médecin est introuvable : " + medecin.getID_Medecin());
+            throw new EntiteIntrouvableException("le médecin est introuvable : " +id);
         }
-
-        List<MedecinRadiologue> medecins =medecinDao.findAll();//liste de tous les medecins
-        
-        for (MedecinRadiologue m : medecins) {
-            if(m.getID_Medecin().equals(medecin.getID_Medecin())==false)
-                throw new ValidationException("Il existe un médecin qui porte le meme ID");
-        }
-        medecinDao.update(medecin);
+        //on garde le mm id
+        medecin.setID_Medecin(id);
+         medecinDao.update(medecin);
 
     }
 
