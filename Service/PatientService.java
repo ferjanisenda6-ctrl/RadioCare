@@ -44,9 +44,13 @@ public class PatientService implements CRUDService<Patient> {
         
     }
     @Override
-    public void modifier(String CIN ,Patient patient) throws EntiteIntrouvableException {
+    public void modifier(String CIN ,Patient patient) throws EntiteIntrouvableException, ValidationException {
+        if(patient==null || patient.getCIN_Matricule()==null || patient.getCIN_Matricule().isEmpty() ){
+            throw new ValidationException("le CIN est obligatoire ");
+
+        }
         if(rechercher(patient.getCIN_Matricule())==null){
-            throw new EntiteIntrouvableException("le patient de cin "+patient.getCIN_Matricule()+" est intouvable");
+            throw new EntiteIntrouvableException("le patient de cin "+CIN+" est intouvable");
         }
         patientDao.update(patient);
 
@@ -54,7 +58,10 @@ public class PatientService implements CRUDService<Patient> {
 
     
     @Override
-    public void supprimer(String cin) throws EntiteIntrouvableException {
+    public void supprimer(String cin) throws EntiteIntrouvableException, ValidationException {
+        if(cin==null || cin.isEmpty()){
+            throw new ValidationException("le CIN est obligatoire ");
+        }
         boolean supprime=patientDao.delete(cin);
         if(!supprime){
             throw new EntiteIntrouvableException("impossible de supprimer, patient "+cin+" est introuvable");

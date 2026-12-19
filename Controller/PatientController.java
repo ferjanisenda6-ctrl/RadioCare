@@ -54,6 +54,8 @@ public class PatientController {
             System.out.println("le patient avec un CIN = "+CIN+" a été supprimer du systéme .");
         }catch(EntiteIntrouvableException e){
             System.out.println("on ne peut pas supprimer le dossier du patient(CIN="+CIN+" )  : "+e.getMessage());
+        }catch (ValidationException e) {
+            System.out.println(e.getMessage());
         }
     }
 
