@@ -137,6 +137,6 @@ public class PatientService implements CRUDService<Patient> {
         return  new FichePatient(patient.getCIN_Matricule(),patient.getNom(),patient.getPrenom(),patient.getTelephone(),nbRdv,nbfacture,totalFacture,totalAssurence,totalPatient,totalPatient-montantRegle,facturesPatients,patient.getHistoriqueExamensIDs());
 
     }
-    
+    //code terminée 
 
 }

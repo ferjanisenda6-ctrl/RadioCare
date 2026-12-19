@@ -11,6 +11,7 @@ public class RendezVous {
     private String Id_Patient;
     private String ID_Medecin,ID_manip,Id_Salle,ID_Examen;
     private StatutRDV statut;
+    
 
     //default constructor
     public RendezVous() {
@@ -19,15 +20,15 @@ public class RendezVous {
     // Constructor
     public RendezVous(String iD_RDV, LocalDate date, LocalTime heureDebut, int dureeMinutes, String id_Patient,
             String iD_Medecin, String iD_manip, String id_Salle, String iD_Examen, StatutRDV statut) {
-        ID_RDV = iD_RDV;
-        Date = date;
-        HeureDebut = heureDebut;
-        DureeMinutes = dureeMinutes;
-        Id_Patient = id_Patient;
-        ID_Medecin = iD_Medecin;
-        ID_manip = iD_manip;
-        Id_Salle = id_Salle;
-        ID_Examen = iD_Examen;
+        this.ID_RDV = iD_RDV;
+        this.Date = date;
+        this.HeureDebut = heureDebut;
+        this.DureeMinutes = dureeMinutes;
+        this.Id_Patient = id_Patient;
+        this.ID_Medecin = iD_Medecin;
+        this.ID_manip = iD_manip;
+        this.Id_Salle = id_Salle;
+        this.ID_Examen = iD_Examen;
         this.statut = statut;
     }
 

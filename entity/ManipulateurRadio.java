@@ -11,12 +11,13 @@ public class ManipulateurRadio {
     private Habilitations habilitations;
     private double TarifHoraire;
     private boolean StatutDispo;
+    private int nbGardesMois;
 
     public ManipulateurRadio(){} //construteur vide : pour JSON
 
     
     public ManipulateurRadio(String iD_manip, int cIN, String nom, String prenom, Habilitations habilitations,
-            double tarifHoraire, boolean statutDispo) {
+            double tarifHoraire, boolean statutDispo,int nbGardesMois) {
         ID_manip = iD_manip;
         CIN = cIN;
         this.nom = nom;
@@ -24,6 +25,7 @@ public class ManipulateurRadio {
         this.habilitations = habilitations;
         TarifHoraire = tarifHoraire;
         StatutDispo = statutDispo;
+        this.nbGardesMois = nbGardesMois;
     }//constructeur paramétré pour le code
 
 
@@ -70,7 +72,9 @@ public class ManipulateurRadio {
     public void setStatutDispo(boolean statutDispo) {
         StatutDispo = statutDispo;
     }
-
+    public int getNbGardesMois() {
+        return nbGardesMois;
+    }
     // Override toString method for better representation
     @Override
     public String toString() {
@@ -78,8 +82,8 @@ public class ManipulateurRadio {
                 + ", habilitations=" + habilitations + ", TarifHoraire=" + TarifHoraire + ", StatutDispo=" + StatutDispo
                 + ", getID_manip()=" + getID_manip() + ", getCIN()=" + getCIN() + ", getNom()=" + getNom()
                 + ", getPrenom()=" + getPrenom() + ", getHabilitations()=" + getHabilitations() + ", getTarifHoraire()="
-                + getTarifHoraire() + ", isStatutDispo()=" + isStatutDispo() + ", getClass()=" + getClass()
-                + ", hashCode()=" + hashCode() + ", toString()=" + super.toString() + "]";
+                + getTarifHoraire() + ", isStatutDispo()=" + isStatutDispo() + ", getNbGardesMois()=" + getNbGardesMois()
+                + "]";
     }
   
     // Override equals and hashCode methods for proper comparison and hashing

@@ -10,18 +10,20 @@ public class Examen {
     private Libelle libelle;
     private int DureeEstimeeMinutes;
     private double TarifHT;
+    
 
     // constructeur vide (utilisé pour la lecture du JSON)
     public Examen() {
 
     }
     // constructeur avec paramètres
-    public Examen(String idExamen, String codeActe, Libelle libelle, int dureeMinutes, double tarifHT) {
+    public Examen(String idExamen, String codeActe, Libelle libelle, int dureeMinutes, double tarifHT,double PrixExamen) {
         this.ID_Examen = idExamen;
         this.CodeActe = codeActe;
         this.libelle = libelle;
         this.DureeEstimeeMinutes = dureeMinutes;
         this.TarifHT = tarifHT;
+        
     }
 
     // Getters and Setters
