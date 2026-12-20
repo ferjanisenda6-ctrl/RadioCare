@@ -65,9 +65,30 @@ public class Examenservice implements CRUDService<Examen> {
         return examenDao.findAll();
     }
 
-    public double tarifExamen(String idExamen)  {
-        
-        return 0.0;
+    public void tarifExamen(String idExamen, double nouveauTarif) throws EntiteIntrouvableException, ValidationException {
+        Examen examen = rechercher(idExamen);
+        if (examen == null) {
+            throw new EntiteIntrouvableException("L'examen avec l'ID " + idExamen + " est introuvable.");
+        }
+        if (nouveauTarif < 0) {
+            throw new ValidationException("Le tarif ne peut pas être négatif.");
+        }else{
+            examen.setTarifHT(nouveauTarif);
+            examenDao.update(examen);
+        }
+    }
+
+    public void dureeExamen(String idExamen, int nouvelleDuree) throws EntiteIntrouvableException, ValidationException {
+        Examen examen = rechercher(idExamen);
+        if (examen == null) {
+            throw new EntiteIntrouvableException("L'examen avec l'ID " + idExamen + " est introuvable.");
+        }
+        if (nouvelleDuree <= 0) {
+            throw new ValidationException("La durée doit être supérieure à zéro.");
+        }else{
+            examen.setDureeMinutes(nouvelleDuree);
+            examenDao.update(examen);
+        }
     }
 }
 
