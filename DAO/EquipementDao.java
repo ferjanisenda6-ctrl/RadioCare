@@ -94,17 +94,6 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
         }
         return result;  
     }
-
-    public List<EquipementImagerie> findByStatus(String status){
-        if(status==null)
-            return null;
-        List<EquipementImagerie> result = new ArrayList<>();
-        for(EquipementImagerie E:lireFichier()){
-            if(status.equals(E.getStatus().toString()))
-                result.add(E);
-        }
-        return result;
-    }
      //********************* */
     public boolean existsById(String id){
         return findById(id)!=null;
