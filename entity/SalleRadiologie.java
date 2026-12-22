@@ -7,7 +7,7 @@ public class SalleRadiologie {
     private String nom;
     private int NumeroEtage;
     private Type TypeSalle;
-    private String EquipementAttribueID;
+    private String IDEquipementAttribue;
     private String NormeBlindagePlomb;
     private boolean StatutDispo;
     // Constructor
