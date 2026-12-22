@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class FactureDao {
+public class FactureDao implements GenericDao<FactureMedicale> {
     private final Path fichier=Paths.get("Data/Facture.json");
     private final Gson gson=GsonUtil.creerGson();
     public FactureDao(){

@@ -21,7 +21,7 @@ import java.util.List;
 
 
 
-public class PatientDao {
+public class PatientDao implements GenericDao<Patient> {
     private final Path fichier=Paths.get("Data/patient.json");//le chemin du fichier json
     private final Gson gson=GsonUtil.creerGson(); //on va creer un json personalisee
     

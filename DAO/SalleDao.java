@@ -19,7 +19,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class SalleDao {
+public class SalleDao implements GenericDao<SalleRadiologie> {
 
     private final Path fichier =Paths.get( "data/salle.json"); // le chemin du fichier JSON
     private final Gson gson = GsonUtil.creerGson(); // on va créer un JSON personnalisé

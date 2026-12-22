@@ -20,7 +20,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class MedecinDao {
+public class MedecinDao implements GenericDao<MedecinRadiologue> {
 
     private final Path fichier = Paths.get("data/medecin.json");//le chemin du fichier json
     private final Gson gson = GsonUtil.creerGson();//on va creer un json personalisee

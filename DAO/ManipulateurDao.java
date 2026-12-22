@@ -22,7 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class ManipulateurDao {
+public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
     
     private final Path fichier = Paths.get("data/manipulateur.json");//le chemin du fichier json
     private final Gson gson = GsonUtil.creerGson();//on va creer un json personalisee   

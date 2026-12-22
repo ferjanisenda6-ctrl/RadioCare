@@ -15,7 +15,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class PaiementDao {
+public class PaiementDao implements GenericDao<Paiement> {
     private final Path fichier=Paths.get("Data/Paiement.json");
     private final Gson gson=GsonUtil.creerGson();
 

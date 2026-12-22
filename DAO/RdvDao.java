@@ -17,7 +17,7 @@ import java.util.List;
 
 
 
-public class RdvDao {
+public class RdvDao implements GenericDao<RendezVous> {
     private final Path fichier=Paths.get("Data/Rdv.json");
     private final Gson gson=GsonUtil.creerGson();
     public RdvDao(){

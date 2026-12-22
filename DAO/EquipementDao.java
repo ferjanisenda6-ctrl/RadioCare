@@ -16,7 +16,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class EquipementDao {
+public class EquipementDao implements GenericDao<EquipementImagerie> {
     private final Path Fichier=Paths.get("Data/equipement.json");
     private final Gson gson=GsonUtil.creerGson();
     public EquipementDao(){

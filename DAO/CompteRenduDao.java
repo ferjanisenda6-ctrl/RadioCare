@@ -17,7 +17,7 @@ import java.util.List;
 
 
 
-public class CompteRenduDao {
+public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
     private final Path fichier=Paths.get("Data/CompteRendu.json");
     private final Gson gson=GsonUtil.creerGson();
     public CompteRenduDao(){
