@@ -7,17 +7,19 @@ public class EquipementImagerie {
     private String ID_Equipement;
     private Type type;
     private String Marque;
-    private int Heurescumulees;
-    private StatutEquip status;
+    private double Heurescumulees;
+    private StatutEquip statut;
+    private double HeuresRestantesMaintenance;
 
 
     // Constructors
-    public EquipementImagerie(String iD_Equipement, Type type, String marque, int heurescumulees,StatutEquip status) {
+    public EquipementImagerie(String iD_Equipement, Type type, String marque, double heurescumulees,StatutEquip statut,double HeuresRestantesMaintenance) {
         ID_Equipement = iD_Equipement;
         this.type = type;
         Marque = marque;
         Heurescumulees = heurescumulees;
-        this.status = status;
+        this.statut = statut;
+        this.HeuresRestantesMaintenance=HeuresRestantesMaintenance;
     }
     //constructor vide pour la sérialisation JSON
     public EquipementImagerie() {
@@ -42,19 +44,26 @@ public class EquipementImagerie {
     public void setMarque(String marque) {
         Marque = marque;
     }
-    public int getHeurescumulees() {
+    public double getHeurescumulees() {
         return Heurescumulees;
     }
-    public void setHeurescumulees(int heurescumulees) {
+    public void setHeurescumulees(double heurescumulees) {
         Heurescumulees = heurescumulees;
     }
-    public StatutEquip getStatus() {
-        return status;
+    public StatutEquip getStatut() {
+        return statut;
     }
-    public void setStatus(StatutEquip status) {
-        this.status = status;
+    public void setStatut(StatutEquip statut) {
+        this.statut = statut;
     }
+    
 
+    public double getHeuresRestantesMaintenance() {
+        return HeuresRestantesMaintenance;
+    }
+    public void setHeuresRestantesMaintenance(double heuresRestantesMaintenance) {
+        HeuresRestantesMaintenance = heuresRestantesMaintenance;
+    }
     // Override equals and hashCode methods for proper comparison and hashing
     @Override
     public boolean equals(Object obj) {
@@ -69,10 +78,12 @@ public class EquipementImagerie {
         return ID_Equipement.hashCode();
     }
     // Override toString method for better representation 
-     @Override
+    @Override
     public String toString() {
-        return "EquipementImagerieEntity [ID_Iquipement=" + ID_Equipement + ", type=" + type + ", Marque=" + Marque
-                + ", Heurescumulees=" + Heurescumulees + ", status=" + status + "]";
+        return "EquipementImagerie [ID_Equipement=" + ID_Equipement + ", type=" + type + ", Marque=" + Marque
+                + ", Heurescumulees=" + Heurescumulees + ", statut=" + statut + ", HeuresRestantesMaintenance="
+                + HeuresRestantesMaintenance + "]";
     }
-
+    
+    
 }
