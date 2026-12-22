@@ -5,6 +5,7 @@ import com.google.gson.JsonSyntaxException;
 
 
 import Entity.SalleRadiologie;
+import Entity.enums.Type;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -19,7 +20,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class SalleDao {
+public class SalleDao implements GenericDao<SalleRadiologie> {
 
     private final Path fichier =Paths.get( "data/salle.json"); // le chemin du fichier JSON
     private final Gson gson = GsonUtil.creerGson(); // on va créer un JSON personnalisé
@@ -80,6 +81,60 @@ public class SalleDao {
             }
         }
         return null;
+    }
+    public List<SalleRadiologie> findByNom(String nom){
+        List<SalleRadiologie> resultats = new ArrayList<>();
+        if (nom== null){
+            return resultats;
+        }
+        for (SalleRadiologie m: lireFichier()){
+            if (nom.equals(m.getNom())){
+                resultats.add(m);
+            }
+        }
+        return resultats;
+    }
+    public List<SalleRadiologie> findByType(Type typeSalle){
+        List<SalleRadiologie> resultats = new ArrayList<>();
+        if (typeSalle== null){
+            return resultats;
+        }
+        for (SalleRadiologie m: lireFichier()){
+            if (typeSalle.equals(m.getTypeSalle())){
+                resultats.add(m);
+            }
+        }
+        return resultats;
+    }
+    public List<SalleRadiologie> findByNumeroEtage(int numeroEtage){
+        List<SalleRadiologie> resultats = new ArrayList<>();
+        for (SalleRadiologie m: lireFichier()){
+            if (numeroEtage == m.getNumeroEtage()){
+                resultats.add(m);
+            }
+        }
+        return resultats;
+    }
+    public List<SalleRadiologie> findByStatutDispo(boolean statutDispo){
+        List<SalleRadiologie> resultats = new ArrayList<>();
+        for (SalleRadiologie m: lireFichier()){
+            if (statutDispo == m.isStatutDispo()){
+                resultats.add(m);
+            }
+        }
+        return resultats;
+    }
+    public List<SalleRadiologie> findByIDEquipementAttribue(String idequipementAttribue){
+        List<SalleRadiologie> resultats = new ArrayList<>();
+        if (idequipementAttribue== null){
+            return resultats;
+        }
+        for (SalleRadiologie m: lireFichier()){
+            if (idequipementAttribue.equals(m.getIDEquipementAttribue())){
+                resultats.add(m);
+            }
+        }
+        return resultats;
     }
 
     public boolean existsById(String id){

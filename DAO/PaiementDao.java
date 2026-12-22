@@ -15,7 +15,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class PaiementDao {
+public class PaiementDao implements GenericDao<Paiement> {
     private final Path fichier=Paths.get("Data/Paiement.json");
     private final Gson gson=GsonUtil.creerGson();
 
@@ -61,6 +61,7 @@ public class PaiementDao {
     public List<Paiement>findAll(){
         return lireFichier();
     }
+    //les findBy ..
     public Paiement findById(String id){
         if(id==null)
             return null;
@@ -69,11 +70,41 @@ public class PaiementDao {
                 return paiement;
         }
         return null;
-
     }
+    public Paiement findByIdRdv(String idRdv){
+        if(idRdv==null)
+            return null;
+        FactureDao factureDao = new FactureDao();
+        for(Paiement paiement:lireFichier()){
+            int  numFacture=paiement.getNumFacture();
+            if(factureDao.findByNumFacture(numFacture).getID_RDV().equals(idRdv))
+                return paiement;
+        }
+        return null;
+    }
+    public Paiement findByNumFacture(int numFacture){
+        for(Paiement paiement:lireFichier()){
+            if(numFacture==paiement.getNumFacture())
+                return paiement;
+        }
+        return null;
+    }
+    public Paiement findByIdPatient(String idPatient){
+        if(idPatient==null)
+            return null;
+        FactureDao factureDao = new FactureDao();
+        for(Paiement paiement:lireFichier()){
+            int  numFacture=paiement.getNumFacture();
+            if(factureDao.findByNumFacture(numFacture).getID_Patient().equals(idPatient))
+                return paiement;
+        }
+        return null;
+    }
+    //******* */
     public boolean existsById(String id){
         return findById(id)!=null;
     }
+
     public void save(Paiement paiement){
         List<Paiement> paiements=lireFichier();
         for(Paiement paiement2:paiements){
@@ -84,6 +115,7 @@ public class PaiementDao {
         paiements.add(paiement);
         ecrireFichier(paiements);
     }
+
     public void update(Paiement paiement){
         List<Paiement> paiements=lireFichier();
         for(int i=0;i<paiements.size();i++){
@@ -96,6 +128,7 @@ public class PaiementDao {
         throw new IllegalArgumentException("¨Rendez vous introuvable: "+paiement.getID_Paiement());
 
     }
+
     public boolean delete(String id){
         List<Paiement> paiements=lireFichier();
         boolean supprime =false;
@@ -115,11 +148,4 @@ public class PaiementDao {
     public long count(){
         return lireFichier().size();
     }
-
-
-
-    
-    
-
-
 }

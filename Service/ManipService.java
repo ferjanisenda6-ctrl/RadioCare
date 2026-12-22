@@ -51,7 +51,6 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
                 RDVactif=true;
                 break;
             }
-
         }
         if(RDVactif==true){
             throw new ValidationException("Impossible de supprimer le manipulateur radio car il a un rdv actif!");

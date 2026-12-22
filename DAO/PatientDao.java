@@ -21,7 +21,7 @@ import java.util.List;
 
 
 
-public class PatientDao {
+public class PatientDao implements GenericDao<Patient> {
     private final Path fichier=Paths.get("Data/patient.json");//le chemin du fichier json
     private final Gson gson=GsonUtil.creerGson(); //on va creer un json personalisee
     
@@ -75,6 +75,9 @@ public class PatientDao {
     public List<Patient>findAll(){
         return lireFichier();
     }
+
+    //methodes pour trouver un patient
+    @Override
     public Patient findById(String cin){
         if(cin==null)
             return null;
@@ -83,8 +86,46 @@ public class PatientDao {
                 return p;
         }
         return null;
-
     }
+
+    public Patient findBytelephone(String telephone){
+        if(telephone==null)
+            return null;
+        for(Patient p:lireFichier()){
+            if(telephone.equals(p.getTelephone()))
+                return p;
+        }
+        return null;
+    }
+    public Patient findByEmail(String email){
+        if(email==null)
+            return null;
+        for(Patient p:lireFichier()){
+            if(email.equals(p.getEmail()))
+                return p;
+        }
+        return null;
+    }
+    public Patient findByNumAssurance(int numAssurance){
+        for(Patient p:lireFichier()){
+            if(numAssurance==p.getNumAssurance())
+                return p;
+        }
+        return null;
+    }
+
+    public Patient findByContreIndication(String contreIndication){
+        if(contreIndication==null)
+            return null;
+        for(Patient p:lireFichier()){
+            if(contreIndication.equals(p.getContreIndication()))
+                return p;
+        }
+        return null;
+    }
+
+    //***************** */
+    @Override
     public boolean existsById(String cin){
         return findById(cin)!=null;
     }

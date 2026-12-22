@@ -19,13 +19,13 @@ public class MedecinRadiologue {
     // Parameterized constructor
     public MedecinRadiologue(String iD_Medecin, int cIN, String nom, String prenom, Specialite specialite,
             double tarifPourcentageActe, boolean dispoPlanning) {
-        ID_Medecin = iD_Medecin;
-        CIN = cIN;
+        this.ID_Medecin = iD_Medecin;
+        this.CIN = cIN;
         this.nom = nom;
         this.prenom = prenom;
         this.specialite = specialite;
-        TarifPourcentageActe = tarifPourcentageActe;
-        DispoPlanning = dispoPlanning;
+        this.TarifPourcentageActe = tarifPourcentageActe;
+        this.DispoPlanning = dispoPlanning;
     }
 
     // Getters and Setters
@@ -33,13 +33,13 @@ public class MedecinRadiologue {
         return ID_Medecin;
     }
     public void setID_Medecin(String iD_Medecin) {
-        ID_Medecin = iD_Medecin;
+        this.ID_Medecin = iD_Medecin;
     }
     public int getCIN() {
         return CIN;
     }
     public void setCIN(int cIN) {
-        CIN = cIN;
+        this.CIN = cIN;
     }
     public String getNom() {
         return nom;
@@ -63,13 +63,13 @@ public class MedecinRadiologue {
         return TarifPourcentageActe;
     }
     public void setTarifPourcentageActe(double tarifPourcentageActe) {
-        TarifPourcentageActe = tarifPourcentageActe;
+        this.TarifPourcentageActe = tarifPourcentageActe;
     }
     public boolean isDispoPlanning() {
         return DispoPlanning;
     }
     public void setDispoPlanning(boolean dispoPlanning) {
-        DispoPlanning = dispoPlanning;
+        this.DispoPlanning = dispoPlanning;
     }
 
     @Override

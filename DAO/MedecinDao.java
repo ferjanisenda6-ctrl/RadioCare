@@ -20,7 +20,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class MedecinDao {
+public class MedecinDao implements GenericDao<MedecinRadiologue> {
 
     private final Path fichier = Paths.get("data/medecin.json");//le chemin du fichier json
     private final Gson gson = GsonUtil.creerGson();//on va creer un json personalisee
@@ -76,7 +76,7 @@ public class MedecinDao {
     public List<MedecinRadiologue> findAll() {
         return lireFichier();
     }
-
+//méthodes pour trouver un médecin 
     public MedecinRadiologue findById(String id) {
         if (id == null) {
             return null;
@@ -87,6 +87,44 @@ public class MedecinDao {
             }
         }
         return null;
+    }
+
+    public MedecinRadiologue findByCIN(int cin) {
+        for (MedecinRadiologue m : lireFichier()) {
+            if (cin == m.getCIN()) {
+                return m;
+            }
+        }
+        return null;
+    }
+    public List<MedecinRadiologue> findBySpecialite(String specialite) {
+        List<MedecinRadiologue> result = new ArrayList<>();
+        for (MedecinRadiologue m : lireFichier()) {
+            if (specialite.equals(m.getSpecialite())) {
+                result.add(m);
+            }
+        }
+        return result;
+    }
+
+    public List<MedecinRadiologue> findByDisponibilite(boolean dispoPlanning) {
+        List<MedecinRadiologue> result = new ArrayList<>();
+        for (MedecinRadiologue m : lireFichier()) {
+            if (dispoPlanning == m.isDispoPlanning()) {
+                result.add(m);
+            }
+        }
+        return result;
+    }
+
+    public List<MedecinRadiologue> findByDispoPlanning(boolean dispoPlanning) {
+        List<MedecinRadiologue> result = new ArrayList<>();
+        for (MedecinRadiologue m : lireFichier()) {
+            if (dispoPlanning == m.isDispoPlanning()) {
+                result.add(m);
+            }
+        }
+        return result;
     }
 
     public boolean existsById(String id) {

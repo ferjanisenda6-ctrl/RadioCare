@@ -6,7 +6,7 @@ import com.google.gson.JsonSyntaxException;
 
 
 import Entity.ManipulateurRadio;
-
+import Entity.enums.Habilitations;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -22,7 +22,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class ManipulateurDao {
+public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
     
     private final Path fichier = Paths.get("data/manipulateur.json");//le chemin du fichier json
     private final Gson gson = GsonUtil.creerGson();//on va creer un json personalisee   
@@ -75,7 +75,7 @@ public class ManipulateurDao {
     public List<ManipulateurRadio> findAll() {
         return lireFichier();
     }
-
+// Methods to find a ManipulateurRadio 
     public ManipulateurRadio findById(String id){
         if (id== null){
             return null;
@@ -88,6 +88,42 @@ public class ManipulateurDao {
         return null;
     }
 
+    public ManipulateurRadio findByCIN(String cin){
+        if (cin== null){
+            return null;
+        }
+        for (ManipulateurRadio m: lireFichier()){
+            if (cin.equals(m.getCIN())){
+                return m;
+            }
+        }
+        return null;
+    }
+
+    public List<ManipulateurRadio> findByHabilitations(Habilitations habilitations){
+        if (habilitations== null){
+            return null;
+        }
+        List<ManipulateurRadio> result = new ArrayList<>();
+        for (ManipulateurRadio m: lireFichier()){
+            if (habilitations.equals(m.getHabilitations())){
+                result.add(m);
+            }
+        }
+        return result;
+        
+    }
+
+    public List<ManipulateurRadio> findByStatus(boolean status){
+        List<ManipulateurRadio> result = new ArrayList<>();
+        for (ManipulateurRadio m: lireFichier()){
+            if (status == m.isStatutDispo()){
+                result.add(m);
+            }
+        }
+        return result;
+    }
+//***********
     public boolean existsById(String id){
         return findById(id) != null;
     }

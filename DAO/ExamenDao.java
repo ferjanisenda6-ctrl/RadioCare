@@ -18,7 +18,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-public class ExamenDao {
+public class ExamenDao implements GenericDao<Examen> {
 
     private final Path fichier = Paths.get("data/examen.json");//le chemin du fichier json
     private final Gson gson = GsonUtil.creerGson();//on va creer un json personalisee
@@ -79,10 +79,27 @@ public class ExamenDao {
         return lireFichier();
     }
 
-    //Méthode pour récupérer un examen par son ID depuis le fichier Json
+    //Méthodes pour récupérer un examen 
     public Examen findById(String id){
         for(Examen examen : lireFichier()){
             if(examen.getId().equals(id)){
+                return examen;
+            }
+        }
+        return null;
+    }
+
+    public Examen findByCodeActe(String codeActe){
+        for(Examen examen : lireFichier()){
+            if(examen.getCodeActe().equals(codeActe)){
+                return examen;
+            }
+        }
+        return null;
+    }
+    public Examen findByLibelle(String libelle){
+        for(Examen examen : lireFichier()){
+            if(examen.getLibelle().equals(libelle)){
                 return examen;
             }
         }
