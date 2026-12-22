@@ -67,7 +67,7 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
     public void supprimer(String id) throws ValidationException, EntiteIntrouvableException {
         List<SalleRadiologie> salleRadiologies=salleDao.findAll();
         for(SalleRadiologie s:salleRadiologies){
-            if(s.getEquipementAttribueID()==id){
+            if(s.getIDEquipementAttribue()==id){
                 throw new ValidationException("Impossible de supprimer l'equipement car il est attribué à une salle!");
             }
 
@@ -175,7 +175,7 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
         List<RendezVous> rendezVousImpactes=new ArrayList<>();
         for(RendezVous rdv:rdvDao.findAll()){
             SalleRadiologie s=salleDao.findById(rdv.getId_Salle());
-            boolean memeEquipement=(s!=null)&&(id.equals(s.getEquipementAttribueID()));
+            boolean memeEquipement=(s!=null)&&(id.equals(s.getIDEquipementAttribue()));
             boolean equipFuturEtPlanifiee=(rdv.getStatut()==StatutRDV.PLANIFIEE)&&(rdv.getDate().isAfter(LocalDate.now()));
             if(memeEquipement && equipFuturEtPlanifiee){
                 rendezVousImpactes.add(rdv);
