@@ -12,7 +12,11 @@ import DAO.ExamenDao;
 
 
 public class Examenservice implements CRUDService<Examen> {
-    private ExamenDao examenDao = new ExamenDao();
+    private final ExamenDao examenDao;
+
+    public Examenservice(ExamenDao examenDao) {
+        this.examenDao = examenDao;
+    }
 
     @Override
     public void ajouter(Examen examen) throws ValidationException, ConflitException {

@@ -12,9 +12,14 @@ import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
 
 public class CompteRenduService {
-    private CompteRenduDao compteRenduDao = new CompteRenduDao();
-    private RdvDao rdvDao = new RdvDao();
-    
+    private final CompteRenduDao compteRenduDao;
+    private final RdvDao rdvDao;
+
+    public CompteRenduService(CompteRenduDao compteRenduDao, RdvDao rdvDao) {
+        this.compteRenduDao = compteRenduDao;
+        this.rdvDao = rdvDao;
+    }
+
     public CompteRenduMedical CompteRenduParRdv(String idRdv) throws EntiteIntrouvableException, ValidationException {
         CompteRenduMedical compteRendu = compteRenduDao.findByIdRdv(idRdv);
         validerCompteRendu(compteRendu);
