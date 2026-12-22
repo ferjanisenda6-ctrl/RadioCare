@@ -20,6 +20,7 @@ public class FactureService implements CRUDService<FactureMedicale> {
     private FactureDao factureDao = new FactureDao();
     private RdvDao rdvDao = new RdvDao();
     private ExamenDao examenDao = new ExamenDao();
+    
     @Override
     public void ajouter(FactureMedicale factureMedicale) throws EntiteIntrouvableException, ValidationException, ConflitException {
         validerFacture(factureMedicale);

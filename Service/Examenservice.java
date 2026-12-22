@@ -1,7 +1,7 @@
 package Service;
 
 import Entity.Examen;
-
+import Entity.RendezVous;
 import Service.ExceptionsServices.ConflitException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
@@ -9,13 +9,18 @@ import Service.ExceptionsServices.ValidationException;
 import java.util.List;
 
 import DAO.ExamenDao;
+import DAO.RdvDao;
+
 
 
 public class Examenservice implements CRUDService<Examen> {
     private final ExamenDao examenDao;
+    private final RdvDao rdvDao;
 
-    public Examenservice(ExamenDao examenDao) {
+    
+    public Examenservice(ExamenDao examenDao, RdvDao rdvDao) {
         this.examenDao = examenDao;
+        this.rdvDao = rdvDao;
     }
 
     @Override
@@ -38,10 +43,16 @@ public class Examenservice implements CRUDService<Examen> {
     @Override
     public void supprimer(String id) throws ValidationException, EntiteIntrouvableException {
         validerExamen(rechercher(id));
-        boolean supprime=examenDao.delete(id);
-        if(!supprime){
-            throw new EntiteIntrouvableException("l'examen avec l'ID "+id+" est introuvable");
-        } 
+        List<RendezVous> rendezVous = rdvDao.findAll();
+        for (RendezVous rdv : rendezVous) {
+            if(rdv.getID_Examen().equals(id) && rdv.getStatut() != Entity.enums.StatutRDV.ANNULE) {
+                throw new ValidationException("Impossible de supprimer l'examen car il est associé à un rendez-vous actif.");
+            }
+        }
+        boolean supprime = examenDao.delete(id);
+        if (!supprime) {
+            throw new EntiteIntrouvableException("l'examen avec l'ID " + id + " est introuvable");
+        }
     }
 
     @Override
