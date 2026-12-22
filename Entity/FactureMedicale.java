@@ -1,5 +1,5 @@
 package Entity;
-
+import static Entity.Constantes.taux_tva;
 import Entity.enums.StatutPaiement;
 
 public class FactureMedicale {
@@ -7,7 +7,6 @@ public class FactureMedicale {
     private String ID_Patient;
     private String ID_RDV;
     private double montantHT;
-    private final double TVA=19;
     private double montantTTC;
     private double PartAssurance;
     private double PartPatient;
@@ -19,7 +18,7 @@ public class FactureMedicale {
         this.ID_Patient = ID_Patient;
         this.ID_RDV = ID_RDV;
         this.montantHT = montantHT;
-        this.montantTTC = montantHT * (1 + TVA / 100);
+        this.montantTTC = montantHT * (1 + taux_tva);
         this.PartAssurance = PartAssurance;
         this.PartPatient = montantTTC - PartAssurance;
         this.statutPaiement = statutPaiement;

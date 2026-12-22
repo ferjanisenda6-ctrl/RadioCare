@@ -12,11 +12,15 @@ import DAO.ExamenDao;
 
 
 public class Examenservice implements CRUDService<Examen> {
-    private ExamenDao examenDao = new ExamenDao();
+    private final ExamenDao examenDao;
+
+    public Examenservice(ExamenDao examenDao) {
+        this.examenDao = examenDao;
+    }
 
     @Override
     public void ajouter(Examen examen) throws ValidationException, ConflitException {
-            validerExamen(examen);
+        validerExamen(examen);
         if(examenDao.findById(examen.getID_Examen())!=null){
             throw new ConflitException("l'ID de l'examen existe deja donc impossible d'ajouter un nouveau rendez-vous pour cet examen");
         }

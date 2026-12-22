@@ -64,18 +64,11 @@ public class FactureDao implements GenericDao<FactureMedicale> {
     public List<FactureMedicale> findAll(){
         return lireFichier();
     }
-    public FactureMedicale findById(String id){
-        if(id==null)
+    public FactureMedicale findById(String numFacture){
+        if(numFacture==null)
             return null;
         for(FactureMedicale facture:lireFichier()){
-            if(id.equals(facture.getID_RDV()))
-                return facture;
-        }
-        return null;
-    }
-    public FactureMedicale findByNumFacture(int numFacture){
-        for(FactureMedicale facture:lireFichier()){
-            if(numFacture==facture.getNumFacture())
+            if(numFacture.equals(String.valueOf(facture.getNumFacture())))
                 return facture;
         }
         return null;

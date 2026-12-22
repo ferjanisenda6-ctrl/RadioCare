@@ -77,7 +77,7 @@ public class PaiementDao implements GenericDao<Paiement> {
         FactureDao factureDao = new FactureDao();
         for(Paiement paiement:lireFichier()){
             int  numFacture=paiement.getNumFacture();
-            if(factureDao.findByNumFacture(numFacture).getID_RDV().equals(idRdv))
+            if(factureDao.findById(String.valueOf(numFacture)).getID_RDV().equals(idRdv))
                 return paiement;
         }
         return null;
@@ -95,7 +95,7 @@ public class PaiementDao implements GenericDao<Paiement> {
         FactureDao factureDao = new FactureDao();
         for(Paiement paiement:lireFichier()){
             int  numFacture=paiement.getNumFacture();
-            if(factureDao.findByNumFacture(numFacture).getID_Patient().equals(idPatient))
+            if(factureDao.findById(String.valueOf(numFacture)).getID_Patient().equals(idPatient))
                 return paiement;
         }
         return null;
