@@ -16,7 +16,7 @@ public class Examenservice implements CRUDService<Examen> {
 
     @Override
     public void ajouter(Examen examen) throws ValidationException, ConflitException {
-            validerExamen(examen);
+        validerExamen(examen);
         if(examenDao.findById(examen.getID_Examen())!=null){
             throw new ConflitException("l'ID de l'examen existe deja donc impossible d'ajouter un nouveau rendez-vous pour cet examen");
         }

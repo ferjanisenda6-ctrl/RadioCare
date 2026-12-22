@@ -10,6 +10,6 @@ public interface CRUDService<T>{
     void ajouter(T entite) throws ValidationException,ConflitException;
     void modifier(String id,T entite) throws EntiteIntrouvableException,ValidationException;
     void supprimer(String id) throws ValidationException,EntiteIntrouvableException;
-    T rechercher(String id) throws EntiteIntrouvableException;
+    T rechercher(String id) throws EntiteIntrouvableException, ValidationException;
     List<T> lister();
 }
