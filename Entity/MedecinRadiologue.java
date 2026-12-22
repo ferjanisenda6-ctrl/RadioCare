@@ -63,13 +63,13 @@ public class MedecinRadiologue {
         return TarifPourcentageActe;
     }
     public void setTarifPourcentageActe(double tarifPourcentageActe) {
-        TarifPourcentageActe = tarifPourcentageActe;
+        this.TarifPourcentageActe = tarifPourcentageActe;
     }
     public boolean isDispoPlanning() {
         return DispoPlanning;
     }
     public void setDispoPlanning(boolean dispoPlanning) {
-        DispoPlanning = dispoPlanning;
+        this.DispoPlanning = dispoPlanning;
     }
 
     @Override
