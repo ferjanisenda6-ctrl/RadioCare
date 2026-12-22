@@ -51,6 +51,7 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
                 RDVactif=true;
                 break;
             }
+
         }
         if(RDVactif==true){
             throw new ValidationException("Impossible de supprimer le manipulateur radio car il a un rdv actif!");
@@ -64,20 +65,23 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
     }
     @Override
     public ManipulateurRadio rechercher(String id) throws EntiteIntrouvableException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'rechercher'");
+        ManipulateurRadio m=manipulateurDao.findById(id);
+        if(m==null){
+            throw new EntiteIntrouvableException("le manipulateur radio ayant l'id "+id+" n'existe pas!");
+        }
+        return m;
+
     }
     @Override
     public List<ManipulateurRadio> lister() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'lister'");
+        return manipulateurDao.findAll();  
     }
     private void validerManipRadio(ManipulateurRadio manipulateurRadio)throws ValidationException{
         if(manipulateurRadio.getHabilitations()==null){
             throw new ValidationException("le manipulateurRadio doit avoir au moins une habilitation! ");
 
         }
-        if(manipulateurRadio.getTarifHoraire()==0){
+        if(manipulateurRadio.getTarifHoraire()<=0){
             throw new ValidationException("le tarif horaire doit etre strictement superieure à 0!");
         }
 
