@@ -19,23 +19,30 @@ import DAO.ExamenDao;
 
 import DAO.FactureDao;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 
 
 public class PatientService implements CRUDService<Patient> {
-    private PatientDao patientDao=new PatientDao();
-    private RdvDao rdvDao=new RdvDao();
-    private FactureDao factureDao=new FactureDao();
-    private PaiementDao paiementDao=new PaiementDao();
-    private ExamenDao examenDao=new ExamenDao();
+    private final PatientDao patientDao;
+    private final RdvDao rdvDao;
+    private final FactureDao factureDao;
+    private final PaiementDao paiementDao;
+    private final ExamenDao examenDao;
+    
+    public PatientService(PatientDao patientDao, RdvDao rdvDao, FactureDao factureDao, PaiementDao paiementDao,
+            ExamenDao examenDao) {
+        this.patientDao = patientDao;
+        this.rdvDao = rdvDao;
+        this.factureDao = factureDao;
+        this.paiementDao = paiementDao;
+        this.examenDao = examenDao;
+    }
     @Override
     public void ajouter(Patient patient) throws ValidationException,ConflitException {
-        if(patient==null || patient.getCIN_Matricule()==null || patient.getCIN_Matricule().isEmpty() ){
-            throw new ValidationException("le CIN est obligatoire ");
-
-        }
+        validerPatient(patient);
         if(patientDao.findById(patient.getCIN_Matricule())!=null){
             throw new ConflitException("le CIN du patient existe deja");
 
@@ -44,24 +51,19 @@ public class PatientService implements CRUDService<Patient> {
         
     }
     @Override
-    public void modifier(String CIN ,Patient patient) throws EntiteIntrouvableException, ValidationException {
-        if(patient==null || patient.getCIN_Matricule()==null || patient.getCIN_Matricule().isEmpty() ){
-            throw new ValidationException("le CIN est obligatoire ");
-
+    public void modifier(String CIN ,Patient patient) throws EntiteIntrouvableException,ValidationException {
+        validerPatient(patient);
+        if(rechercher(CIN)==null){
+            throw new EntiteIntrouvableException("le patient de cin "+CIN+"est intouvable");
         }
-        if(rechercher(patient.getCIN_Matricule())==null){
-            throw new EntiteIntrouvableException("le patient de cin "+CIN+" est intouvable");
-        }
+        patient.setCIN_Matricule(CIN);
         patientDao.update(patient);
 
     }
 
     
     @Override
-    public void supprimer(String cin) throws EntiteIntrouvableException, ValidationException {
-        if(cin==null || cin.isEmpty()){
-            throw new ValidationException("le CIN est obligatoire ");
-        }
+    public void supprimer(String cin) throws EntiteIntrouvableException {
         boolean supprime=patientDao.delete(cin);
         if(!supprime){
             throw new EntiteIntrouvableException("impossible de supprimer, patient "+cin+" est introuvable");
@@ -80,7 +82,30 @@ public class PatientService implements CRUDService<Patient> {
         return patientDao.findAll();
         
     }
+    private void validerPatient(Patient patient)throws ValidationException{
+        //1.on veut verifier que le cin doit etre  composé uniquement de 8 chiffres
+        if(patient==null || patient.getCIN_Matricule()==null || !patient.getCIN_Matricule().matches("\\d{8}") ){
+            throw new ValidationException("le CIN est obligatoire et doit etre compose de 8 chiffres!");
+        }
+        if(patient.getDateNaissance()==null || !patient.getDateNaissance().isBefore(LocalDate.now())){
+            throw new ValidationException("la date de naissance doit etre dans le passe!");
+        }
+        if(patient.getNom()==null || patient.getPrenom()==null){
+            throw new ValidationException("non et prenon doit etre non vides! ");
+        }
+        if(patient.getTelephone()==null || !patient.getTelephone().matches("\\d{8}")){
+            throw new ValidationException("le numero de telephone doit etre compose par 8 chiffres!");
 
+        }
+        if(patient.getEmail()==null || !patient.getEmail().contains("@")){
+            throw new ValidationException("l'email doit obligatoirement avoir le symbole @!");
+        }
+        if(patient.getSoldeCompte()<0){
+            throw new ValidationException("le solde du compte doit etre positif!");
+        }
+
+    }
+    
     //fonctionnalite complete F: Fiche complete du patient
     public FichePatient getficheComplete(String id) throws EntiteIntrouvableException{
         Patient patient=rechercher(id);
@@ -144,6 +169,6 @@ public class PatientService implements CRUDService<Patient> {
         return  new FichePatient(patient.getCIN_Matricule(),patient.getNom(),patient.getPrenom(),patient.getTelephone(),nbRdv,nbfacture,totalFacture,totalAssurence,totalPatient,totalPatient-montantRegle,facturesPatients,patient.getHistoriqueExamensIDs());
 
     }
-    //code terminée 
+    //code terminé
 
 }

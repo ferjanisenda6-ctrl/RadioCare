@@ -16,11 +16,17 @@ import Entity.MedecinRadiologue;
 
 
 public class RemunerationService  {
-    private MedecinDao medecinDao = new MedecinDao();
-    private RdvDao rdvDao = new RdvDao();
-    private ExamenDao examenDao = new ExamenDao();
-    private ManipulateurDao manipulationDao = new ManipulateurDao();
-    
+    private final MedecinDao medecinDao;
+    private final RdvDao rdvDao;
+    private final ExamenDao examenDao;
+    private final ManipulateurDao manipulationDao;
+
+    public RemunerationService(MedecinDao medecinDao, RdvDao rdvDao, ExamenDao examenDao, ManipulateurDao manipulationDao) {
+        this.medecinDao = medecinDao;
+        this.rdvDao = rdvDao;
+        this.examenDao = examenDao;
+        this.manipulationDao = manipulationDao;
+    }
 
 
     public double honorairesMedecin(String idMedecin) throws IllegalArgumentException {
