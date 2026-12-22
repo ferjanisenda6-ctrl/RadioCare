@@ -18,13 +18,13 @@ public class ManipulateurRadio {
     
     public ManipulateurRadio(String iD_manip, int cIN, String nom, String prenom, Habilitations habilitations,
             double tarifHoraire, boolean statutDispo,int nbGardesMois) {
-        ID_manip = iD_manip;
-        CIN = cIN;
+        this.ID_manip = iD_manip;
+        this.CIN = cIN;
         this.nom = nom;
         this.prenom = prenom;
         this.habilitations = habilitations;
-        TarifHoraire = tarifHoraire;
-        StatutDispo = statutDispo;
+        this.TarifHoraire = tarifHoraire;
+        this.StatutDispo = statutDispo;
         this.nbGardesMois = nbGardesMois;
     }//constructeur paramétré pour le code
 
@@ -34,13 +34,13 @@ public class ManipulateurRadio {
         return ID_manip;
     }
     public void setID_manip(String iD_manip) {
-        ID_manip = iD_manip;
+        this.ID_manip = iD_manip;
     }
     public int getCIN() {
         return CIN;
     }
     public void setCIN(int cIN) {
-        CIN = cIN;
+        this.CIN = cIN;
     }
     public String getNom() {
         return nom;
@@ -64,13 +64,13 @@ public class ManipulateurRadio {
         return TarifHoraire;
     }
     public void setTarifHoraire(double tarifHoraire) {
-        TarifHoraire = tarifHoraire;
+        this.TarifHoraire = tarifHoraire;
     }
     public boolean isStatutDispo() {
         return StatutDispo;
     }
     public void setStatutDispo(boolean statutDispo) {
-        StatutDispo = statutDispo;
+        this.StatutDispo = statutDispo;
     }
     public int getNbGardesMois() {
         return nbGardesMois;

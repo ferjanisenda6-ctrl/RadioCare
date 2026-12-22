@@ -13,10 +13,10 @@ public class EquipementImagerie {
 
     // Constructors
     public EquipementImagerie(String iD_Equipement, Type type, String marque, int heurescumulees,StatutEquip status) {
-        ID_Equipement = iD_Equipement;
+        this.ID_Equipement = iD_Equipement;
         this.type = type;
-        Marque = marque;
-        Heurescumulees = heurescumulees;
+        this.Marque = marque;
+        this.Heurescumulees = heurescumulees;
         this.status = status;
     }
     //constructor vide pour la sérialisation JSON
@@ -27,8 +27,8 @@ public class EquipementImagerie {
     public String getID_Equipement() {
         return ID_Equipement;
     }
-    public void setID_Iquipement(String iD_Equipement) {
-        ID_Equipement = iD_Equipement;
+    public void setID_Equipement(String iD_Equipement) {
+        this.ID_Equipement = iD_Equipement;
     }
     public Type getType() {
         return type;
@@ -40,13 +40,13 @@ public class EquipementImagerie {
         return Marque;
     }
     public void setMarque(String marque) {
-        Marque = marque;
+        this.Marque = marque;
     }
     public int getHeurescumulees() {
         return Heurescumulees;
     }
     public void setHeurescumulees(int heurescumulees) {
-        Heurescumulees = heurescumulees;
+        this.Heurescumulees = heurescumulees;
     }
     public StatutEquip getStatus() {
         return status;

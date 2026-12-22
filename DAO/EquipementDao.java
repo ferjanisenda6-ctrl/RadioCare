@@ -62,6 +62,7 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
     public List<EquipementImagerie>findAll(){
         return lireFichier();
     }
+    //les méthodes findById
     public EquipementImagerie findById(String id){
         if(id==null)
             return null;
@@ -70,8 +71,41 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
                 return E;
         }
         return null;
-
     }
+
+    public List<EquipementImagerie> findByMarque(String marque){
+        if(marque==null)
+            return null;
+        List<EquipementImagerie> result = new ArrayList<>();
+        for(EquipementImagerie E:lireFichier()){
+            if(marque.equals(E.getMarque()))
+                result.add(E);
+        }
+        return result;
+    }
+
+    public List<EquipementImagerie> findByType(String type){
+        if(type==null)
+            return null;
+        List<EquipementImagerie> result = new ArrayList<>();
+        for(EquipementImagerie E:lireFichier()){
+            if(type.equals(E.getType().toString()))
+                result.add(E);
+        }
+        return result;  
+    }
+
+    public List<EquipementImagerie> findByStatus(String status){
+        if(status==null)
+            return null;
+        List<EquipementImagerie> result = new ArrayList<>();
+        for(EquipementImagerie E:lireFichier()){
+            if(status.equals(E.getStatus().toString()))
+                result.add(E);
+        }
+        return result;
+    }
+     //********************* */
     public boolean existsById(String id){
         return findById(id)!=null;
     }

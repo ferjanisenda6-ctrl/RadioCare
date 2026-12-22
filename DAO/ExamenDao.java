@@ -79,10 +79,27 @@ public class ExamenDao implements GenericDao<Examen> {
         return lireFichier();
     }
 
-    //Méthode pour récupérer un examen par son ID depuis le fichier Json
+    //Méthodes pour récupérer un examen 
     public Examen findById(String id){
         for(Examen examen : lireFichier()){
             if(examen.getId().equals(id)){
+                return examen;
+            }
+        }
+        return null;
+    }
+
+    public Examen findByCodeActe(String codeActe){
+        for(Examen examen : lireFichier()){
+            if(examen.getCodeActe().equals(codeActe)){
+                return examen;
+            }
+        }
+        return null;
+    }
+    public Examen findByLibelle(String libelle){
+        for(Examen examen : lireFichier()){
+            if(examen.getLibelle().equals(libelle)){
                 return examen;
             }
         }
