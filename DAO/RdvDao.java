@@ -73,8 +73,72 @@ public class RdvDao implements GenericDao<RendezVous> {
                 return Rdv;
         }
         return null;
-
     }
+    public RendezVous findByDate(String date){
+        if(date==null)
+            return null;
+        for(RendezVous Rdv:lireFichier()){
+            if(date.equals(Rdv.getDate()))
+                return Rdv;
+        }
+        return null;
+    }
+    public RendezVous findByIdExamen(String idExamen){
+        if(idExamen==null)
+            return null;
+        for(RendezVous Rdv:lireFichier()){
+            if(idExamen.equals(Rdv.getID_Examen()))
+                return Rdv;
+        }
+        return null;
+    }
+    public RendezVous findByIdPatient(String idPatient){
+        if(idPatient==null)
+            return null;
+        for(RendezVous Rdv:lireFichier()){
+            if(idPatient.equals(Rdv.getId_Patient()))
+                return Rdv;
+        }
+        return null;
+    }
+    public RendezVous findByIdMedecin(String idMedecin){
+        if(idMedecin==null)
+            return null;
+        for(RendezVous Rdv:lireFichier()){
+            if(idMedecin.equals(Rdv.getID_Medecin()))
+                return Rdv;
+        }
+        return null;
+    }
+    public RendezVous findByIdManip(String idManip){
+        if(idManip==null)
+            return null;
+        for(RendezVous Rdv:lireFichier()){
+            if(idManip.equals(Rdv.getID_manip()))
+                return Rdv;
+        }
+        return null;
+    }
+    public RendezVous findByIdSalle(String idSalle){
+        if(idSalle==null)
+            return null;
+        for(RendezVous Rdv:lireFichier()){
+            if(idSalle.equals(Rdv.getId_Salle()))
+                return Rdv;
+        }
+        return null;
+    }
+    public List<RendezVous> findByStatut(String statut){
+        List<RendezVous> resultats=new ArrayList<>();
+        if(statut==null)
+            return resultats;
+        for(RendezVous Rdv:lireFichier()){
+            if(statut.equals(Rdv.getStatut().toString()))
+                resultats.add(Rdv);
+        }
+        return resultats;
+    }
+
 
     public boolean existsById(String id){
         return findById(id)!=null;
