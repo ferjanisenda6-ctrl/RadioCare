@@ -92,6 +92,8 @@ public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
         }
         return null;
     }
+    
+    /*** */
     public boolean existsById(String id){
         return findById(id)!=null;
     }

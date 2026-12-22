@@ -72,8 +72,34 @@ public class FactureDao implements GenericDao<FactureMedicale> {
                 return facture;
         }
         return null;
-
     }
+    public FactureMedicale findByNumFacture(int numFacture){
+        for(FactureMedicale facture:lireFichier()){
+            if(numFacture==facture.getNumFacture())
+                return facture;
+        }
+        return null;
+    }
+    public FactureMedicale findByIdRdv(String idRdv){
+        if(idRdv==null)
+            return null;
+        for(FactureMedicale facture:lireFichier()){
+            if(idRdv.equals(facture.getID_RDV()))
+                return facture;
+        }
+        return null;
+    }
+    public FactureMedicale findByIdPatient(String idPatient){
+        if(idPatient==null)
+            return null;
+        for(FactureMedicale facture:lireFichier()){
+            if(idPatient.equals(facture.getID_Patient()))
+                return facture;
+        }
+        return null;
+    }
+    
+    //********** */ */
     public boolean existsById(String id){
         return findById(id)!=null;
     }

@@ -1,6 +1,6 @@
 package Service;
 
-import java.util.List;
+
 
 import DAO.CompteRenduDao;
 import DAO.RdvDao;
@@ -15,15 +15,10 @@ public class CompteRenduService {
     private CompteRenduDao compteRenduDao = new CompteRenduDao();
     private RdvDao rdvDao = new RdvDao();
     
-    public void CompteRenduParRdv(String idRdv) throws EntiteIntrouvableException, ValidationException {
-        List<CompteRenduMedical> compteRendus = compteRenduDao.findAll();
-        for (CompteRenduMedical compteRendu : compteRendus) {
-            if (compteRendu.getID_RDV().equals(idRdv)) {
-                validerCompteRendu(compteRendu);
-                System.out.println(compteRendu.toString());
-            }
-        }
-        throw new EntiteIntrouvableException("Le compte rendu médicale associée au rendez-vous est introuvable");
+    public CompteRenduMedical CompteRenduParRdv(String idRdv) throws EntiteIntrouvableException, ValidationException {
+        CompteRenduMedical compteRendu = compteRenduDao.findByIdRdv(idRdv);
+        validerCompteRendu(compteRendu);
+        return compteRendu;
     }
 
     public void validerCompteRendu(CompteRenduMedical compteRendu) throws ValidationException ,EntiteIntrouvableException {
