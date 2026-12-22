@@ -17,7 +17,7 @@ public class SalleRadiologie {
         this.nom = nom;
         NumeroEtage = numeroEtage;
         TypeSalle = typeSalle;
-        EquipementAttribueID = equipementAttribueID;
+        IDEquipementAttribue = equipementAttribueID;
         NormeBlindagePlomb = normeBlindagePlomb;
         StatutDispo = statutDispo;
     }
@@ -51,11 +51,11 @@ public class SalleRadiologie {
     public void setTypeSalle(Type typeSalle) {
         TypeSalle = typeSalle;
     }
-    public String getEquipementAttribueID() {
-        return EquipementAttribueID;
+    public String getIDEquipementAttribue() {
+        return IDEquipementAttribue;
     }
-    public void setEquipementAttribueID(String equipementAttribueID) {
-        EquipementAttribueID = equipementAttribueID;
+    public void setIDEquipementAttribue(String idequipementAttribue) {
+        IDEquipementAttribue = idequipementAttribue;
     }
     public String getNormeBlindagePlomb() {
         return NormeBlindagePlomb;
@@ -74,7 +74,7 @@ public class SalleRadiologie {
     @Override   
     public String toString() {
         return "SalleRadiologie [Id_Salle=" + Id_Salle + ", nom=" + nom + ", NumeroEtage=" + NumeroEtage
-                + ", TypeSalle=" + TypeSalle + ", EquipementAttribueID=" + EquipementAttribueID
+                + ", TypeSalle=" + TypeSalle + ", IDEquipementAttribue=" + IDEquipementAttribue
                 + ", NormeBlindagePlomb=" + NormeBlindagePlomb + ", StatutDispo=" + StatutDispo + "]";
     }
 
