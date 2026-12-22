@@ -1,6 +1,6 @@
 package DAO;
 import Entity.CompteRenduMedical;
-
+import Entity.RendezVous;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-
+import DAO.RdvDao;
 
 public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
     private final Path fichier=Paths.get("Data/CompteRendu.json");
@@ -71,7 +71,26 @@ public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
                 return CompteRendu;
         }
         return null;
-
+    }
+    public CompteRenduMedical findByIdRdv(String idRdv){
+        if(idRdv==null)
+            return null;
+        for(CompteRenduMedical CompteRendu:lireFichier()){
+            if(idRdv.equals(CompteRendu.getID_RDV()))
+                return CompteRendu;
+        }
+        return null;
+    }
+    public CompteRenduMedical findByIdPatient(String idPatient){
+        if(idPatient==null)
+            return null;
+        RdvDao rdvDao = new RdvDao();//j'ai utiliser une methode de RdvDao
+        for(CompteRenduMedical CompteRendu:lireFichier()){
+            RendezVous rdv=rdvDao.findById(CompteRendu.getID_RDV());
+            if(rdv!= null && rdv.getId_Patient().equals(idPatient))
+                return CompteRendu;
+        }
+        return null;
     }
     public boolean existsById(String id){
         return findById(id)!=null;
