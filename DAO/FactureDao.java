@@ -82,14 +82,15 @@ public class FactureDao implements GenericDao<FactureMedicale> {
         }
         return null;
     }
-    public FactureMedicale findByIdPatient(String idPatient){
+    public List<FactureMedicale> findByIdPatient(String idPatient){
         if(idPatient==null)
-            return null;
+            return new ArrayList<>();
+        List<FactureMedicale> facturesTrouvees = new ArrayList<>();
         for(FactureMedicale facture:lireFichier()){
             if(idPatient.equals(facture.getID_Patient()))
-                return facture;
+                facturesTrouvees.add(facture);
         }
-        return null;
+        return facturesTrouvees;
     }
     
     //********** */ */

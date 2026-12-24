@@ -15,47 +15,89 @@ import Entity.Examen;
 import DAO.PaiementDao;
 import DAO.PatientDao;
 import Entity.Patient;
+import Entity.enums.StatutPaiement;
+import Entity.Constantes;
 
-public class FactureService implements CRUDService<FactureMedicale> {
-    private FactureDao factureDao = new FactureDao();
-    private RdvDao rdvDao = new RdvDao();
-    private ExamenDao examenDao = new ExamenDao();
+public class FactureService {
+    private final FactureDao factureDao ;
+    private final RdvDao rdvDao ;
+    private final ExamenDao examenDao ;
+    private final PatientDao patientDao ;
     
-    @Override
-    public void ajouter(FactureMedicale factureMedicale) throws EntiteIntrouvableException, ValidationException, ConflitException {
-        validerFacture(factureMedicale);
-        if(factureDao.findById(String.valueOf(factureMedicale.getNumFacture()))!=null){
-            throw new ConflitException("Le numéro de facture existe déjà, impossible d'ajouter une nouvelle facture.");
-        }
+
+    public FactureService(FactureDao factureDao, RdvDao rdvDao, ExamenDao examenDao, PatientDao patientDao) {
+        this.factureDao = factureDao;
+        this.rdvDao = rdvDao;
+        this.examenDao = examenDao;
+        this.patientDao = patientDao;
     }
-    @Override
-    public void modifier(String id, FactureMedicale factureMedicale) throws EntiteIntrouvableException, ValidationException {
-        FactureMedicale facture = rechercher(id);
-        validerFacture(facture);
-        if (facture == null) {
-            throw new EntiteIntrouvableException("La facture avec l'ID " + id + " est introuvable.");
+
+    public FactureMedicale creerFacture(String idRdv) throws ValidationException, EntiteIntrouvableException, ConflitException {
+        //trouver le rendez-vous correspondant à l'ID fourni
+        RendezVous rdv = rdvDao.findById(idRdv);
+        if (rdv == null) {
+            throw new EntiteIntrouvableException("Le rendez-vous avec l'ID " + idRdv + " est introuvable.");
+        }  
+        if(rdv.getStatut().equals(StatutPaiement.REGLEE)){
+            throw new ConflitException("La facture pour le rendez-vous avec l'ID " + idRdv + " a déjà été payée.");
         }
-        factureDao.update(factureMedicale);
-    }
-    @Override
-    public void supprimer(String id) throws ValidationException, EntiteIntrouvableException {
-        FactureMedicale facture = rechercher(id);
-        validerFacture(facture);
-        boolean supprime = factureDao.delete(id);
-        if (!supprime) {
-            throw new EntiteIntrouvableException("La facture avec l'ID " + id + " est introuvable.");
+        for (FactureMedicale facture : factureDao.findAll()) {
+            if (facture.getID_RDV().equals(idRdv)) {
+                throw new ConflitException("Une facture existe déjà pour le rendez-vous avec l'ID " + idRdv + ".");
+            }
         }
-    }
-    @Override
-    public FactureMedicale rechercher(String id) throws EntiteIntrouvableException ,ValidationException {
-        FactureMedicale facture = factureDao.findById(id);
-        validerFacture(facture);
+        Examen examen = examenDao.findById(rdv.getID_Examen());
+        
+        if (examen == null) {
+            throw new EntiteIntrouvableException("L'examen avec l'ID " + rdv.getID_Examen() + " est introuvable.");
+        }
+        Patient patient = patientDao.findById(rdv.getId_Patient());
+        if (patient == null) {
+            throw new EntiteIntrouvableException("Le patient avec l'ID " + rdv.getId_Patient() + " est introuvable.");
+        }
+        double montantHT = examen.getTarifHT();
+        double montantTTC = montantHT * (1 + Constantes.taux_tva); // Ajout de la TVA de 19%
+
+        double partAssurance = 0;
+        if(patient.getNumAssurance()!=0 ){
+            partAssurance = montantTTC * Constantes.part_assurance; // 80% du montant TTC
+        }
+        double partPatient = montantTTC - partAssurance;
+        FactureMedicale facture = new FactureMedicale();
+        facture.setNumFacture(factureDao.findAll().size() + 1); // Génération d'un numéro de facture unique
+        facture.setID_RDV(idRdv);
+        facture.setID_Patient(rdv.getId_Patient());
+        facture.setMontantHT(montantHT);
+        facture.setMontantTTC(montantTTC);
+        facture.setPartAssurance(partAssurance);
+        facture.setPartPatient(partPatient);
+        facture.setStatutPaiement(StatutPaiement.EN_ATTENTE);
+        factureDao.save(facture);//sauvegarder 
+
+        patient.setSoldeCompte(patient.getSoldeCompte()-partPatient);
+
+        patientDao.update(patient);
         return facture;
     }
-    @Override
-    public List<FactureMedicale> lister() {
-        return factureDao.findAll();
+    
+
+    public FactureMedicale getFacturesPatient(String cin) throws EntiteIntrouvableException, ValidationException {
+        Patient patient = new PatientDao().findById(cin);
+        if (patient == null) {
+            throw new EntiteIntrouvableException("Le patient avec le CIN " + cin + " est introuvable.");
+        }
+        List<FactureMedicale> factures = factureDao.findByIdPatient(cin);
+        if (factures.isEmpty()) {
+            throw new EntiteIntrouvableException("Aucune facture trouvée pour le patient avec le CIN " + cin + ".");
+        }
+        return factures.get(0); // Retourne la première facture trouvée
     }
+
+
+   
+
+    
+
 
     public void validerFacture(FactureMedicale facture) throws ValidationException, EntiteIntrouvableException {
         if (facture == null) {
