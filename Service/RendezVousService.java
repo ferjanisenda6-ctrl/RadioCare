@@ -1,6 +1,5 @@
 package Service;
 
-import DAO.EquipementDao;
 import DAO.ExamenDao;
 import DAO.ManipulateurDao;
 import DAO.MedecinDao;
@@ -99,7 +98,7 @@ public class RendezVousService {
         rdv.setStatut(StatutRDV.REALISE);
         rdvDao.update(rdv);
 
-        EquipementDao equipementDao = new EquipementDao();
+        
         String idSalle = rdv.getId_Salle();
         Entity.SalleRadiologie salle = salleDao.findById(idSalle);
         if (salle != null && salle.getIDEquipementAttribue() != null) {

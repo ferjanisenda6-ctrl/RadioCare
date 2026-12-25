@@ -6,21 +6,20 @@ import Entity.FactureMedicale;
 import Entity.Paiement;
 
 import java.time.YearMonth;
-import java.util.ArrayList;
-import java.util.List;
+
 
 public class ComptabiliteService {
     private final FactureDao factureDao;
     private final PaiementDao paiementDao;
     private final RemunerationService remunerationService;
-    private final EquipementService equipementService;
+    
 
     public ComptabiliteService(FactureDao factureDao, PaiementDao paiementDao,
-            RemunerationService remunerationService, EquipementService equipementService) {
+            RemunerationService remunerationService) {
         this.factureDao = factureDao;
         this.paiementDao = paiementDao;
         this.remunerationService = remunerationService;
-        this.equipementService = equipementService;
+        
     }
 
     public String bilanMensuel(YearMonth mois) {
