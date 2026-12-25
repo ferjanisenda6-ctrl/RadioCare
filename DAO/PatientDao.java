@@ -71,7 +71,7 @@ public class PatientDao implements GenericDao<Patient> {
  
     }
     //LES METHODES CRUD:
-    
+    @Override
     public List<Patient>findAll(){
         return lireFichier();
     }
@@ -129,6 +129,7 @@ public class PatientDao implements GenericDao<Patient> {
     public boolean existsById(String cin){
         return findById(cin)!=null;
     }
+    @Override
     public void save(Patient patient){
         List<Patient> patients=lireFichier();
         for(Patient p: patients){
@@ -139,6 +140,7 @@ public class PatientDao implements GenericDao<Patient> {
         patients.add(patient);//si le patient n'existe pas on l'ajoute dans patients
         ecrireFichier(patients);//on reecrit le fichier patients
     }
+    @Override
     public void update(Patient patient){
         List<Patient> patients=lireFichier();
         for(int i=0;i<patients.size();i++){
@@ -151,6 +153,7 @@ public class PatientDao implements GenericDao<Patient> {
         throw new IllegalArgumentException("¨Patient introuvable pour mise a jour : "+patient.getCIN_Matricule());
 
     }
+    @Override
     public boolean delete(String id){
         List<Patient> patients=lireFichier();
         boolean supprime =false;

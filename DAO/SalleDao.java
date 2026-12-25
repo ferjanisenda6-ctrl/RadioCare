@@ -42,7 +42,7 @@ public class SalleDao implements GenericDao<SalleRadiologie> {
             throw new RuntimeException("Erreur lors de l'initialisation de " + fichier, e);
         }
     }
-
+    
     private List<SalleRadiologie> lireFichier(){
         try (Reader reader =Files.newBufferedReader(fichier, StandardCharsets.UTF_8)){
             SalleRadiologie[] tableau = gson.fromJson(reader,SalleRadiologie[].class);
@@ -66,11 +66,11 @@ public class SalleDao implements GenericDao<SalleRadiologie> {
             throw new RuntimeException("Erreur lors de l'écriture dans le fichier " + fichier, e);
         }
     }
-
+    @Override
     public List<SalleRadiologie> findAll() {
         return lireFichier();
     }
-
+    @Override
     public SalleRadiologie findById(String id){
         if (id== null){
             return null;
@@ -136,11 +136,11 @@ public class SalleDao implements GenericDao<SalleRadiologie> {
         }
         return resultats;
     }
-
+    @Override
     public boolean existsById(String id){
         return findById(id) != null;
     }
-
+    @Override
     public void save(SalleRadiologie salle){
         List<SalleRadiologie> listeSalle = lireFichier();
         for(SalleRadiologie m: listeSalle){
@@ -151,7 +151,7 @@ public class SalleDao implements GenericDao<SalleRadiologie> {
         listeSalle.add(salle);
         ecrireFichier(listeSalle);
     }
-
+    @Override
     public void update(SalleRadiologie salleRadiologie){
         List<SalleRadiologie> listeSalleRadiologies = lireFichier();
         for (int i = 0; i < listeSalleRadiologies.size(); i++){
@@ -164,7 +164,7 @@ public class SalleDao implements GenericDao<SalleRadiologie> {
         throw new RuntimeException("Salle radiologie avec l'ID " + salleRadiologie.getId_Salle() + " n'existe pas.");
     }
 
-
+    @Override
     public boolean delete(String id){
         List<SalleRadiologie> salleRadiologies=lireFichier();
         boolean supprime =false;

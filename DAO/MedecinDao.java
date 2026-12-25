@@ -71,12 +71,16 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
         }
     }
 
-    // Méthodes CRUD et autres opérations
+// Méthodes CRUD et autres opérations
 
+    @Override
     public List<MedecinRadiologue> findAll() {
         return lireFichier();
     }
-//méthodes pour trouver un médecin 
+
+    //méthodes pour trouver un médecin 
+
+    @Override
     public MedecinRadiologue findById(String id) {
         if (id == null) {
             return null;
@@ -127,10 +131,12 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
         return result;
     }
 
+    @Override
     public boolean existsById(String id) {
         return findById(id) != null;
     }
 
+    @Override
     public void save(MedecinRadiologue medecin) {
         List<MedecinRadiologue> medecins = lireFichier();
         for (MedecinRadiologue m : medecins) {
@@ -142,6 +148,7 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
         ecrireFichier(medecins);
     }
 
+    @Override
     public void update(MedecinRadiologue medecin) {
         List<MedecinRadiologue> medecins = lireFichier();
         for (int i = 0; i < medecins.size(); i++) {
@@ -153,7 +160,7 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
         }
         throw new IllegalArgumentException("Médecin introuvable pour mise à jour : " + medecin.getID_Medecin());
     }
-
+    @Override
     public boolean delete(String id){
         List<MedecinRadiologue> medecinRadiologues=lireFichier();
         boolean supprime =false;

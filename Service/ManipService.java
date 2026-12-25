@@ -25,6 +25,14 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
     @Override
     public void ajouter(ManipulateurRadio manipulateurRadio) throws ValidationException, ConflitException {
         validerManipRadio(manipulateurRadio);
+
+        // Verification du CIN pour eviter les doublons dans les manipulateurs.
+        for (ManipulateurRadio existing : manipulateurDao.findAll()) {
+            if (existing.getCIN() == manipulateurRadio.getCIN()) {
+                throw new ConflitException("Un manipulateur avec ce CIN existe déjà.");
+            }
+        }
+
         if(manipulateurDao.existsById(manipulateurRadio.getID_manip())){
             throw new ConflitException("le manipulateurRadio exsiste deja! ");
         }
@@ -47,7 +55,7 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
         List<RendezVous> rendezVous=rdvDao.findAll();//la liste des rendez vous
         boolean RDVactif=false;
         for(RendezVous R: rendezVous){
-            if(R.getID_Medecin().equals(id) && R.getStatut()!=StatutRDV.ANNULE){
+            if(R.getID_manip().equals(id) && R.getStatut()!=StatutRDV.ANNULE){
                 RDVactif=true;
                 break;
             }

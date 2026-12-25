@@ -61,10 +61,12 @@ public class RdvDao implements GenericDao<RendezVous> {
     }
     
      //LES METHODES CRUD:
+    
+    @Override
     public List<RendezVous>findAll(){
         return lireFichier();
     }
-
+    @Override
     public RendezVous findById(String id){
         if(id==null)
             return null;
@@ -139,11 +141,12 @@ public class RdvDao implements GenericDao<RendezVous> {
         return resultats;
     }
 
-
+    @Override
     public boolean existsById(String id){
         return findById(id)!=null;
     }
 
+    @Override
     public void save(RendezVous Rdv){
         List<RendezVous> Rdvs=lireFichier();
         for(RendezVous RDV:Rdvs){
@@ -155,6 +158,7 @@ public class RdvDao implements GenericDao<RendezVous> {
         ecrireFichier(Rdvs);
     }
 
+    @Override
     public void update(RendezVous Rdv){
         List<RendezVous> rdvs=lireFichier();
         for(int i=0;i<rdvs.size();i++){
@@ -166,7 +170,7 @@ public class RdvDao implements GenericDao<RendezVous> {
         }
         throw new IllegalArgumentException("¨Rendez vous introuvable: "+Rdv.getID_RDV());
     }
-
+    @Override
     public boolean delete(String id){
         List<RendezVous> rdvs=lireFichier();
         boolean supprime =false;

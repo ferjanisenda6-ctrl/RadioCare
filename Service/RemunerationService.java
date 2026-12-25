@@ -13,6 +13,7 @@ import Entity.Constantes;
 import Entity.Examen;
 import Entity.ManipulateurRadio;
 import Entity.MedecinRadiologue;
+import java.time.YearMonth;
 
 
 public class RemunerationService  {
@@ -80,5 +81,52 @@ public class RemunerationService  {
         return salaire;
     
 
+    }
+
+    public double honorairesMedecin(String idMedecin, YearMonth mois) throws IllegalArgumentException {
+        MedecinRadiologue medecin = medecinDao.findById(idMedecin);
+        if (medecin == null) throw new IllegalArgumentException("Médecin introuvable.");
+        double total = 0;
+        for (RendezVous rdv : rdvDao.findAll()) {
+            if (rdv.getID_Medecin().equals(idMedecin)
+                    && rdv.getStatut() == StatutRDV.REALISE
+                    && rdv.getDate() != null
+                    && YearMonth.from(rdv.getDate()).equals(mois)) {
+                Examen examen = examenDao.findById(rdv.getID_Examen());
+                if (examen != null) total += examen.getTarifHT() * medecin.getTarifPourcentageActe();
+            }
+        }
+        return total;
+    }
+
+    public double salaireManipulateur(String idManipulateur, YearMonth mois) throws IllegalArgumentException {
+        ManipulateurRadio manip = manipulationDao.findById(idManipulateur);
+        if (manip == null) throw new IllegalArgumentException("Manipulateur introuvable.");
+        double heures = 0;
+        for (RendezVous rdv : rdvDao.findAll()) {
+            if (rdv.getID_manip().equals(idManipulateur)
+                    && rdv.getStatut() == StatutRDV.REALISE
+                    && rdv.getDate() != null
+                    && YearMonth.from(rdv.getDate()).equals(mois)) {
+                heures += rdv.getDureeMinutes() / 60.0;
+            }
+        }
+        return heures * manip.getTarifHoraire() + manip.getNbGardesMois() * Constantes.prix_garde;
+    }
+
+    public double totalHonorairesMois(YearMonth mois) {
+        double total = 0;
+        for (MedecinRadiologue medecin : medecinDao.findAll()) {
+            total += honorairesMedecin(medecin.getID_Medecin(), mois);
+        }
+        return total;
+    }
+
+    public double totalSalairesMois(YearMonth mois) {
+        double total = 0;
+        for (ManipulateurRadio manip : manipulationDao.findAll()) {
+            total += salaireManipulateur(manip.getID_manip(), mois);
+        }
+        return total;
     }
 }

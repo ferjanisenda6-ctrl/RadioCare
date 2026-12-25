@@ -31,6 +31,13 @@ public class MedecinService implements CRUDService<MedecinRadiologue>{
     public void ajouter(MedecinRadiologue medecin) throws ValidationException{
         validerMedecin(medecin);// on va verifier la validité du medecin qui est en parametre
 
+        // Un même médecin ne doit pas etre ajouté deux fois avec le meme CIN.
+        for (MedecinRadiologue existing : medecinDao.findAll()) {
+            if (existing.getCIN() == medecin.getCIN()) {
+                throw new ValidationException("Un médecin avec ce CIN existe déjà.");
+            }
+        }
+
         if(medecinDao.existsById(medecin.getID_Medecin()))
             throw new ValidationException("le medecin associé à l'ID "+medecin.getID_Medecin()+" existe déjà .");
         medecinDao.save(medecin);
@@ -99,8 +106,8 @@ public class MedecinService implements CRUDService<MedecinRadiologue>{
             throw new ValidationException("Le nom et le prénom ne peuvent pas être vides.");
         if(m.getSpecialite() ==null)
             throw new ValidationException("le médecin doit avoir une spécialité");
-        if(m.getTarifPourcentageActe() <0 || m.getTarifPourcentageActe()>100)
-            throw new ValidationException("le pourcentage tarifaire doit etre entre 0 et 100 ");
+        if(m.getTarifPourcentageActe() <0 || m.getTarifPourcentageActe()>1)
+            throw new ValidationException("le pourcentage tarifaire doit etre entre 0 et 1 ");
 
     }
 

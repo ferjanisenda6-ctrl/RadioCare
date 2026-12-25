@@ -1,146 +1,127 @@
 package Service;
+
+import DAO.ExamenDao;
+import DAO.EquipementDao;
+import DAO.RdvDao;
+import DAO.SalleDao;
+import Entity.Examen;
+import Entity.EquipementImagerie;
+import Entity.RendezVous;
 import Entity.SalleRadiologie;
 import Entity.enums.StatutEquip;
 import Entity.enums.StatutRDV;
-import Entity.EquipementImagerie;
-import Entity.RendezVous;
-import Entity.Examen;
-
-import DAO.SalleDao;
-import DAO.EquipementDao;
-import DAO.ExamenDao;
-import DAO.RdvDao;
-
-import Service.ExceptionsServices.*;
-import Service.ExceptionsServices.ConflitException;
+import Entity.enums.Type;
 import Service.ExceptionsServices.EntiteIntrouvableException;
+import Service.ExceptionsServices.ValidationException;
 
-
-import java.time.*;
-import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
-public class SalleService implements CRUDService<SalleRadiologie>{
+public class SalleService implements CRUDService<SalleRadiologie> {
     private final SalleDao salleDao;
     private final EquipementDao equipementDao;
-    private final ExamenDao examenDao;
     private final RdvDao rdvDao;
+    private final ExamenDao examenDao;
 
-    public SalleService(SalleDao salleDao, EquipementDao equipementDao, ExamenDao examenDao, RdvDao rdvDao) {
+    public SalleService(SalleDao salleDao, EquipementDao equipementDao, RdvDao rdvDao, ExamenDao examenDao) {
         this.salleDao = salleDao;
         this.equipementDao = equipementDao;
-        this.examenDao = examenDao;
         this.rdvDao = rdvDao;
-    }
-    
-    public void validerSalle(SalleRadiologie salle)throws ValidationException,EntiteIntrouvableException{
-        if(salle==null){
-            throw new ValidationException("la salle ne peut pas etre nulle!");
-        }
-        if(salle.getNumeroEtage()<0){
-            throw new ValidationException("l'etage doit etre superieur ou egale a 0!");
-        }
-        String eqId=salle.getIDEquipementAttribue();
-        if(eqId!=null && !equipementDao.existsById(eqId)){
-            throw new EntiteIntrouvableException("l'equipement aynat l'id "+eqId+" est introuvable!");
-
-        }
-
+        this.examenDao = examenDao;
     }
 
     @Override
-    public void ajouter(SalleRadiologie salle) throws ValidationException,EntiteIntrouvableException, ConflitException {
+    public void ajouter(SalleRadiologie salle) throws ValidationException {
         validerSalle(salle);
-        if(salleDao.existsById(salle.getId_Salle())){
-            throw new ConflitException("la salle d'ID "+salle.getId_Salle()+" deja existe!");
+        if (salleDao.existsById(salle.getId_Salle())) {
+            throw new ValidationException("Une salle existe déjà avec cet ID.");
         }
         salleDao.save(salle);
-
     }
 
     @Override
     public void modifier(String id, SalleRadiologie salle) throws EntiteIntrouvableException, ValidationException {
         validerSalle(salle);
-        if(id==null || !salleDao.existsById(id)){
-            throw new EntiteIntrouvableException("la salle d'id "+id+" est introuvable!");
+        if (!salleDao.existsById(id)) {
+            throw new EntiteIntrouvableException("La salle est introuvable : " + id);
         }
         salle.setId_Salle(id);
         salleDao.update(salle);
-
     }
 
     @Override
     public void supprimer(String id) throws ValidationException, EntiteIntrouvableException {
-        List<RendezVous> rendezVous=rdvDao.findAll();
-        for(RendezVous rdv:rendezVous){
-            if(rdv.getId_Salle().equals(id) && rdv.getStatut()!=StatutRDV.ANNULE){
-                throw new ValidationException("on ne peut pas supprimer la salle parce qu'elle admet un rdv non annule!");
+        if (!salleDao.existsById(id)) {
+            throw new EntiteIntrouvableException("La salle est introuvable : " + id);
+        }
+        for (RendezVous rdv : rdvDao.findAll()) {
+            if (rdv.getId_Salle().equals(id) && rdv.getStatut() != StatutRDV.ANNULE) {
+                throw new ValidationException("Impossible de supprimer une salle utilisée par un rendez-vous.");
             }
         }
-        if(!salleDao.existsById(id)){
-            throw new EntiteIntrouvableException("la salle n'existe pas!");
-        }
         salleDao.delete(id);
-
-
-        
     }
 
     @Override
     public SalleRadiologie rechercher(String id) throws EntiteIntrouvableException {
-        SalleRadiologie salle=salleDao.findById(id);
-        if(salle==null){
-            throw new EntiteIntrouvableException("la salle "+id+" est introuvable!");
+        SalleRadiologie salle = salleDao.findById(id);
+        if (salle == null) {
+            throw new EntiteIntrouvableException("La salle est introuvable : " + id);
         }
         return salle;
-
     }
 
     @Override
     public List<SalleRadiologie> lister() {
         return salleDao.findAll();
     }
-    
-    //on verifie la disponibilite d'une salle fi date precise pour une duree bien precise
-    public boolean estDisponible(String id,LocalDate date ,LocalTime debut,int dureeMinutes) throws EntiteIntrouvableException{
-        if(id==null || !salleDao.existsById(id)){
-            throw new EntiteIntrouvableException("la salle est introuvable!");
-        }
-        SalleRadiologie s=salleDao.findById(id);
-        if(!s.isStatutDispo()){
-            return false;//la salle n'est pas disponible
-    
-        }
-        LocalTime fin=debut.plusMinutes(dureeMinutes);
-        //on doit verifie qu'aucun rendez-vous ne chevauche a cette datte durant cette duree
-        for(RendezVous rdv : rdvDao.findAll()){
-            if(id.equals(rdv.getId_Salle()) && rdv.getDate().equals(date) && rdv.getStatut()==StatutRDV.PLANIFIEE){
-                LocalTime finRdv=rdv.getHeureDebut().plusMinutes(rdv.getDureeMinutes());
-                boolean chevauchement=debut.isBefore(finRdv) && fin.isAfter(rdv.getHeureDebut());
-                if(chevauchement){
-                    return false;
-                }
 
+    public boolean estDisponible(String idSalle, LocalDate date, LocalTime heureDebut, int dureeMinutes,
+            String idRdvIgnore) {
+        SalleRadiologie salle = salleDao.findById(idSalle);
+        if (salle == null || !salle.isStatutDispo()) {
+            return false;
+        }
+        LocalTime fin = heureDebut.plusMinutes(dureeMinutes);
+        for (RendezVous rdv : rdvDao.findAll()) {
+            if (idRdvIgnore != null && idRdvIgnore.equals(rdv.getID_RDV())) continue;
+            if (rdv.getStatut() == StatutRDV.ANNULE || !rdv.getDate().equals(date)) continue;
+            if (rdv.getId_Salle().equals(idSalle)) {
+                LocalTime finRdv = rdv.getHeureDebut().plusMinutes(rdv.getDureeMinutes());
+                if (heureDebut.isBefore(finRdv) && rdv.getHeureDebut().isBefore(fin)) return false;
             }
-
         }
         return true;
-
-    }
-    public boolean estConforme(SalleRadiologie salle) throws EntiteIntrouvableException{
-        if(salle==null || salle.getId_Salle()==null || !salleDao.existsById(salle.getId_Salle())){
-            throw new EntiteIntrouvableException("la salle est introuvable!");
-        }
-        EquipementImagerie equipement=equipementDao.findById(salle.getIDEquipementAttribue());
-        if(equipement!=null  && equipement.getStatut()==StatutEquip.EN_SERVICE && salle.isNormeBlindagePlomb()){
-            return true;
-        }
-        return false;
-
     }
 
-    
-    
-    
+    public boolean estConforme(String idSalle, String idExamen) {
+        SalleRadiologie salle = salleDao.findById(idSalle);
+        Examen examen = examenDao.findById(idExamen);
+        if (salle == null || examen == null) return false;
 
+        EquipementImagerie equipement = equipementDao.findById(salle.getIDEquipementAttribue());
+        if (equipement == null || equipement.getStatut() != StatutEquip.EN_SERVICE) return false;
+
+        if (examen.getCodeActe() == null) return false;
+        String code = examen.getCodeActe().toUpperCase();
+        if (code.startsWith("IRM")) return equipement.getType() == Type.IRM;
+        if (code.startsWith("SCAN")) return equipement.getType() == Type.SCANNER_CT;
+        if (code.startsWith("RX")) return equipement.getType() == Type.TABLE_RX;
+        if (code.startsWith("ECHO")) return equipement.getType() == Type.ECHOGRAPHIE;
+        return true;
+    }
+
+    private void validerSalle(SalleRadiologie salle) throws ValidationException {
+        if (salle == null || salle.getId_Salle() == null || salle.getId_Salle().trim().isEmpty()) {
+            throw new ValidationException("L'identifiant de la salle est obligatoire.");
+        }
+        if (salle.getNumeroEtage() < 0) {
+            throw new ValidationException("Le numéro d'étage doit être positif ou égal à zéro.");
+        }
+        if (salle.getIDEquipementAttribue() != null && !salle.getIDEquipementAttribue().trim().isEmpty()
+                && !equipementDao.existsById(salle.getIDEquipementAttribue())) {
+            throw new ValidationException("L'équipement attribué à la salle n'existe pas.");
+        }
+    }
 }

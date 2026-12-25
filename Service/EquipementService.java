@@ -106,7 +106,7 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
         if(equipement==null){
             throw new EntiteIntrouvableException("l'equipement n'existe pas!");
         }
-        double heures=minutes/60;
+        double heures=minutes/60.0;
         equipement.setHeurescumulees(equipement.getHeurescumulees()+heures);
         double restantes =equipement.getHeuresRestantesMaintenance()-heures;
         if(restantes<=0){

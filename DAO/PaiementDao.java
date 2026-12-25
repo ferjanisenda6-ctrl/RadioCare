@@ -58,10 +58,14 @@ public class PaiementDao implements GenericDao<Paiement> {
         }
     }
     //LES METHODES CRUD:
+
+    @Override
     public List<Paiement>findAll(){
         return lireFichier();
     }
+    
     //les findBy ..
+    @Override
     public Paiement findById(String id){
         if(id==null)
             return null;
@@ -101,10 +105,11 @@ public class PaiementDao implements GenericDao<Paiement> {
         return null;
     }
     //******* */
+    @Override
     public boolean existsById(String id){
         return findById(id)!=null;
     }
-
+    @Override
     public void save(Paiement paiement){
         List<Paiement> paiements=lireFichier();
         for(Paiement paiement2:paiements){
@@ -115,7 +120,7 @@ public class PaiementDao implements GenericDao<Paiement> {
         paiements.add(paiement);
         ecrireFichier(paiements);
     }
-
+    @Override
     public void update(Paiement paiement){
         List<Paiement> paiements=lireFichier();
         for(int i=0;i<paiements.size();i++){
@@ -128,7 +133,7 @@ public class PaiementDao implements GenericDao<Paiement> {
         throw new IllegalArgumentException("¨Rendez vous introuvable: "+paiement.getID_Paiement());
 
     }
-
+    @Override
     public boolean delete(String id){
         List<Paiement> paiements=lireFichier();
         boolean supprime =false;

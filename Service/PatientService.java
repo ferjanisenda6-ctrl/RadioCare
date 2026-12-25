@@ -64,6 +64,11 @@ public class PatientService implements CRUDService<Patient> {
     
     @Override
     public void supprimer(String cin) throws EntiteIntrouvableException {
+        for (RendezVous rdv : rdvDao.findAll()) {
+            if (rdv.getId_Patient().equals(cin) && rdv.getStatut() != Entity.enums.StatutRDV.ANNULE) {
+                throw new EntiteIntrouvableException("Impossible de supprimer le patient : il possède un rendez-vous actif.");
+            }
+        }
         boolean supprime=patientDao.delete(cin);
         if(!supprime){
             throw new EntiteIntrouvableException("impossible de supprimer, patient "+cin+" est introuvable");
@@ -81,6 +86,13 @@ public class PatientService implements CRUDService<Patient> {
     public List<Patient> lister() {
         return patientDao.findAll();
         
+    }
+    public void ajusterSolde(String cin, double montant) throws EntiteIntrouvableException {
+        Patient patient = rechercher(cin);
+        double nouveauSolde = patient.getSoldeCompte() + montant;
+        if (nouveauSolde < 0) nouveauSolde = 0;
+        patient.setSoldeCompte(nouveauSolde);
+        patientDao.update(patient);
     }
     private void validerPatient(Patient patient)throws ValidationException{
         //1.on veut verifier que le cin doit etre  composé uniquement de 8 chiffres
@@ -144,7 +156,11 @@ public class PatientService implements CRUDService<Patient> {
         double montantRegle=0;
         List<Paiement> paiements=paiementDao.findAll();
         for(int i=0;i<paiements.size();i++){
-            montantRegle+=paiements.get(i).getMontantRecu();
+            Paiement paiement = paiements.get(i);
+            FactureMedicale facture = factureDao.findById(String.valueOf(paiement.getNumFacture()));
+            if (facture != null && facture.getID_Patient().equals(id)) {
+                montantRegle += paiement.getMontantRecu();
+            }
         }
 
         //nombre de redez vous du patient 

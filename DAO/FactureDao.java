@@ -123,7 +123,7 @@ public class FactureDao implements GenericDao<FactureMedicale> {
         List<FactureMedicale> factureMedicales=lireFichier();
         boolean supprime =false;
         for(int i=0;i<factureMedicales.size();i++){
-            if(factureMedicales.get(i).getID_RDV()==id){
+            if(String.valueOf(factureMedicales.get(i).getNumFacture()).equals(id)){
                 factureMedicales.remove(i);
                 supprime=true;
                 break;
