@@ -9,7 +9,7 @@ import Entity.CompteRenduMedical;
 import Entity.RendezVous;
 import Entity.enums.StatutRDV;
 import Entity.enums.CodeResultat;
-import DAO.PaiementDao;
+
 import java.time.LocalDate;
 import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
