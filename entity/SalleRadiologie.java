@@ -8,11 +8,11 @@ public class SalleRadiologie {
     private int NumeroEtage;
     private Type TypeSalle;
     private String IDEquipementAttribue;
-    private String NormeBlindagePlomb;
+    private boolean NormeBlindagePlomb;
     private boolean StatutDispo;
     // Constructor
     public SalleRadiologie(String id_Salle, String nom, int numeroEtage, Type typeSalle, String equipementAttribueID,
-            String normeBlindagePlomb, boolean statutDispo) {
+           boolean normeBlindagePlomb, boolean statutDispo) {
         Id_Salle = id_Salle;
         this.nom = nom;
         NumeroEtage = numeroEtage;
@@ -57,12 +57,14 @@ public class SalleRadiologie {
     public void setIDEquipementAttribue(String idequipementAttribue) {
         IDEquipementAttribue = idequipementAttribue;
     }
-    public String getNormeBlindagePlomb() {
+
+    public boolean isNormeBlindagePlomb() {
         return NormeBlindagePlomb;
     }
-    public void setNormeBlindagePlomb(String normeBlindagePlomb) {
+    public void setNormeBlindagePlomb(boolean normeBlindagePlomb) {
         NormeBlindagePlomb = normeBlindagePlomb;
-    }
+    }  
+    
     public boolean isStatutDispo() {
         return StatutDispo;
     }
@@ -89,7 +91,8 @@ public class SalleRadiologie {
     @Override
     public int hashCode() {
         return Id_Salle.hashCode();
-    }   
+    }
+ 
 
 
 }
