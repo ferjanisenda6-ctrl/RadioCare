@@ -55,6 +55,6 @@ public class ExamenController {
     }
     public List<Examen> listerExamens(){
         return examenservice.lister();
-    }
+    } 
 
 }
