@@ -62,7 +62,7 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
     public List<EquipementImagerie>findAll(){
         return lireFichier();
     }
-    //les méthodes findById
+    //les methodes findById
     public EquipementImagerie findById(String id){
         if(id==null)
             return null;
@@ -102,7 +102,7 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
         List<EquipementImagerie> equipements=lireFichier();
         for(EquipementImagerie E:equipements){
             if(E.getID_Equipement().equals(equipement.getID_Equipement())){
-                throw new IllegalArgumentException("l'equipement ayant l'id  "+equipement.getID_Equipement()+" existe déjà");
+                throw new IllegalArgumentException("l'equipement ayant l'id  "+equipement.getID_Equipement()+" existe dejà");
             }
         }
         equipements.add(equipement);

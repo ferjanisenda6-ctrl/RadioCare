@@ -10,7 +10,7 @@ public class ListerMedecinsUI {
         List<MedecinRadiologue> medecins = controller.listerMedecins();
         System.out.println("****LISTE DE TOUS LES MEDECINS****");
         if (medecins.isEmpty()) {
-            System.out.println("Aucun médecin enregistré.");
+            System.out.println("Aucun medecin enregistre.");
             return;
         }
         for (MedecinRadiologue medecin : medecins) {

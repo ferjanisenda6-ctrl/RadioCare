@@ -46,7 +46,7 @@ public class Examenservice implements CRUDService<Examen> {
         List<RendezVous> rendezVous = rdvDao.findAll();
         for (RendezVous rdv : rendezVous) {
             if(rdv.getID_Examen().equals(id) && rdv.getStatut() != Entity.enums.StatutRDV.ANNULE) {
-                throw new ValidationException("Impossible de supprimer l'examen car il est associé à un rendez-vous actif.");
+                throw new ValidationException("Impossible de supprimer l'examen car il est associe à un rendez-vous actif.");
             }
         }
         boolean supprime = examenDao.delete(id);
@@ -76,7 +76,7 @@ public class Examenservice implements CRUDService<Examen> {
         }
         validerExamen(examen);
         if (nouveauTarif < 0) {
-            throw new ValidationException("Le tarif ne peut pas être négatif.");
+            throw new ValidationException("Le tarif ne peut pas être negatif.");
         }
         examen.setTarifHT(nouveauTarif);
         examenDao.update(examen);
@@ -89,7 +89,7 @@ public class Examenservice implements CRUDService<Examen> {
             throw new EntiteIntrouvableException("L'examen avec l'ID " + idExamen + " est introuvable.");
         }
         if (nouvelleDuree <= 0) {
-            throw new ValidationException("La durée doit être supérieure à zéro.");
+            throw new ValidationException("La duree doit être superieure à zero.");
         }
         validerExamen(examen);
         examen.setDureeMinutes(nouvelleDuree);
@@ -104,10 +104,10 @@ public class Examenservice implements CRUDService<Examen> {
             throw new ValidationException("L'ID de l'examen est obligatoire.");
         }
         if (examen.getTarifHT() < 0) {
-            throw new ValidationException("Le tarif ne peut pas être négatif.");
+            throw new ValidationException("Le tarif ne peut pas être negatif.");
         }
         if (examen.getDureeMinutes() <= 0) {
-            throw new ValidationException("La durée doit être supérieure à zéro.");
+            throw new ValidationException("La duree doit être superieure à zero.");
         }
     }
 }

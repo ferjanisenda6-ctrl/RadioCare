@@ -28,7 +28,7 @@ public class ExamenDao implements GenericDao<Examen> {
         initialiserFichier();
     }
 
-    // Méthode pour initialiser le fichier JSON
+    // Methode pour initialiser le fichier JSON
     private void initialiserFichier(){
         try{
             if(fichier.getParent()!= null){
@@ -39,7 +39,7 @@ public class ExamenDao implements GenericDao<Examen> {
         }
     }
 
-    // Méthode pour lire le fichier JSON et retourner une liste d'examens
+    // Methode pour lire le fichier JSON et retourner une liste d'examens
     private List<Examen> lireFichier(){
         try (Reader reader = Files.newBufferedReader(fichier, StandardCharsets.UTF_8)){
             Examen[] tableau = gson.fromJson(reader, Examen[].class);
@@ -55,31 +55,31 @@ public class ExamenDao implements GenericDao<Examen> {
         }
     }
 
-    // Méthode pour écrire une liste d'examens dans le fichier JSON
+    // Methode pour ecrire une liste d'examens dans le fichier JSON
     private void ecrireFichier(List<Examen> examens){
         try{
             Files.newBufferedWriter(fichier, StandardCharsets.UTF_8);
         }catch (IOException e){
-            throw new RuntimeException("Erreur dans l'écriture du fichier " + fichier,e);
+            throw new RuntimeException("Erreur dans l'ecriture du fichier " + fichier,e);
         }
     }
 
 
     //LES METHODES CRUD:
 
-    // Méthode pour ajouter un examen à la liste et l'écrire dans le fichier JSON
+    // Methode pour ajouter un examen à la liste et l'ecrire dans le fichier JSON
     public void save(Examen examen) {
         List<Examen> examens = lireFichier();
         examens.add(examen);
         ecrireFichier(examens);
     }
 
-    // Méthode pour récupérer tous les examens depuis le fichier JSON
+    // Methode pour recuperer tous les examens depuis le fichier JSON
     public List<Examen> findAll() {
         return lireFichier();
     }
 
-    //Méthodes pour récupérer un examen 
+    //Methodes pour recuperer un examen 
     public Examen findById(String id){
         for(Examen examen : lireFichier()){
             if(examen.getId().equals(id)){
@@ -106,12 +106,12 @@ public class ExamenDao implements GenericDao<Examen> {
         return null;
     }
 
-    // Méthode pour vérifier si un examen existe par son ID
+    // Methode pour verifier si un examen existe par son ID
     public boolean existsById(String id){
         return findById(id) != null;
     }
 
-    // Méthode pour mettre à jour un examen existant dans le fichier JSON
+    // Methode pour mettre à jour un examen existant dans le fichier JSON
     public void update(Examen examen) {
         List<Examen> examens = lireFichier();
         for (int i = 0; i < examens.size(); i++) {
@@ -121,10 +121,10 @@ public class ExamenDao implements GenericDao<Examen> {
                 return;
             }
         }
-        throw new IllegalArgumentException("Aucun examen avec l'ID " + examen.getId() + " trouvé pour la mise à jour.");
+        throw new IllegalArgumentException("Aucun examen avec l'ID " + examen.getId() + " trouve pour la mise à jour.");
     }
 
-    // Méthode pour supprimer un examen par son ID depuis le fichier JSON
+    // Methode pour supprimer un examen par son ID depuis le fichier JSON
     public boolean delete(String id){
         List<Examen> examens=lireFichier();
         boolean supprime =false;
@@ -141,7 +141,7 @@ public class ExamenDao implements GenericDao<Examen> {
         return supprime;
     }
 
-    // Méthode pour compter le nombre d'examens dans le fichier JSON
+    // Methode pour compter le nombre d'examens dans le fichier JSON
     public long count() {
         return lireFichier().size();
     }

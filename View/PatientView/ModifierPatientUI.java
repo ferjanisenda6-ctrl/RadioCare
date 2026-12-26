@@ -24,7 +24,7 @@ public class ModifierPatientUI{
             System.out.print("Nouveau Nom : ");
             String nom = clavier.nextLine();
 
-            System.out.print("Nouveau Prénom : ");
+            System.out.print("Nouveau Prenom : ");
             String prenom = clavier.nextLine();
 
             System.out.print("Nouvelle Date de Naissance (JJ/MM/AAAA) : ");
@@ -32,7 +32,7 @@ public class ModifierPatientUI{
             DateTimeFormatter formateur = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             LocalDate dateNaissance = LocalDate.parse(dateTexte, formateur);
 
-            System.out.print("Nouveau Téléphone : ");
+            System.out.print("Nouveau Telephone : ");
             String tel = clavier.nextLine();
 
             System.out.print("Nouvel Email : ");
@@ -41,7 +41,7 @@ public class ModifierPatientUI{
             System.out.print("Nouvelles Contre-indications : ");
             String contreInd = clavier.nextLine();
 
-            System.out.print("Nouveau Numéro d'Assurance : ");
+            System.out.print("Nouveau Numero d'Assurance : ");
             int numAssurance = clavier.nextInt(); 
 
             System.out.print("Nouveau Solde du compte : ");
@@ -51,7 +51,7 @@ public class ModifierPatientUI{
             //la mise a jour du patient
             Patient updPatient = new Patient();
             
-            // Le CIN reste le même (ou vous pouvez le changer si vous voulez, mais généralement le CIN ne change pas)
+            // Le CIN reste le même (ou vous pouvez le changer si vous voulez, mais generalement le CIN ne change pas)
             updPatient.setCIN_Matricule(cinAModifier); 
             updPatient.setNom(nom);
             updPatient.setPrenom(prenom);

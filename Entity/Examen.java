@@ -12,7 +12,7 @@ public class Examen {
     private double TarifHT;
     
 
-    // constructeur vide (utilisé pour la lecture du JSON)
+    // constructeur vide (utilise pour la lecture du JSON)
     public Examen() {
 
     }

@@ -27,7 +27,7 @@ public class AjouterManipulateurUI {
             int cin = Integer.parseInt(clavier.nextLine());
             System.out.print("Entrez le Nom : ");
             String nom = clavier.nextLine();
-            System.out.print("Entrez le Prénom : ");
+            System.out.print("Entrez le Prenom : ");
             String prenom = clavier.nextLine();
             System.out.print("Entrez l'Habilitation (IRM / SCANNER / RAYONS_X) : ");
             Habilitations habilitation =

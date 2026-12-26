@@ -16,7 +16,7 @@ public class SupprimerPatientUI {
 
         if (reponse.equals("oui")){
             controller.supprimerPatient(CIN);
-            System.out.println("patient supprimé avec succés .");
+            System.out.println("patient supprime avec succes .");
         }else{
             System.out.println("Annulation de la suppression .");
         }

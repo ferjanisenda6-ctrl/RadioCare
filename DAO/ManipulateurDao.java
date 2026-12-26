@@ -132,7 +132,7 @@ public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
         List<ManipulateurRadio> listeManip = lireFichier();
         for(ManipulateurRadio m: listeManip){
             if (manipulateur.getID_manip().equals(m.getID_manip())){
-                throw new RuntimeException("Manipulateur avec l'ID " + manipulateur.getID_manip() + " existe déjà.");
+                throw new RuntimeException("Manipulateur avec l'ID " + manipulateur.getID_manip() + " existe dejà.");
             }
         }
         listeManip.add(manipulateur);
@@ -166,7 +166,7 @@ public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
         return supprime;
     }
 
-    // Méthode pour compter le nombre de manipulateurs dans le fichier JSON
+    // Methode pour compter le nombre de manipulateurs dans le fichier JSON
     public long count(){
         return lireFichier().size();
     }   

@@ -6,7 +6,7 @@ public class IdGenerator <T> {
     private String currentId;
 
     public IdGenerator() {
-        this.currentId = "X000"; // Valeur par défaut, lorsque le type n'est pas fourni
+        this.currentId = "X000"; // Valeur par defaut, lorsque le type n'est pas fourni
     }
 
     public IdGenerator(Class<T> type) {

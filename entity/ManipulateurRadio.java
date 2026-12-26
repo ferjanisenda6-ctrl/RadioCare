@@ -26,7 +26,7 @@ public class ManipulateurRadio {
         this.TarifHoraire = tarifHoraire;
         this.StatutDispo = statutDispo;
         this.nbGardesMois = nbGardesMois;
-    }//constructeur paramétré pour le code
+    }//constructeur parametre pour le code
 
 
     // Getters and Setters

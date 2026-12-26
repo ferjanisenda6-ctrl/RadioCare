@@ -10,7 +10,7 @@ public class ListerManipulateursUI {
         List<ManipulateurRadio> manipulateurs = controller.listerManipulateurs();
         System.out.println("****LISTE DE TOUS LES MANIPULATEURS RADIO****");
         if (manipulateurs.isEmpty()) {
-            System.out.println("Aucun manipulateur enregistré.");
+            System.out.println("Aucun manipulateur enregistre.");
             return;
         }
         for (ManipulateurRadio manipulateur : manipulateurs) {

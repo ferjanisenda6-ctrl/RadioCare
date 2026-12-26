@@ -36,7 +36,7 @@ public class RemunerationService  {
         MedecinRadiologue medecin = medecinDao.findById(idMedecin);//recuprer le medecin par son id 
         //on verifie si le medecin existe ou pas
         if (medecin == null) {
-            throw new IllegalArgumentException("Médecin introuvable avec l'ID : " + idMedecin);
+            throw new IllegalArgumentException("Medecin introuvable avec l'ID : " + idMedecin);
         }
 
         //le parcours de la liste
@@ -85,7 +85,7 @@ public class RemunerationService  {
 
     public double honorairesMedecin(String idMedecin, YearMonth mois) throws IllegalArgumentException {
         MedecinRadiologue medecin = medecinDao.findById(idMedecin);
-        if (medecin == null) throw new IllegalArgumentException("Médecin introuvable.");
+        if (medecin == null) throw new IllegalArgumentException("Medecin introuvable.");
         double total = 0;
         for (RendezVous rdv : rdvDao.findAll()) {
             if (rdv.getID_Medecin().equals(idMedecin)

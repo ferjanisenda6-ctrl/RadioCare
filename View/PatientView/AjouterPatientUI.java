@@ -23,14 +23,14 @@ public class AjouterPatientUI {
         System.out.print("Entrez le Nom : ");
         String nom = clavier.nextLine();
 
-        System.out.print("Entrez le Prénom : ");
+        System.out.print("Entrez le Prenom : ");
         String prenom = clavier.nextLine();
 
         System.out.print("Entrez la Date de Naissance (ex: 01/01/1990) : ");
         String dateNaissance = clavier.nextLine();
         DateTimeFormatter formateur=DateTimeFormatter.ofPattern("dd/MM/yyyy");//comme si on attend le format du dd/MM/yyyy 
 
-        System.out.print("Entrez le Téléphone : ");
+        System.out.print("Entrez le Telephone : ");
         String tel = clavier.nextLine();
 
         System.out.print("Entrez l'Email : ");
@@ -40,7 +40,7 @@ public class AjouterPatientUI {
         String contreInd = clavier.nextLine();
 
         // On pose la question pour l'Assurance (int)
-        System.out.print("Entrez le Numéro d'Assurance : ");
+        System.out.print("Entrez le Numero d'Assurance : ");
         String numTexte = clavier.nextLine();
         int numAssurance = Integer.parseInt(numTexte); // Transforme le texte en entier
 
@@ -49,7 +49,7 @@ public class AjouterPatientUI {
         String soldeTexte = clavier.nextLine();
         double solde = Double.parseDouble(soldeTexte); // Transforme le texte en nombre à virgule
 
-        // === CRÉATION DU PATIENT ===
+        // === CREATION DU PATIENT ===
         Patient p = new Patient();
             
         p.setCIN_Matricule(cin);
@@ -65,7 +65,7 @@ public class AjouterPatientUI {
         // On envoie le patient rempli au contrôleur
         try {
             controller.ajouterPatient(p);
-            System.out.println("Patient ajouté avec succès !");
+            System.out.println("Patient ajoute avec succès !");
         } catch (DateTimeParseException e) {
             System.out.println("Erreur : Format de date incorrect (utilisez JJ/MM/AAAA).");
         } catch (InputMismatchException e) {

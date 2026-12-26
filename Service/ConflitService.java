@@ -55,7 +55,7 @@ public class ConflitService {
                 LocalTime finRdv=rdv.getHeureDebut().plusMinutes(rdv.getDureeMinutes());
                 boolean chevauchement =debut.isBefore(finRdv) && fin.isAfter(rdv.getHeureDebut());
                 if(chevauchement){
-                    throw new ConflitException("la salle est déjà réservé de  "+ rdv.getHeureDebut()+" à "+finRdv);
+                    throw new ConflitException("la salle est dejà reserve de  "+ rdv.getHeureDebut()+" à "+finRdv);
                 }
             }
         }
@@ -80,18 +80,18 @@ public class ConflitService {
             boolean chevauchement=rendezVous.getHeureDebut().isBefore(finRdv) && finRendezVous.isAfter(rdv.getHeureDebut());
             if(rdv.getStatut()!=StatutRDV.ANNULE && rdv.getDate().equals(rendezVous.getDate()) && chevauchement ){
                 if(rdv.getID_Medecin().equals(rendezVous.getID_Medecin())){
-                    throw new ConflitException("Medecin est deja affecté de "+rdv.getHeureDebut()+" à "+finRdv);
+                    throw new ConflitException("Medecin est deja affecte de "+rdv.getHeureDebut()+" à "+finRdv);
 
                 }
                 if(rdv.getID_manip().equals(rendezVous.getID_manip())){
-                    throw new ConflitException("Manipulateur Radio déjà affecté de "+rdv.getHeureDebut()+" à "+finRdv);
+                    throw new ConflitException("Manipulateur Radio dejà affecte de "+rdv.getHeureDebut()+" à "+finRdv);
                 }
                 
             }
         }
     }
     
-    //Conflit 3: Dépassemnt du potentiel d'heures materiel:
+    //Conflit 3: Depassemnt du potentiel d'heures materiel:
     public void verifierQuotaHeures(RendezVous rdv) throws ConflitException,EntiteIntrouvableException{
         SalleRadiologie salle=salleDao.findById(rdv.getId_Salle());
         if(salle==null || salle.getId_Salle()==null){
@@ -110,7 +110,7 @@ public class ConflitService {
   
     }
 
-    //Conflit 4:Incompatibilité d'Habilitation Personnel:
+    //Conflit 4:Incompatibilite d'Habilitation Personnel:
     public void verifierHabilitation(RendezVous rdv) throws ConflitException,EntiteIntrouvableException{
         SalleRadiologie salle=salleDao.findById(rdv.getId_Salle());
         if(salle==null || salle.getId_Salle()==null){
@@ -127,23 +127,23 @@ public class ConflitService {
         if((E.getType()==Type.IRM && manip.getHabilitations()!=Habilitations.IRM) || 
         (E.getType()==Type.SCANNER_CT && manip.getHabilitations()!=Habilitations.SCANNER)
         || (E.getType()==Type.TABLE_RX && manip.getHabilitations()!=Habilitations.RAYONS_X)){
-            throw new ConflitException("Incompatibilité d'habilitaion du manipulateur radio!");
+            throw new ConflitException("Incompatibilite d'habilitaion du manipulateur radio!");
             
         }
 
     }
 
-    //Conflit 5:Bloquage Médical / Financier Patient :
+    //Conflit 5:Bloquage Medical / Financier Patient :
     public void verifierPatient(RendezVous rdv) throws ConflitException,EntiteIntrouvableException{
         Patient patient=patientDao.findById(rdv.getId_Patient());
         if(patient==null){
             throw new EntiteIntrouvableException("le patient est introuvable!");
         }
         if(patient.getContreIndication()!=null && !patient.getContreIndication().isBlank()){
-            throw new ConflitException("le patient est bloqué : il possede une contre indication "+patient.getContreIndication());
+            throw new ConflitException("le patient est bloque : il possede une contre indication "+patient.getContreIndication());
         }
         if( patient.getSoldeCompte()>Constantes.seuil_debit_max){
-            throw new ConflitException("le patient est bloqué car son solde a depasse le seuil de debit maximal!");
+            throw new ConflitException("le patient est bloque car son solde a depasse le seuil de debit maximal!");
         }
     }
 

@@ -31,7 +31,7 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
     }
 
 
-    // Méthode pour initialiser le fichier JSON
+    // Methode pour initialiser le fichier JSON
     private void initialiserFichier() {
         try {
             if (fichier.getParent() != null) {
@@ -45,7 +45,7 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
         }
     }
 
-    // Méthode pour lire le fichier JSON et retourner une liste de médecins
+    // Methode pour lire le fichier JSON et retourner une liste de medecins
     private List<MedecinRadiologue> lireFichier() {
         try (Reader reader = Files.newBufferedReader(fichier, StandardCharsets.UTF_8)) {
             MedecinRadiologue[] tableau = gson.fromJson(reader, MedecinRadiologue[].class);
@@ -61,24 +61,24 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
         }
     }
 
-    // Méthode pour écrire une liste de médecins dans le fichier JSON
+    // Methode pour ecrire une liste de medecins dans le fichier JSON
     private void ecrireFichier(List<MedecinRadiologue> medecins) {
         try {
             String json = gson.toJson(medecins);
             Files.writeString(fichier, json, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new RuntimeException("Erreur lors de l'écriture dans le fichier " + fichier, e);
+            throw new RuntimeException("Erreur lors de l'ecriture dans le fichier " + fichier, e);
         }
     }
 
-// Méthodes CRUD et autres opérations
+// Methodes CRUD et autres operations
 
     @Override
     public List<MedecinRadiologue> findAll() {
         return lireFichier();
     }
 
-    //méthodes pour trouver un médecin 
+    //methodes pour trouver un medecin 
 
     @Override
     public MedecinRadiologue findById(String id) {
@@ -141,7 +141,7 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
         List<MedecinRadiologue> medecins = lireFichier();
         for (MedecinRadiologue m : medecins) {
             if (m.getID_Medecin().equals(medecin.getID_Medecin())) {
-                throw new IllegalArgumentException("Un médecin avec l'ID " + medecin.getID_Medecin() + " existe déjà.");
+                throw new IllegalArgumentException("Un medecin avec l'ID " + medecin.getID_Medecin() + " existe dejà.");
             }
         }
         medecins.add(medecin);
@@ -152,13 +152,13 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
     public void update(MedecinRadiologue medecin) {
         List<MedecinRadiologue> medecins = lireFichier();
         for (int i = 0; i < medecins.size(); i++) {
-            if (medecins.get(i).getID_Medecin().equals(medecin.getID_Medecin())) {//get(i) pour obtenir le médecin à l'index i
+            if (medecins.get(i).getID_Medecin().equals(medecin.getID_Medecin())) {//get(i) pour obtenir le medecin à l'index i
                 medecins.set(i, medecin);
                 ecrireFichier(medecins);
                 return;
             }
         }
-        throw new IllegalArgumentException("Médecin introuvable pour mise à jour : " + medecin.getID_Medecin());
+        throw new IllegalArgumentException("Medecin introuvable pour mise à jour : " + medecin.getID_Medecin());
     }
     @Override
     public boolean delete(String id){
@@ -177,7 +177,7 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
         return supprime;
     }
 
-    // Méthode pour compter le nombre de médecins dans le fichier JSON
+    // Methode pour compter le nombre de medecins dans le fichier JSON
     public long count() {
         return lireFichier().size();
     }}

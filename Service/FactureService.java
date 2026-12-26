@@ -48,11 +48,11 @@ public class FactureService implements CRUDService<FactureMedicale>{
             throw new EntiteIntrouvableException("Le rendez-vous avec l'ID " + idRdv + " est introuvable.");
         }  
         if(rdv.getStatut() != Entity.enums.StatutRDV.REALISE){
-            throw new ConflitException("Une facture ne peut être créée que pour un rendez-vous réalisé.");
+            throw new ConflitException("Une facture ne peut être creee que pour un rendez-vous realise.");
         }
         for (FactureMedicale facture : factureDao.findAll()) {
             if (facture.getID_RDV().equals(idRdv)) {
-                throw new ConflitException("Une facture existe déjà pour le rendez-vous avec l'ID " + idRdv + ".");
+                throw new ConflitException("Une facture existe dejà pour le rendez-vous avec l'ID " + idRdv + ".");
             }
         }
         Examen examen = examenDao.findById(rdv.getID_Examen());
@@ -105,10 +105,10 @@ public class FactureService implements CRUDService<FactureMedicale>{
     public void ajouter(FactureMedicale facture) throws ValidationException, ConflitException, EntiteIntrouvableException {
         validerFacture(facture);
         if (factureDao.findById(String.valueOf(facture.getNumFacture())) != null) {
-            throw new ConflitException("Une facture existe déjà avec ce numéro.");
+            throw new ConflitException("Une facture existe dejà avec ce numero.");
         }
         if (factureDao.findByIdRdv(facture.getID_RDV()) != null) {
-            throw new ConflitException("Une facture existe déjà pour ce rendez-vous.");
+            throw new ConflitException("Une facture existe dejà pour ce rendez-vous.");
         }
         factureDao.save(facture);
     }
@@ -137,7 +137,7 @@ public class FactureService implements CRUDService<FactureMedicale>{
 
         for (Entity.Paiement paiement : paiementDao.findAll()) {
             if (paiement.getNumFacture() == facture.getNumFacture()) {
-                throw new ValidationException("Impossible de modifier une facture déjà payée.");
+                throw new ValidationException("Impossible de modifier une facture dejà payee.");
             }
         }
 
@@ -149,7 +149,7 @@ public class FactureService implements CRUDService<FactureMedicale>{
         validerFacture(facture);
         for (Entity.Paiement paiement : paiementDao.findAll()) {
             if (paiement.getNumFacture() == facture.getNumFacture()) {
-                throw new ValidationException("Impossible de supprimer une facture déjà payée.");
+                throw new ValidationException("Impossible de supprimer une facture dejà payee.");
             }
         }
         Patient patient = patientDao.findById(facture.getID_Patient());
@@ -193,7 +193,7 @@ public class FactureService implements CRUDService<FactureMedicale>{
 
     public void marquerEnRetard(int nombreJours) throws ValidationException {
         if (nombreJours <= 0) {
-            throw new ValidationException("Le nombre de jours doit être supérieur à zéro.");
+            throw new ValidationException("Le nombre de jours doit être superieur à zero.");
         }
 
         for (FactureMedicale facture : factureDao.findAll()) {
@@ -248,16 +248,16 @@ public class FactureService implements CRUDService<FactureMedicale>{
             throw new EntiteIntrouvableException("Le rendez-vous de la facture est introuvable.");
         }
         if (facture.getNumFacture() <= 0) {
-            throw new ValidationException("Le numéro de facture doit être supérieur à zéro.");
+            throw new ValidationException("Le numero de facture doit être superieur à zero.");
         }
         if (facture.getMontantHT() <= 0) {
-            throw new ValidationException("Le montant H.T. doit être supérieur à zéro.");
+            throw new ValidationException("Le montant H.T. doit être superieur à zero.");
         }
         double montantTTC = facture.getMontantHT() * (1 + Constantes.taux_tva);
         double ecartTTC = Math.abs(facture.getMontantTTC() - montantTTC);
         double ecartParts = Math.abs((facture.getPartAssurance() + facture.getPartPatient()) - facture.getMontantTTC());
         if (ecartTTC > 0.01 || ecartParts > 0.01) {
-            throw new ValidationException("Le montant TTC ou la répartition assurance/patient est incorrect.");
+            throw new ValidationException("Le montant TTC ou la repartition assurance/patient est incorrect.");
         }
     }
     

@@ -14,7 +14,7 @@ public class SupprimerManipulateurUI {
         if (reponse.equalsIgnoreCase("oui")) {
             controller.supprimerManipulateur(id);
         } else {
-            System.out.println("Suppression annulée.");
+            System.out.println("Suppression annulee.");
         }
     }
 }

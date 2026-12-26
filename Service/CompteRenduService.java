@@ -32,17 +32,17 @@ public class CompteRenduService {
     public void creerPourRdv(String idRdv, String ordonnance, String diagnostic, CodeResultat code)
             throws EntiteIntrouvableException, ValidationException {
         if (compteRenduDao.findByIdRdv(idRdv) != null) {
-            throw new ValidationException("Un compte rendu existe déjà pour ce rendez-vous.");
+            throw new ValidationException("Un compte rendu existe dejà pour ce rendez-vous.");
         }
         RendezVous rdv = rdvDao.findById(idRdv);
         if (rdv == null) {
             throw new EntiteIntrouvableException("Le rendez-vous est introuvable.");
         }
         if (rdv.getStatut() != StatutRDV.EN_COURS && rdv.getStatut() != StatutRDV.REALISE) {
-            throw new ValidationException("Le rendez-vous doit être en cours ou réalisé.");
+            throw new ValidationException("Le rendez-vous doit être en cours ou realise.");
         }
         if (ordonnance == null || !ordonnance.startsWith("ORD-")) {
-            throw new ValidationException("La référence de l'ordonnance doit commencer par ORD-.");
+            throw new ValidationException("La reference de l'ordonnance doit commencer par ORD-.");
         }
         CompteRenduMedical compteRendu = new CompteRenduMedical();
         compteRendu.setID_CompteRenduMedical("CR-" + System.currentTimeMillis());
@@ -56,14 +56,14 @@ public class CompteRenduService {
 
     public void validerCompteRendu(CompteRenduMedical compteRendu) throws ValidationException ,EntiteIntrouvableException {
         if (compteRendu == null) {
-            throw new ValidationException("Le compte rendu médical ne peut pas être nul");
+            throw new ValidationException("Le compte rendu medical ne peut pas être nul");
         }
         RendezVous rendezVous = rdvDao.findById(compteRendu.getID_RDV());
         if (rendezVous == null) {
-            throw new EntiteIntrouvableException("Le rendez-vous associé au compte rendu médical est introuvable");
+            throw new EntiteIntrouvableException("Le rendez-vous associe au compte rendu medical est introuvable");
         }
         if (rendezVous.getStatut() == StatutRDV.PLANIFIEE || rendezVous.getStatut() == StatutRDV.ANNULE) {
-            throw new ValidationException("Le rendez-vous associé au compte rendu médical doit être en cours ou terminé");
+            throw new ValidationException("Le rendez-vous associe au compte rendu medical doit être en cours ou termine");
         }
     }
 }
