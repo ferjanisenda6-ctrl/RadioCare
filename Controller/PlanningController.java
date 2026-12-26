@@ -15,12 +15,6 @@ public class PlanningController {
     private final ConflitService conflitService;
 
     public PlanningController(RendezVousService rendezVousService, ConflitService conflitService) {
-        if (rendezVousService == null) {
-            throw new IllegalArgumentException("Le service de rendez-vous est obligatoire.");
-        }
-        if (conflitService == null) {
-            throw new IllegalArgumentException("Le service de conflits est obligatoire.");
-        }
         this.rendezVousService = rendezVousService;
         this.conflitService = conflitService;
     }
@@ -35,6 +29,7 @@ public class PlanningController {
             System.out.println("Entité introuvable : " + e.getMessage());
         }
     }
+    
 
     public void planifierRendezVous(RendezVous rendezVous) {
         try {
@@ -127,32 +122,4 @@ public class PlanningController {
         }
     }
 
-    // Alias courts compatibles avec les autres contrôleurs du projet.
-    public void planifier(RendezVous rendezVous) {
-        planifierRendezVous(rendezVous);
-    }
-
-    public void modifier(RendezVous rendezVous) {
-        modifierRendezVous(rendezVous);
-    }
-
-    public void annuler(String id) {
-        annulerRendezVous(id);
-    }
-
-    public void demarrer(String id) {
-        demarrerRendezVous(id);
-    }
-
-    public void terminer(String id) {
-        terminerRendezVous(id);
-    }
-
-    public RendezVous rechercher(String id) {
-        return rechercherRendezVous(id);
-    }
-
-    public List<RendezVous> getPlanningHebdo(LocalDate lundi) {
-        return getPlanningHebdomadaire(lundi);
-    }
 }
