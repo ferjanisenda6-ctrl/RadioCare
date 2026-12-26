@@ -65,11 +65,11 @@ public class PatientController {
             if (patient==null){
                 System.out.println("le patient avec CIN = "+CIN+" n'existe pas dans le systéme .");
             }else{
-                System.out.println("***** les informations du patient *****");
+                System.out.println("** les informations du patient **");
                 System.out.println("l'identifiant : CIN = "+CIN);
                 System.out.println("le nom est "+patient.getNom()+" et le prenom "+patient.getPrenom());
                 System.out.println("N° de téléphone  : " + patient.getTelephone());
-                System.out.println("****************************************\n");
+                System.out.println("**************\n");
             }
         }catch(EntiteIntrouvableException e){
             System.out.println("Erreur : le patient avec CIN = "+CIN+" n'existe pas dans le systéme .");
@@ -87,7 +87,7 @@ public class PatientController {
             for (Patient p: liste){
                 System.out.println("Non: " + p.getNom() + " , Prenom: " + p.getPrenom() + " (CIN : " + p.getCIN_Matricule() + ")");
             }
-            System.out.println("**************************\n");
+            System.out.println("**********\n");
         }
     }
 
@@ -98,7 +98,7 @@ public class PatientController {
 
             //l'affichage complet du fiche patient 
             FichePatient fiche =patientService.getficheComplete(CIN);
-            System.out.println("******* DOSSIER COMPLET ********");
+            System.out.println("*** DOSSIER COMPLET ****");
 
             System.out.println("----les informations personnelles ----");
             System.out.println("Patient : " + fiche.getNom() + " " + fiche.getPrenom() + " (CIN : " + fiche.getCIN() + ")");
@@ -140,7 +140,7 @@ public class PatientController {
                 }
             }
 
-            System.out.println("********************************");
+            System.out.println("************");
 
         }catch(EntiteIntrouvableException e){
             System.out.println("je ne peux pas ouvrir ce dossier parce que :"+e.getMessage());
@@ -148,3 +148,4 @@ public class PatientController {
     }
 
 }
+
