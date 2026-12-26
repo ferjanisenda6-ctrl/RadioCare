@@ -23,7 +23,7 @@ import java.util.List;
 public class SalleDao implements GenericDao<SalleRadiologie> {
 
     private final Path fichier =Paths.get( "data/salle.json"); // le chemin du fichier JSON
-    private final Gson gson = GsonUtil.creerGson(); // on va créer un JSON personnalisé
+    private final Gson gson = GsonUtil.creerGson(); // on va creer un JSON personnalise
 
     // Constructeur 
     public SalleDao(){
@@ -63,7 +63,7 @@ public class SalleDao implements GenericDao<SalleRadiologie> {
             String json = gson.toJson(salles);
             Files.writeString(fichier, json, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new RuntimeException("Erreur lors de l'écriture dans le fichier " + fichier, e);
+            throw new RuntimeException("Erreur lors de l'ecriture dans le fichier " + fichier, e);
         }
     }
     @Override
@@ -145,7 +145,7 @@ public class SalleDao implements GenericDao<SalleRadiologie> {
         List<SalleRadiologie> listeSalle = lireFichier();
         for(SalleRadiologie m: listeSalle){
             if (salle.getId_Salle().equals(m.getId_Salle())){
-                throw new RuntimeException("Salle Radiologie avec l'ID " + salle.getId_Salle() + " existe déjà.");
+                throw new RuntimeException("Salle Radiologie avec l'ID " + salle.getId_Salle() + " existe dejà.");
             }
         }
         listeSalle.add(salle);
@@ -181,7 +181,7 @@ public class SalleDao implements GenericDao<SalleRadiologie> {
         return supprime;
     }
 
-    // Méthode pour compter le nombre de salles radiologies dans le fichier JSON
+    // Methode pour compter le nombre de salles radiologies dans le fichier JSON
     public long count(){
         return lireFichier().size();
     }

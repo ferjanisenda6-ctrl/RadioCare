@@ -20,17 +20,17 @@ public class MenuPersonneUI {
         while (choix != 0) {
             System.out.println("\n=================================");
             System.out.println("      MENU DU PERSONNEL");
-            System.out.println("1. Ajouter un médecin");
-            System.out.println("2. Modifier un médecin");
-            System.out.println("3. Supprimer un médecin");
-            System.out.println("4. Rechercher un médecin");
-            System.out.println("5. Lister les médecins");
+            System.out.println("1. Ajouter un medecin");
+            System.out.println("2. Modifier un medecin");
+            System.out.println("3. Supprimer un medecin");
+            System.out.println("4. Rechercher un medecin");
+            System.out.println("5. Lister les medecins");
             System.out.println("6. Ajouter un manipulateur radio");
             System.out.println("7. Modifier un manipulateur radio");
             System.out.println("8. Supprimer un manipulateur radio");
             System.out.println("9. Rechercher un manipulateur radio");
             System.out.println("10. Lister les manipulateurs radio");
-            System.out.println("11. Calculer les honoraires d'un médecin");
+            System.out.println("11. Calculer les honoraires d'un medecin");
             System.out.println("12. Calculer le salaire d'un manipulateur");
             System.out.println("0. Quitter");
             System.out.print("Donner votre choix : ");
@@ -93,7 +93,7 @@ public class MenuPersonneUI {
             if (choix == 0) {
                 System.out.println("*** quitter ***");
             } else if (choix < 1 || choix > 12) {
-                System.out.println("choix invalide, réessayez encore.");
+                System.out.println("choix invalide, reessayez encore.");
             }
         }
     }

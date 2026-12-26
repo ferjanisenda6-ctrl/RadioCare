@@ -95,7 +95,7 @@ public class PatientService implements CRUDService<Patient> {
         patientDao.update(patient);
     }
     private void validerPatient(Patient patient)throws ValidationException{
-        //1.on veut verifier que le cin doit etre  composé uniquement de 8 chiffres
+        //1.on veut verifier que le cin doit etre  compose uniquement de 8 chiffres
         if(patient==null || patient.getCIN_Matricule()==null || !patient.getCIN_Matricule().matches("\\d{8}") ){
             throw new ValidationException("le CIN est obligatoire et doit etre compose de 8 chiffres!");
         }
@@ -185,6 +185,6 @@ public class PatientService implements CRUDService<Patient> {
         return  new FichePatient(patient.getCIN_Matricule(),patient.getNom(),patient.getPrenom(),patient.getTelephone(),nbRdv,nbfacture,totalFacture,totalAssurence,totalPatient,totalPatient-montantRegle,facturesPatients,patient.getHistoriqueExamensIDs());
 
     }
-    //code terminé
+    //code termine
 
 }

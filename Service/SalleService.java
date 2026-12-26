@@ -35,7 +35,7 @@ public class SalleService implements CRUDService<SalleRadiologie> {
     public void ajouter(SalleRadiologie salle) throws ValidationException {
         validerSalle(salle);
         if (salleDao.existsById(salle.getId_Salle())) {
-            throw new ValidationException("Une salle existe déjà avec cet ID.");
+            throw new ValidationException("Une salle existe dejà avec cet ID.");
         }
         salleDao.save(salle);
     }
@@ -57,7 +57,7 @@ public class SalleService implements CRUDService<SalleRadiologie> {
         }
         for (RendezVous rdv : rdvDao.findAll()) {
             if (rdv.getId_Salle().equals(id) && rdv.getStatut() != StatutRDV.ANNULE) {
-                throw new ValidationException("Impossible de supprimer une salle utilisée par un rendez-vous.");
+                throw new ValidationException("Impossible de supprimer une salle utilisee par un rendez-vous.");
             }
         }
         salleDao.delete(id);
@@ -117,11 +117,11 @@ public class SalleService implements CRUDService<SalleRadiologie> {
             throw new ValidationException("L'identifiant de la salle est obligatoire.");
         }
         if (salle.getNumeroEtage() < 0) {
-            throw new ValidationException("Le numéro d'étage doit être positif ou égal à zéro.");
+            throw new ValidationException("Le numero d'etage doit être positif ou egal à zero.");
         }
         if (salle.getIDEquipementAttribue() != null && !salle.getIDEquipementAttribue().trim().isEmpty()
                 && !equipementDao.existsById(salle.getIDEquipementAttribue())) {
-            throw new ValidationException("L'équipement attribué à la salle n'existe pas.");
+            throw new ValidationException("L'equipement attribue à la salle n'existe pas.");
         }
     }
 }

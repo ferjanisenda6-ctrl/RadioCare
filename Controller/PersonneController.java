@@ -24,11 +24,11 @@ public class PersonneController {
         this.remunerationService = remunerationService;
     }
 
-    // Médecins
+    // Medecins
     public void ajouterMedecin(MedecinRadiologue medecin) {
         try {
             medecinService.ajouter(medecin);
-            System.out.println("Le médecin a été ajouté.");
+            System.out.println("Le medecin a ete ajoute");
         } catch (ValidationException e) {
             System.out.println("Erreur : " + e.getMessage());
         }
@@ -37,22 +37,22 @@ public class PersonneController {
     public void modifierMedecin(String id, MedecinRadiologue medecin) {
         try {
             medecinService.modifier(id, medecin);
-            System.out.println("Les informations du médecin ont été modifiées.");
+            System.out.println("Les informations du medecin ont ete modifiees");
         } catch (ValidationException e) {
             System.out.println("Erreur : " + e.getMessage());
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Médecin introuvable : " + e.getMessage());
+            System.out.println("Medecin introuvable : " + e.getMessage());
         }
     }
 
     public void supprimerMedecin(String id) {
         try {
             medecinService.supprimer(id);
-            System.out.println("Le médecin a été supprimé.");
+            System.out.println("Le medecin a ete supprime");
         } catch (ValidationException e) {
             System.out.println("Erreur : " + e.getMessage());
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Médecin introuvable : " + e.getMessage());
+            System.out.println("Medecin introuvable : " + e.getMessage());
         }
     }
 
@@ -60,7 +60,7 @@ public class PersonneController {
         try {
             return medecinService.rechercher(id);
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Médecin introuvable : " + e.getMessage());
+            System.out.println("Medecin introuvable : " + e.getMessage());
             return null;
         }
     }
@@ -83,7 +83,7 @@ public class PersonneController {
     public void ajouterManipulateur(ManipulateurRadio manipulateur) {
         try {
             manipulateurService.ajouter(manipulateur);
-            System.out.println("Le manipulateur radio a été ajouté.");
+            System.out.println("Le manipulateur radio a ete ajoute");
         } catch (ValidationException e) {
             System.out.println("Erreur : " + e.getMessage());
         } catch (ConflitException e) {
@@ -94,7 +94,7 @@ public class PersonneController {
     public void modifierManipulateur(String id, ManipulateurRadio manipulateur) {
         try {
             manipulateurService.modifier(id, manipulateur);
-            System.out.println("Les informations du manipulateur ont été modifiées.");
+            System.out.println("Les informations du manipulateur ont ete modifiees");
         } catch (ValidationException e) {
             System.out.println("Erreur : " + e.getMessage());
         } catch (EntiteIntrouvableException e) {
@@ -105,7 +105,7 @@ public class PersonneController {
     public void supprimerManipulateur(String id) {
         try {
             manipulateurService.supprimer(id);
-            System.out.println("Le manipulateur radio a été supprimé.");
+            System.out.println("Le manipulateur radio a ete supprime");
         } catch (ValidationException e) {
             System.out.println("Erreur : " + e.getMessage());
         } catch (EntiteIntrouvableException e) {

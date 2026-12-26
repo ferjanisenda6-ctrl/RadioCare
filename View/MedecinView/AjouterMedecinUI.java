@@ -14,7 +14,7 @@ public class AjouterMedecinUI {
     public void afficher(PersonneController controller, Scanner clavier) {
         try {
             System.out.println("\n--- AJOUTER UN MEDECIN ---");
-            // On récupere tous les identifiants pour ne pas reprendre un numero deja utilisé.
+            // On recupere tous les identifiants pour ne pas reprendre un numero deja utilise.
             List<String> ids = new ArrayList<>();
             for (MedecinRadiologue medecinExistant : controller.listerMedecins()) {
                 ids.add(medecinExistant.getID_Medecin());
@@ -27,9 +27,9 @@ public class AjouterMedecinUI {
             int cin = Integer.parseInt(clavier.nextLine());
             System.out.print("Entrez le Nom : ");
             String nom = clavier.nextLine();
-            System.out.print("Entrez le Prénom : ");
+            System.out.print("Entrez le Prenom : ");
             String prenom = clavier.nextLine();
-            System.out.print("Entrez la Spécialité (NEURORADIOLOGIE / OSTEO / THORACIQUE) : ");
+            System.out.print("Entrez la Specialite (NEURORADIOLOGIE / OSTEO / THORACIQUE) : ");
             Specialite specialite = Specialite.valueOf(clavier.nextLine().trim().toUpperCase());
             System.out.print("Entrez le Tarif pourcentage acte : ");
             double tarif = Double.parseDouble(clavier.nextLine());
@@ -42,7 +42,7 @@ public class AjouterMedecinUI {
         } catch (NumberFormatException e) {
             System.out.println("Erreur : vous devez entrer des nombres valides.");
         } catch (IllegalArgumentException e) {
-            System.out.println("Erreur : spécialité invalide.");
+            System.out.println("Erreur : specialite invalide.");
         }
     }
 }

@@ -15,7 +15,7 @@ public class ModifierManipulateurUI {
         int cin = Integer.parseInt(clavier.nextLine());
         System.out.print("Nouveau Nom : ");
         String nom = clavier.nextLine();
-        System.out.print("Nouveau Prénom : ");
+        System.out.print("Nouveau Prenom : ");
         String prenom = clavier.nextLine();
         System.out.print("Nouvelle Habilitation (IRM / SCANNER / RAYONS_X) : ");
         Habilitations habilitation = Habilitations.valueOf(clavier.nextLine().trim().toUpperCase());

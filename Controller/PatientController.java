@@ -21,11 +21,11 @@ public class PatientController {
     public void ajouterPatient (Patient nouveuPatient)throws ValidationException,ConflitException{
         try{
             patientService.ajouter(nouveuPatient);
-            System.out.println("le nouveau patient a été enregistré dans le système avec succés ");
+            System.out.println("le nouveau patient a ete enregistre dans le système avec succes ");
         }catch(ValidationException e){
             System.out.println("il manque quelques informations :"+e.getMessage());
         }catch(ConflitException e){
-            System.out.println(e.getMessage()+" : vérifier quelques informations .");
+            System.out.println(e.getMessage()+" : verifier quelques informations .");
         }
     }
 
@@ -33,7 +33,7 @@ public class PatientController {
     public void modifierPatient(String cin, Patient nouvellesInfos) {
         try {
             patientService.modifier(cin, nouvellesInfos); 
-            System.out.println("Les informations du patient ont été mises à jour !");
+            System.out.println("Les informations du patient ont ete mises à jour !");
         } catch (Exception e) {
             System.out.println("Erreur lors de la modification : " + e.getMessage());
         }
@@ -42,16 +42,16 @@ public class PatientController {
     // ensuite on va traiter supprimerPatient 
     public void supprimerPatient(String CIN){
         if (CIN == null) {
-            System.out.println("Erreur : aucun patient sélectionné.");
+            System.out.println("Erreur : aucun patient selectionne.");
             return;
         }
         try{
             if (patientService.rechercher(CIN) == null) {
-                System.out.println("Erreur : aucun patient sélectionné.");
+                System.out.println("Erreur : aucun patient selectionne.");
                 return;
             }
             patientService.supprimer(CIN);
-            System.out.println("le patient avec un CIN = "+CIN+" a été supprimer du systéme .");
+            System.out.println("le patient avec un CIN = "+CIN+" a ete supprimer du systeme .");
         }catch(EntiteIntrouvableException e){
             System.out.println("on ne peut pas supprimer le dossier du patient(CIN="+CIN+" )  : "+e.getMessage());
         }
@@ -63,25 +63,25 @@ public class PatientController {
             Patient patient = patientService.rechercher(CIN);
 
             if (patient==null){
-                System.out.println("le patient avec CIN = "+CIN+" n'existe pas dans le systéme .");
+                System.out.println("le patient avec CIN = "+CIN+" n'existe pas dans le systeme .");
             }else{
                 System.out.println("***** les informations du patient *****");
                 System.out.println("l'identifiant : CIN = "+CIN);
                 System.out.println("le nom est "+patient.getNom()+" et le prenom "+patient.getPrenom());
-                System.out.println("N° de téléphone  : " + patient.getTelephone());
+                System.out.println("N° de telephone  : " + patient.getTelephone());
                 System.out.println("****************************************\n");
             }
         }catch(EntiteIntrouvableException e){
-            System.out.println("Erreur : le patient avec CIN = "+CIN+" n'existe pas dans le systéme .");
+            System.out.println("Erreur : le patient avec CIN = "+CIN+" n'existe pas dans le systeme .");
         }
     }
 
-    //la liste des patients qui existent dans le systéme 
+    //la liste des patients qui existent dans le systeme 
     public void listerPatients() {
         List<Patient> liste = patientService.lister();
         
         if (liste.isEmpty()) {
-            System.out.println("Notre registre est vide, il n'y a aucun patient d'enregistré pour le moment.");
+            System.out.println("Notre registre est vide, il n'y a aucun patient d'enregistre pour le moment.");
         } else {
             System.out.println("Registre de nos patients (" + liste.size() + " inscrits) .");
             for (Patient p: liste){
@@ -102,15 +102,15 @@ public class PatientController {
 
             System.out.println("----les informations personnelles ----");
             System.out.println("Patient : " + fiche.getNom() + " " + fiche.getPrenom() + " (CIN : " + fiche.getCIN() + ")");
-            System.out.println("Téléphone : " + fiche.getTelephone());
+            System.out.println("Telephone : " + fiche.getTelephone());
             System.out.println("---------------------------------------------------------");
             
-            System.out.println("--- HISTORIQUE MÉDICAL ---");
-            System.out.println("Nombre de rendez-vous effectués : " + fiche.getNombreRDV());
+            System.out.println("--- HISTORIQUE MEDICAL ---");
+            System.out.println("Nombre de rendez-vous effectues : " + fiche.getNombreRDV());
             
             List<Examen> examens = fiche.getHistoriqueExamensIDs();
             if (examens.isEmpty()) {
-                System.out.println("Aucun examen enregistré pour ce patient.");
+                System.out.println("Aucun examen enregistre pour ce patient.");
             } else {
                 System.out.println("Liste des examens (" + examens.size() + ") :");
                 for (Examen ex : examens){
@@ -121,12 +121,12 @@ public class PatientController {
             
             System.out.println(" --- BILAN FINANCIER ---");
             System.out.println("Nombre de factures       : " + fiche.getNombreFactures());
-            System.out.println("Montant total facturé    : " + fiche.getTotalFacture() + " DT");
+            System.out.println("Montant total facture    : " + fiche.getTotalFacture() + " DT");
             System.out.println("Prise en charge (CNAM)   : " + fiche.getTotalAssurance() + " DT");
             System.out.println("Part à la charge patient : " + fiche.getTotalPatient() + " DT");
             
             if (fiche.getResteAPayer() > 0) {
-                System.out.println("\n Attention : Il reste " + fiche.getResteAPayer() + " DT impayés.");
+                System.out.println("\n Attention : Il reste " + fiche.getResteAPayer() + " DT impayes.");
             } else {
                 System.out.println("\n Ce patient est parfaitement à jour dans ses paiements.");
             }
@@ -134,7 +134,7 @@ public class PatientController {
             System.out.println("---Plus de details ");
             List<FactureMedicale> factures = fiche.getFactures();
             if (!factures.isEmpty()) {
-                System.out.println("\nDétail des factures :");
+                System.out.println("\nDetail des factures :");
                 for (FactureMedicale f : factures){
                     System.out.println(" Facture n° " + f.getNumFacture() + " | Montant : " + f.getMontantTTC() + " DT");
                 }

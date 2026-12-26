@@ -28,7 +28,7 @@ public class MenuPatientUI {
             System.out.println("0. Quitter");
             System.out.print("Donner votre choix : ");
 
-            // On lit le choix (on convertit le texte tapé en chiffre)
+            // On lit le choix (on convertit le texte tape en chiffre)
             String texteSaisi = clavier.nextLine();
             choix = Integer.parseInt(texteSaisi);
 

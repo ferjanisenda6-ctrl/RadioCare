@@ -50,7 +50,7 @@ public class ComptabiliteService {
                 + " | Recettes assurances : " + recettesAssurances
                 + " | Honoraires : " + honoraires
                 + " | Salaires : " + salaires
-                + " | TVA collectée : " + tvaCollectee
-                + " | Résultat : " + resultat;
+                + " | TVA collectee : " + tvaCollectee
+                + " | Resultat : " + resultat;
     }
 }

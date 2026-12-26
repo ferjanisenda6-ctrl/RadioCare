@@ -134,7 +134,7 @@ public class PatientDao implements GenericDao<Patient> {
         List<Patient> patients=lireFichier();
         for(Patient p: patients){
             if(p.getCIN_Matricule().equals(patient.getCIN_Matricule())){
-                throw new IllegalArgumentException("un patient avec le CIN "+patient.getCIN_Matricule()+" existe déjà");
+                throw new IllegalArgumentException("un patient avec le CIN "+patient.getCIN_Matricule()+" existe dejà");
             }
         }
         patients.add(patient);//si le patient n'existe pas on l'ajoute dans patients
@@ -170,7 +170,7 @@ public class PatientDao implements GenericDao<Patient> {
         return supprime;
     }
 
-    // Méthode pour compter le nombre de patients dans le fichier JSON
+    // Methode pour compter le nombre de patients dans le fichier JSON
     public long count(){
         return lireFichier().size();
     }

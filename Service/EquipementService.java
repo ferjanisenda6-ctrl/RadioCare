@@ -68,7 +68,7 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
         List<SalleRadiologie> salleRadiologies=salleDao.findAll();
         for(SalleRadiologie s:salleRadiologies){
             if(s.getIDEquipementAttribue()==id){
-                throw new ValidationException("Impossible de supprimer l'equipement car il est attribué à une salle!");
+                throw new ValidationException("Impossible de supprimer l'equipement car il est attribue à une salle!");
             }
 
         }
@@ -137,7 +137,7 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
             double pourcentageUsure=(totalecycles>0) ?(e.getHeurescumulees()/totalecycles)*100:0.0;
             String ligne="ID: "+e.getID_Equipement()
                +" | Type: "+e.getType()
-               +" | Cumulées: "+e.getHeurescumulees()
+               +" | Cumulees: "+e.getHeurescumulees()
                +" | Restantes: "+e.getHeuresRestantesMaintenance()
                +" |Usure: "+pourcentageUsure+" %"
                +" |Statut: "+e.getStatut();
@@ -148,7 +148,7 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
 
     }
     public void effectuerMaintenance(String id,double quota)throws EntiteIntrouvableException,ValidationException{
-        //le quota c'est le nombre de fonctionnement autorisé avant la prochaine maintenance prévue
+        //le quota c'est le nombre de fonctionnement autorise avant la prochaine maintenance prevue
         if(quota<=0){
             throw new ValidationException("le quota doit etre strictement positif!");
         }

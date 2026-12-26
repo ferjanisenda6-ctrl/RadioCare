@@ -21,7 +21,7 @@ public class EquipementImagerie {
         this.statut = statut;
         this.HeuresRestantesMaintenance=HeuresRestantesMaintenance;
     }
-    //constructor vide pour la sérialisation JSON
+    //constructor vide pour la serialisation JSON
     public EquipementImagerie() {
     }
 

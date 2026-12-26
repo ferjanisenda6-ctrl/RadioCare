@@ -47,14 +47,14 @@ public class RendezVousService {
     public void planifier(RendezVous rdv) throws ValidationException, EntiteIntrouvableException, ConflitException {
         validerIds(rdv);
         if (rdv.getDate() == null || rdv.getDate().isBefore(LocalDate.now())) {
-            throw new ValidationException("La date du rendez-vous ne doit pas être passée.");
+            throw new ValidationException("La date du rendez-vous ne doit pas être passee.");
         }
         Examen examen = examenDao.findById(rdv.getID_Examen());
         if (rdv.getDureeMinutes() <= 0) {
             rdv.setDureeMinutes(examen.getDureeMinutes());
         }
         if (rdv.getDureeMinutes() <= 0) {
-            throw new ValidationException("La durée du rendez-vous doit être supérieure à zéro.");
+            throw new ValidationException("La duree du rendez-vous doit être superieure à zero.");
         }
         rdv.setStatut(StatutRDV.PLANIFIEE);
         conflitService.verifier(rdv);
@@ -65,7 +65,7 @@ public class RendezVousService {
         RendezVous ancien = rdvDao.findById(rdv.getID_RDV());
         if (ancien == null) throw new EntiteIntrouvableException("Le rendez-vous est introuvable.");
         if (ancien.getStatut() != StatutRDV.PLANIFIEE) {
-            throw new ValidationException("Seul un rendez-vous planifié peut être modifié.");
+            throw new ValidationException("Seul un rendez-vous planifie peut être modifie.");
         }
         validerIds(rdv);
         conflitService.verifier(rdv);
@@ -75,7 +75,7 @@ public class RendezVousService {
     public void annuler(String id) throws EntiteIntrouvableException, ValidationException {
         RendezVous rdv = chercher(id);
         if (rdv.getStatut() != StatutRDV.PLANIFIEE) {
-            throw new ValidationException("Seul un rendez-vous planifié peut être annulé.");
+            throw new ValidationException("Seul un rendez-vous planifie peut être annule.");
         }
         rdv.setStatut(StatutRDV.ANNULE);
         rdvDao.update(rdv);
@@ -84,7 +84,7 @@ public class RendezVousService {
     public void demarrer(String id) throws EntiteIntrouvableException, ValidationException {
         RendezVous rdv = chercher(id);
         if (rdv.getStatut() != StatutRDV.PLANIFIEE) {
-            throw new ValidationException("Seul un rendez-vous planifié peut démarrer.");
+            throw new ValidationException("Seul un rendez-vous planifie peut demarrer.");
         }
         rdv.setStatut(StatutRDV.EN_COURS);
         rdvDao.update(rdv);
@@ -93,7 +93,7 @@ public class RendezVousService {
     public void terminer(String id) throws EntiteIntrouvableException, ValidationException, ConflitException {
         RendezVous rdv = chercher(id);
         if (rdv.getStatut() != StatutRDV.EN_COURS) {
-            throw new ValidationException("Seul un rendez-vous en cours peut être terminé.");
+            throw new ValidationException("Seul un rendez-vous en cours peut être termine.");
         }
         rdv.setStatut(StatutRDV.REALISE);
         rdvDao.update(rdv);
@@ -129,7 +129,7 @@ public class RendezVousService {
         if (rdv == null) throw new ValidationException("Le rendez-vous est obligatoire.");
         if (rdv.getHeureDebut() == null) throw new ValidationException("L'heure du rendez-vous est obligatoire.");
         if (!patientDao.existsById(rdv.getId_Patient())) throw new EntiteIntrouvableException("Patient introuvable.");
-        if (!medecinDao.existsById(rdv.getID_Medecin())) throw new EntiteIntrouvableException("Médecin introuvable.");
+        if (!medecinDao.existsById(rdv.getID_Medecin())) throw new EntiteIntrouvableException("Medecin introuvable.");
         if (!manipulateurDao.existsById(rdv.getID_manip())) throw new EntiteIntrouvableException("Manipulateur introuvable.");
         if (!salleDao.existsById(rdv.getId_Salle())) throw new EntiteIntrouvableException("Salle introuvable.");
         if (!examenDao.existsById(rdv.getID_Examen())) throw new EntiteIntrouvableException("Examen introuvable.");

@@ -22,11 +22,11 @@ public class PlanningController {
     public void verifierConflits(RendezVous rendezVous) {
         try {
             conflitService.verifier(rendezVous);
-            System.out.println("Aucun conflit détecté.");
+            System.out.println("Aucun conflit detecte.");
         } catch (ConflitException e) {
             System.out.println("Conflit de planning : " + e.getMessage());
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Entité introuvable : " + e.getMessage());
+            System.out.println("Entite introuvable : " + e.getMessage());
         }
     }
     
@@ -34,11 +34,11 @@ public class PlanningController {
     public void planifierRendezVous(RendezVous rendezVous) {
         try {
             rendezVousService.planifier(rendezVous);
-            System.out.println("Le rendez-vous a été planifié avec succès.");
+            System.out.println("Le rendez-vous a ete planifie avec succès.");
         } catch (ValidationException e) {
             System.out.println("Erreur de validation : " + e.getMessage());
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Entité introuvable : " + e.getMessage());
+            System.out.println("Entite introuvable : " + e.getMessage());
         } catch (ConflitException e) {
             System.out.println("Conflit de planning : " + e.getMessage());
         }
@@ -47,11 +47,11 @@ public class PlanningController {
     public void modifierRendezVous(RendezVous rendezVous) {
         try {
             rendezVousService.modifier(rendezVous);
-            System.out.println("Le rendez-vous a été modifié avec succès.");
+            System.out.println("Le rendez-vous a ete modifie avec succès.");
         } catch (ValidationException e) {
             System.out.println("Erreur de validation : " + e.getMessage());
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Entité introuvable : " + e.getMessage());
+            System.out.println("Entite introuvable : " + e.getMessage());
         } catch (ConflitException e) {
             System.out.println("Conflit de planning : " + e.getMessage());
         }
@@ -60,7 +60,7 @@ public class PlanningController {
     public void annulerRendezVous(String id) {
         try {
             rendezVousService.annuler(id);
-            System.out.println("Le rendez-vous a été annulé.");
+            System.out.println("Le rendez-vous a ete annule.");
         } catch (EntiteIntrouvableException e) {
             System.out.println("Rendez-vous introuvable : " + e.getMessage());
         } catch (ValidationException e) {
@@ -71,7 +71,7 @@ public class PlanningController {
     public void demarrerRendezVous(String id) {
         try {
             rendezVousService.demarrer(id);
-            System.out.println("Le rendez-vous a démarré.");
+            System.out.println("Le rendez-vous a demarre.");
         } catch (EntiteIntrouvableException e) {
             System.out.println("Rendez-vous introuvable : " + e.getMessage());
         } catch (ValidationException e) {
@@ -82,7 +82,7 @@ public class PlanningController {
     public void terminerRendezVous(String id) {
         try {
             rendezVousService.terminer(id);
-            System.out.println("Le rendez-vous est terminé.");
+            System.out.println("Le rendez-vous est termine.");
         } catch (EntiteIntrouvableException e) {
             System.out.println("Rendez-vous introuvable : " + e.getMessage());
         } catch (ValidationException e) {
@@ -103,7 +103,7 @@ public class PlanningController {
 
     public List<RendezVous> getPlanningHebdomadaire(LocalDate lundi) {
         if (lundi == null) {
-            System.out.println("Erreur : la date du lundi est obligatoire.");
+            System.out.println("Erreur : la date du lundi est obligatoire");
             return List.of();
         }
         return rendezVousService.getPlanningHebdo(lundi);
@@ -112,7 +112,7 @@ public class PlanningController {
     public void afficherPlanningHebdomadaire(LocalDate lundi) {
         List<RendezVous> planning = getPlanningHebdomadaire(lundi);
         if (planning.isEmpty()) {
-            System.out.println("Aucun rendez-vous planifié pour cette semaine.");
+            System.out.println("Aucun rendez-vous planifie pour cette semaine");
             return;
         }
 

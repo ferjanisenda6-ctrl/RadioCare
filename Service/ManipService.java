@@ -29,7 +29,7 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
         // Verification du CIN pour eviter les doublons dans les manipulateurs.
         for (ManipulateurRadio existing : manipulateurDao.findAll()) {
             if (existing.getCIN() == manipulateurRadio.getCIN()) {
-                throw new ConflitException("Un manipulateur avec ce CIN existe déjà.");
+                throw new ConflitException("Un manipulateur avec ce CIN existe dejà.");
             }
         }
 

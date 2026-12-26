@@ -9,7 +9,7 @@ import Controller.PersonneController;
 public class CalculerHonorairesUI {
     public void afficher(PersonneController controller, Scanner clavier) {
         System.out.println("--- CALCUL DES HONORAIRES DU MEDECIN ---");
-        System.out.print("Donner l'ID du médecin : ");
+        System.out.print("Donner l'ID du medecin : ");
         String id = clavier.nextLine();
         System.out.print("Donner le mois (AAAA-MM) : ");
         YearMonth mois;
@@ -20,7 +20,7 @@ public class CalculerHonorairesUI {
             return;
         }
         double montant = controller.calculerHonorairesMedecin(id, mois);
-        System.out.println("Honoraires du médecin pour " + mois + " : " + montant + " DT");
+        System.out.println("Honoraires du medecin pour " + mois + " : " + montant + " DT");
     }
 
 }
