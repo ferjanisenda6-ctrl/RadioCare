@@ -53,7 +53,7 @@ public class MaterielController {
         }
     }
 
-    public EquipementImagerie recherchEquipement(String id){
+    public EquipementImagerie rechercherEquipement(String id){
         try{
             return equipementService.rechercher(id);
         }catch(EntiteIntrouvableException e){
@@ -136,7 +136,7 @@ public class MaterielController {
         }
     }
 
-     public SalleRadiologie recherchSalle(String id){
+     public SalleRadiologie rechercherSalle(String id){
         try{
             return salleService.rechercher(id);
         }catch(EntiteIntrouvableException e){
@@ -146,7 +146,7 @@ public class MaterielController {
     public List<SalleRadiologie> listerSalles(){
         return salleService.lister();
     }
-    
+
 
 
 

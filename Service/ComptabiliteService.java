@@ -5,6 +5,8 @@ import DAO.PaiementDao;
 import Entity.FactureMedicale;
 import Entity.Paiement;
 
+import Service.ExceptionsServices.ValidationException;
+
 import java.time.YearMonth;
 
 
@@ -22,11 +24,13 @@ public class ComptabiliteService {
         
     }
 
-    public String bilanMensuel(YearMonth mois) {
+    public String bilanMensuel(YearMonth mois) throws ValidationException{
         double recettesPatients = 0;
         double recettesAssurances = 0;
         double tvaCollectee = 0;
 
+        if(mois==null)
+            throw new ValidationException("le mois ne peut pas etre nul");
         for (Paiement paiement : paiementDao.findAll()) {
             if (paiement.getDatePaiement() != null
                     && YearMonth.from(paiement.getDatePaiement()).equals(mois)) {

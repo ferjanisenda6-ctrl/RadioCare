@@ -163,9 +163,14 @@ public class FactureController {
 
     public String getBilanMensuel(YearMonth mois) {
         try{
+<<<<<<< HEAD
             return comptabiliteService.bilanMensuel(mois);
 
         }catch (ValidationException e){
+=======
+            return comptabiliteService.bilanMensuel(mois) ;
+        }catch(ValidationException e){
+>>>>>>> e77c308d59398a685ea578eb5ddf6ecafe8b7d40
             return e.getMessage();
         }
         
