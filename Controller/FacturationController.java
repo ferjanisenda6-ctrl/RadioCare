@@ -22,11 +22,8 @@ public class FacturationController {
     private final FactureService factureService;
     private final CompteRenduService compteRenduService;
     private final PaiementService paiementService;
-    private final PaiementDao paiementDao = new PaiementDao();
+   
     
-
-    
-
     public FacturationController(FactureService factureService, CompteRenduService compteRenduService,
             PaiementService paiementService) {
         this.factureService = factureService;
