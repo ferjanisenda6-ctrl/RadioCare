@@ -7,7 +7,7 @@ import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
 
 import java.util.List;
-
+import util.IdGenerator;
 import DAO.ExamenDao;
 import DAO.RdvDao;
 
@@ -15,16 +15,19 @@ import DAO.RdvDao;
 
 public class Examenservice implements CRUDService<Examen> {
     private final ExamenDao examenDao;
-    
+    private final RdvDao rdvDao;
 
     
-    public Examenservice(ExamenDao examenDao) {
+    public Examenservice(ExamenDao examenDao, RdvDao rdvDao) {
         this.examenDao = examenDao;
-        
+        this.rdvDao = rdvDao;
     }
 
     @Override
     public void ajouter(Examen examen) throws ValidationException, ConflitException {
+        //generation de l'id dans la couche service:
+        String id=IdGenerator.genererIdString("EXAM", examenDao.findAll(), Examen::getID_Examen);
+        examen.setID_Examen(id);
         validerExamen(examen);
         if(examenDao.findById(examen.getID_Examen())!=null){
             throw new ConflitException("l'ID de l'examen existe deja donc impossible d'ajouter un nouveau rendez-vous pour cet examen");
@@ -43,7 +46,6 @@ public class Examenservice implements CRUDService<Examen> {
     @Override
     public void supprimer(String id) throws ValidationException, EntiteIntrouvableException {
         validerExamen(rechercher(id));
-        RdvDao rdvDao = new RdvDao();
         List<RendezVous> rendezVous = rdvDao.findAll();
         for (RendezVous rdv : rendezVous) {
             if(rdv.getID_Examen().equals(id) && rdv.getStatut() != Entity.enums.StatutRDV.ANNULE) {
@@ -112,5 +114,3 @@ public class Examenservice implements CRUDService<Examen> {
         }
     }
 }
-
-    

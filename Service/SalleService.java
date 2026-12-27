@@ -13,7 +13,7 @@ import DAO.RdvDao;
 import Service.ExceptionsServices.*;
 import Service.ExceptionsServices.ConflitException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
-
+import util.IdGenerator;
 
 import java.time.*;
 import java.util.List;
@@ -46,6 +46,8 @@ public class SalleService implements CRUDService<SalleRadiologie>{
 
     @Override
     public void ajouter(SalleRadiologie salle) throws ValidationException,EntiteIntrouvableException, ConflitException {
+        String id=IdGenerator.genererIdString("SAL",salleDao.findAll(), SalleRadiologie::getId_Salle);
+        salle.setId_Salle(id);
         validerSalle(salle);
         if(salleDao.existsById(salle.getId_Salle())){
             throw new ConflitException("la salle d'ID "+salle.getId_Salle()+" deja existe!");
@@ -134,9 +136,6 @@ public class SalleService implements CRUDService<SalleRadiologie>{
         return false;
 
     }
-
-    
-    
     
 
 }
