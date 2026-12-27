@@ -20,7 +20,7 @@ public class MaterielController {
         this.salleService = salleService;
     }
     //CRUD de l'equipement:
-    public String ajouterEquipement(EquipementImagerie E)throws ValidationException,ConflitException{
+    public String ajouterEquipement(EquipementImagerie E){
         try{
             equipementService.ajouter(E);
             return "l'equipement est ajoute avec succes";
