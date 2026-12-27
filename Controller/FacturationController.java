@@ -169,5 +169,24 @@ public class FactureController {
         }
     }
 
+<<<<<<< Updated upstream:Controller/FacturationController.java
+=======
+    public String getBilanMensuel(YearMonth mois) {
+        try{
+            return comptabiliteService.bilanMensuel(mois);
+
+        }catch (ValidationException e){
+            return e.getMessage();
+        }
+        
+    }
+
+    public void afficherBilanMensuel(YearMonth mois) {
+        String bilan = getBilanMensuel(mois);
+        if (!bilan.isEmpty()) {
+            System.out.println(bilan);
+        }
+    }
+>>>>>>> Stashed changes:Controller/FactureController.java
 
 }
