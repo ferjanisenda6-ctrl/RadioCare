@@ -86,8 +86,7 @@ public class EquipementService {
 
     }
 
-    public EquipementImagerie rechercher(String id)
-            throws EntiteIntrouvableException, ValidationException {
+    public EquipementImagerie rechercher(String id) throws EntiteIntrouvableException, ValidationException {
         EquipementImagerie E=equipementDao.findById(id);
         if(E==null){
             throw new EntiteIntrouvableException("l'equipement n'existe pas!");
