@@ -18,61 +18,58 @@ public class PatientController {
     }
 
     //l'ajout d'un patient
-    public void ajouterPatient (Patient nouveuPatient)throws ValidationException,ConflitException{
+    public String ajouterPatient (Patient nouveuPatient)throws ValidationException,ConflitException{
         try{
             patientService.ajouter(nouveuPatient);
-            System.out.println("le nouveau patient a ete enregistre dans le système avec succes ");
+            return "le nouveau patient a ete enregistre dans le système avec succes ";
         }catch(ValidationException e){
-            System.out.println("il manque quelques informations :"+e.getMessage());
+            return "il manque quelques informations :"+e.getMessage();
         }catch(ConflitException e){
-            System.out.println(e.getMessage()+" : verifier quelques informations .");
+            return e.getMessage()+" : verifier quelques informations ";
         }
     }
 
     //Modifier patient 
-    public void modifierPatient(String cin, Patient nouvellesInfos) {
+    public String modifierPatient(String cin, Patient nouvellesInfos) {
         try {
             patientService.modifier(cin, nouvellesInfos); 
-            System.out.println("Les informations du patient ont ete mises à jour !");
+            return "Les informations du patient ont ete mises à jour ";
         } catch (Exception e) {
-            System.out.println("Erreur lors de la modification : " + e.getMessage());
+            return "Erreur lors de la modification : " + e.getMessage();
         }
     }
 
     // ensuite on va traiter supprimerPatient 
-    public void supprimerPatient(String CIN){
+    public String supprimerPatient(String CIN){
         if (CIN == null) {
-            System.out.println("Erreur : aucun patient selectionne.");
-            return;
+            return "Erreur : aucun patient selectionne";
         }
         try{
             if (patientService.rechercher(CIN) == null) {
-                System.out.println("Erreur : aucun patient selectionne.");
-                return;
+                return "Erreur : aucun patient selectionne";
             }
             patientService.supprimer(CIN);
-            System.out.println("le patient avec un CIN = "+CIN+" a ete supprimer du systeme .");
+            return "le patient avec un CIN = "+CIN+" a ete supprimer du systeme ";
+            
         }catch(EntiteIntrouvableException e){
-            System.out.println("on ne peut pas supprimer le dossier du patient(CIN="+CIN+" )  : "+e.getMessage());
+            return "on ne peut pas supprimer le dossier du patient(CIN="+CIN+" )  : "+e.getMessage();
         }
     }
 
     //afficher un patient 
-    public void chercherPatient(String CIN){
+    public String chercherPatient(String CIN){
         try{
             Patient patient = patientService.rechercher(CIN);
-
             if (patient==null){
-                System.out.println("le patient avec CIN = "+CIN+" n'existe pas dans le systeme .");
+                return "le patient avec CIN = "+CIN+" n'existe pas dans le systeme ";
             }else{
-                System.out.println("** les informations du patient **");
-                System.out.println("l'identifiant : CIN = "+CIN);
-                System.out.println("le nom est "+patient.getNom()+" et le prenom "+patient.getPrenom());
-                System.out.println("N° de telephone  : " + patient.getTelephone());
-                System.out.println("**************\n");
+                return "** les informations du patient ** \n l'identifiant : CIN = "+CIN+
+                        "\nle nom est "+patient.getNom()+" et le prenom "+patient.getPrenom()+
+                        "\n N° de telephone  : " + patient.getTelephone()+
+                        "\n **************\n";
             }
         }catch(EntiteIntrouvableException e){
-            System.out.println("Erreur : le patient avec CIN = "+CIN+" n'existe pas dans le systeme .");
+            return "Erreur : le patient avec CIN = "+CIN+" n'existe pas dans le systeme ";
         }
     }
 

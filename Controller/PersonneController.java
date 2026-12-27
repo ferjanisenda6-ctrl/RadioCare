@@ -25,34 +25,34 @@ public class PersonneController {
     }
 
     // Medecins
-    public void ajouterMedecin(MedecinRadiologue medecin) {
+    public String ajouterMedecin(MedecinRadiologue medecin) {
         try {
             medecinService.ajouter(medecin);
-            System.out.println("Le medecin a ete ajoute");
+            return "Le medecin a ete ajoute";
         } catch (ValidationException e) {
-            System.out.println("Erreur : " + e.getMessage());
+            return "Erreur : " + e.getMessage();
         }
     }
 
-    public void modifierMedecin(String id, MedecinRadiologue medecin) {
+    public String modifierMedecin(String id, MedecinRadiologue medecin) {
         try {
             medecinService.modifier(id, medecin);
-            System.out.println("Les informations du medecin ont ete modifiees");
+            return "Les informations du medecin ont ete modifiees";
         } catch (ValidationException e) {
-            System.out.println("Erreur : " + e.getMessage());
+            return "Erreur : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Medecin introuvable : " + e.getMessage());
+            return "Medecin introuvable : " + e.getMessage();
         }
     }
 
-    public void supprimerMedecin(String id) {
+    public String supprimerMedecin(String id) {
         try {
             medecinService.supprimer(id);
-            System.out.println("Le medecin a ete supprime");
+            return "Le medecin a ete supprime";
         } catch (ValidationException e) {
-            System.out.println("Erreur : " + e.getMessage());
+            return "Erreur : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Medecin introuvable : " + e.getMessage());
+            return "Medecin introuvable : " + e.getMessage();
         }
     }
 
@@ -80,36 +80,36 @@ public class PersonneController {
     }
 
     // Manipulateurs
-    public void ajouterManipulateur(ManipulateurRadio manipulateur) {
+    public String ajouterManipulateur(ManipulateurRadio manipulateur) {
         try {
             manipulateurService.ajouter(manipulateur);
-            System.out.println("Le manipulateur radio a ete ajoute");
+            return "Le manipulateur radio a ete ajoute";
         } catch (ValidationException e) {
-            System.out.println("Erreur : " + e.getMessage());
+            return "Erreur : " + e.getMessage();
         } catch (ConflitException e) {
-            System.out.println("Erreur : " + e.getMessage());
+            return "Erreur : " + e.getMessage();
         }
     }
 
-    public void modifierManipulateur(String id, ManipulateurRadio manipulateur) {
+    public String modifierManipulateur(String id, ManipulateurRadio manipulateur) {
         try {
             manipulateurService.modifier(id, manipulateur);
-            System.out.println("Les informations du manipulateur ont ete modifiees");
+            return "Les informations du manipulateur ont ete modifiees";
         } catch (ValidationException e) {
-            System.out.println("Erreur : " + e.getMessage());
+            return "Erreur : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Manipulateur introuvable : " + e.getMessage());
+            return "Manipulateur introuvable : " + e.getMessage();
         }
     }
 
-    public void supprimerManipulateur(String id) {
+    public String supprimerManipulateur(String id) {
         try {
             manipulateurService.supprimer(id);
-            System.out.println("Le manipulateur radio a ete supprime");
+            return "Le manipulateur radio a ete supprime";
         } catch (ValidationException e) {
-            System.out.println("Erreur : " + e.getMessage());
+            return "Erreur : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Manipulateur introuvable : " + e.getMessage());
+            return "Manipulateur introuvable : " + e.getMessage();
         }
     }
 

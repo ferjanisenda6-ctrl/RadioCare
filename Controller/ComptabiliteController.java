@@ -17,9 +17,6 @@ public class ComptabiliteController {
         }catch(ValidationException e){
             return e.getMessage();
         }
-
-       
-
     }
 
 }

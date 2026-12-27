@@ -99,7 +99,7 @@ public class ExamenDao implements GenericDao<Examen> {
     }
     public Examen findByLibelle(String libelle){
         for(Examen examen : lireFichier()){
-            if(examen.getLibelle().equals(libelle)){
+            if (libelle != null && libelle.equals(examen.getLibelle().toString())){
                 return examen;
             }
         }
