@@ -1,5 +1,6 @@
 package Entity;
 
+import java.util.List;
 import java.util.Objects;
 
 import Entity.enums.Habilitations;
@@ -8,7 +9,7 @@ public class ManipulateurRadio {
     private String ID_manip;
     private int CIN;
     private String nom,prenom;
-    private Habilitations habilitations;
+    private List<Habilitations> habilitations;
     private double TarifHoraire;
     private boolean StatutDispo;
     private int nbGardesMois;
@@ -16,7 +17,7 @@ public class ManipulateurRadio {
     public ManipulateurRadio(){} //construteur vide : pour JSON
 
     
-    public ManipulateurRadio(String iD_manip, int cIN, String nom, String prenom, Habilitations habilitations,
+    public ManipulateurRadio(String iD_manip, int cIN, String nom, String prenom, List<Habilitations> habilitations,
             double tarifHoraire, boolean statutDispo,int nbGardesMois) {
         this.ID_manip = iD_manip;
         this.CIN = cIN;
@@ -54,10 +55,10 @@ public class ManipulateurRadio {
     public void setPrenom(String prenom) {
         this.prenom = prenom;
     }
-    public Habilitations getHabilitations() {
-        return habilitations;
+    public List<Habilitations> getHabilitations() {
+        return this.habilitations ;
     }
-    public void setHabilitations(Habilitations habilitations) {
+    public void setHabilitations(List<Habilitations> habilitations) {
         this.habilitations = habilitations;
     }
     public double getTarifHoraire() {

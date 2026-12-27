@@ -5,7 +5,7 @@ import java.util.Scanner;
 import Controller.PersonneController;
 import Entity.ManipulateurRadio;
 import Entity.enums.Habilitations;
-import util.IdGenerator;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,8 +19,6 @@ public class AjouterManipulateurUI {
             for (ManipulateurRadio manipulateurExistant : controller.listerManipulateurs()) {
                 ids.add(manipulateurExistant.getID_manip());
             }
-            
-            String id = IdGenerator.genererIdString("MAN", ids, value -> value);
 
             System.out.print("Entrez le CIN : ");
             int cin = Integer.parseInt(clavier.nextLine());
@@ -29,8 +27,14 @@ public class AjouterManipulateurUI {
             System.out.print("Entrez le Prenom : ");
             String prenom = clavier.nextLine();
             System.out.print("Entrez l'Habilitation (IRM / SCANNER / RAYONS_X) : ");
-            Habilitations habilitation =
-                    Habilitations.valueOf(clavier.nextLine().trim().toUpperCase());
+            String saisieHabilitations = clavier.nextLine().trim().toUpperCase();
+            List<Habilitations> habilitation = new ArrayList<>();
+            for (String valeur : saisieHabilitations.split("/")) {
+                String habilitationNettoyee = valeur.trim();
+                if (!habilitationNettoyee.isEmpty()) {
+                    habilitation.add(Habilitations.valueOf(habilitationNettoyee));
+                }
+            }
             System.out.print("Entrez le Tarif horaire : ");
             double tarif = Double.parseDouble(clavier.nextLine());
             System.out.print("Disponible (true / false) : ");
@@ -39,7 +43,7 @@ public class AjouterManipulateurUI {
             int gardes = Integer.parseInt(clavier.nextLine());
 
             ManipulateurRadio manipulateur = new ManipulateurRadio(
-                    id, cin, nom, prenom, habilitation, tarif, disponible, gardes);
+                    null, cin, nom, prenom, habilitation, tarif, disponible, gardes);
             controller.ajouterManipulateur(manipulateur);
         } catch (NumberFormatException e) {
             System.out.println("Erreur : vous devez entrer des nombres valides.");

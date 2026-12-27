@@ -124,9 +124,9 @@ public class ConflitService {
         if(manip==null){
             throw new EntiteIntrouvableException("le manipulateur radio est introuvable!");
         }
-        if((E.getType()==Type.IRM && manip.getHabilitations()!=Habilitations.IRM) || 
-        (E.getType()==Type.SCANNER_CT && manip.getHabilitations()!=Habilitations.SCANNER)
-        || (E.getType()==Type.TABLE_RX && manip.getHabilitations()!=Habilitations.RAYONS_X)){
+        if((E.getType()==Type.IRM && !manip.getHabilitations().contains(Habilitations.IRM)) || 
+        (E.getType()==Type.SCANNER_CT && !manip.getHabilitations().contains(Habilitations.SCANNER))
+        || (E.getType()==Type.TABLE_RX && !manip.getHabilitations().contains(Habilitations.RAYONS_X))){
             throw new ConflitException("Incompatibilite d'habilitaion du manipulateur radio!");
             
         }

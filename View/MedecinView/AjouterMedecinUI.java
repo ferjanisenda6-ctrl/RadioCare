@@ -19,8 +19,6 @@ public class AjouterMedecinUI {
             for (MedecinRadiologue medecinExistant : controller.listerMedecins()) {
                 ids.add(medecinExistant.getID_Medecin());
             }
-            
-            String id = IdGenerator.genererIdString("MED",ids,value -> value);
 
             System.out.print("Entrez le CIN : ");
             int cin = Integer.parseInt(clavier.nextLine());
@@ -36,7 +34,7 @@ public class AjouterMedecinUI {
             boolean disponible = Boolean.parseBoolean(clavier.nextLine());
 
             MedecinRadiologue medecin =
-                    new MedecinRadiologue(id, cin, nom, prenom, specialite, tarif, disponible);
+                    new MedecinRadiologue(null, cin, nom, prenom, specialite, tarif, disponible);
             controller.ajouterMedecin(medecin);
         } catch (NumberFormatException e) {
             System.out.println("Erreur : vous devez entrer des nombres valides.");
