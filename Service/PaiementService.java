@@ -22,7 +22,7 @@ public class PaiementService {
         this.factureDao = factureDao;
         this.patientDao = patientDao;
     }
-    public void enregistrerPaiment(int numFacture,double montantRecu,ModePaiement modePaiement, String referencePreuve) throws ValidationException,EntiteIntrouvableException{
+    public Paiement enregistrerPaiment(int numFacture,double montantRecu,ModePaiement modePaiement, String referencePreuve) throws ValidationException,EntiteIntrouvableException{
         //1.validations
         if(montantRecu<=0){
             throw new ValidationException("le montant recu doit etre superieur strictement a 0!");
@@ -64,7 +64,7 @@ public class PaiementService {
        
         //5.creer le paiement et le sauvegarder
         Paiement paiement=new Paiement(
-            IdGenerator.genererIdString("PAI",paiementDao.findAll(),Paiement::getID_Paiement),
+            IdGenerator.genererIdString("PAI",paiements,Paiement::getID_Paiement),
             numFacture,
             LocalDate.now(),
             montantRecu,
@@ -83,6 +83,8 @@ public class PaiementService {
             facture.setStatutPaiement(StatutPaiement.REGLEE);
             factureDao.update(facture);
         }
+        return paiement;
     }
+    
 
 }
