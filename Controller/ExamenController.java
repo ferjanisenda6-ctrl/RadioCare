@@ -1,5 +1,4 @@
 package Controller;
-import Entity.EquipementImagerie;
 import Entity.Examen;
 import Service.Examenservice;
 import Service.ExceptionsServices.*;

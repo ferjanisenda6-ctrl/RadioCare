@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.io.Reader;
 import java.io.Writer;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -76,7 +77,7 @@ public class RdvDao implements GenericDao<RendezVous> {
         }
         return null;
     }
-    public RendezVous findByDate(String date){
+    public RendezVous findByDate(LocalDate date){
         if(date==null)
             return null;
         for(RendezVous Rdv:lireFichier()){

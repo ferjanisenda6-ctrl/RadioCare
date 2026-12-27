@@ -40,7 +40,7 @@ public class MainController {
         PlanningController planningController=new PlanningController(rendezVousService, conflitService);
         ExamenController examenController=new ExamenController(examenservice);
         ComptabiliteController comptabiliteController=new ComptabiliteController(comptabiliteService);
-        FactureController factureController=new FactureController(factureService, comptabiliteService);
+        FacturationController factureController=new FacturationController(factureService, comptabiliteService);
         
 
         

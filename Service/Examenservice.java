@@ -15,12 +15,12 @@ import DAO.RdvDao;
 
 public class Examenservice implements CRUDService<Examen> {
     private final ExamenDao examenDao;
-    private final RdvDao rdvDao;
+    
 
     
-    public Examenservice(ExamenDao examenDao, RdvDao rdvDao) {
+    public Examenservice(ExamenDao examenDao) {
         this.examenDao = examenDao;
-        this.rdvDao = rdvDao;
+        
     }
 
     @Override
@@ -43,6 +43,7 @@ public class Examenservice implements CRUDService<Examen> {
     @Override
     public void supprimer(String id) throws ValidationException, EntiteIntrouvableException {
         validerExamen(rechercher(id));
+        RdvDao rdvDao = new RdvDao();
         List<RendezVous> rendezVous = rdvDao.findAll();
         for (RendezVous rdv : rendezVous) {
             if(rdv.getID_Examen().equals(id) && rdv.getStatut() != Entity.enums.StatutRDV.ANNULE) {

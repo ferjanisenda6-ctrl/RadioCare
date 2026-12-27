@@ -19,76 +19,76 @@ public class PlanningController {
         this.conflitService = conflitService;
     }
 
-    public void verifierConflits(RendezVous rendezVous) {
+    public String verifierConflits(RendezVous rendezVous) {
         try {
             conflitService.verifier(rendezVous);
-            System.out.println("Aucun conflit detecte.");
+            return "Aucun conflit detecte" ;
         } catch (ConflitException e) {
-            System.out.println("Conflit de planning : " + e.getMessage());
+            return "Conflit de planning : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Entite introuvable : " + e.getMessage());
+            return "Entite introuvable : " + e.getMessage();
         }
     }
     
 
-    public void planifierRendezVous(RendezVous rendezVous) {
+    public String planifierRendezVous(RendezVous rendezVous) {
         try {
             rendezVousService.planifier(rendezVous);
-            System.out.println("Le rendez-vous a ete planifie avec succès.");
+            return "Le rendez-vous a ete planifie avec succès.";
         } catch (ValidationException e) {
-            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Entite introuvable : " + e.getMessage());
+            return "Entite introuvable : " + e.getMessage();
         } catch (ConflitException e) {
-            System.out.println("Conflit de planning : " + e.getMessage());
+            return "Conflit de planning : " + e.getMessage();
         }
     }
 
-    public void modifierRendezVous(RendezVous rendezVous) {
+    public String modifierRendezVous(RendezVous rendezVous) {
         try {
             rendezVousService.modifier(rendezVous);
-            System.out.println("Le rendez-vous a ete modifie avec succès.");
+            return "Le rendez-vous a ete modifie avec succès";
         } catch (ValidationException e) {
-            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Entite introuvable : " + e.getMessage());
+            return "Entite introuvable : " + e.getMessage();
         } catch (ConflitException e) {
-            System.out.println("Conflit de planning : " + e.getMessage());
+            return "Conflit de planning : " + e.getMessage();
         }
     }
 
-    public void annulerRendezVous(String id) {
+    public String annulerRendezVous(String id) {
         try {
             rendezVousService.annuler(id);
-            System.out.println("Le rendez-vous a ete annule.");
+            return "Le rendez-vous a ete annule ";
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Rendez-vous introuvable : " + e.getMessage());
+            return "Rendez-vous introuvable : " + e.getMessage();
         } catch (ValidationException e) {
-            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
         }
     }
 
-    public void demarrerRendezVous(String id) {
+    public String demarrerRendezVous(String id) {
         try {
             rendezVousService.demarrer(id);
-            System.out.println("Le rendez-vous a demarre.");
+            return "Le rendez-vous a demarre";
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Rendez-vous introuvable : " + e.getMessage());
+            return "Rendez-vous introuvable : " + e.getMessage();
         } catch (ValidationException e) {
-            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
         }
     }
 
-    public void terminerRendezVous(String id) {
+    public String terminerRendezVous(String id) {
         try {
             rendezVousService.terminer(id);
-            System.out.println("Le rendez-vous est termine.");
+            return "Le rendez-vous est termine";
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Rendez-vous introuvable : " + e.getMessage());
+            return "Rendez-vous introuvable : " + e.getMessage();
         } catch (ValidationException e) {
-            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
         } catch (ConflitException e) {
-            System.out.println("Conflit de planning : " + e.getMessage());
+            return "Conflit de planning : " + e.getMessage();
         }
     }
 
@@ -112,8 +112,8 @@ public class PlanningController {
     public void afficherPlanningHebdomadaire(LocalDate lundi) {
         List<RendezVous> planning = getPlanningHebdomadaire(lundi);
         if (planning.isEmpty()) {
-            System.out.println("Aucun rendez-vous planifie pour cette semaine");
-            return;
+            System.out.println();
+            
         }
 
         System.out.println("Planning hebdomadaire (" + planning.size() + " rendez-vous) :");

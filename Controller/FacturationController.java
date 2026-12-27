@@ -4,11 +4,13 @@ package Controller;
 import java.util.ArrayList;
 import java.util.List;
 
-import DAO.CompteRenduDao;
+import DAO.PaiementDao;
+import Entity.CompteRenduMedical;
 import Entity.FactureMedicale;
+import Entity.Paiement;
 import Entity.RendezVous;
 import Entity.enums.StatutPaiement;
-import Service.ComptabiliteService;
+
 import Service.CompteRenduService;
 import Service.FactureService;
 import Service.PaiementService;
@@ -16,21 +18,22 @@ import Service.ExceptionsServices.ConflitException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
 
-public class FactureController {
+public class FacturationController {
     private final FactureService factureService;
     private final CompteRenduService compteRenduService;
     private final PaiementService paiementService;
+    private final PaiementDao paiementDao = new PaiementDao();
     
 
     
 
-    public FactureController(FactureService factureService, CompteRenduService compteRenduService,
+    public FacturationController(FactureService factureService, CompteRenduService compteRenduService,
             PaiementService paiementService) {
         this.factureService = factureService;
         this.compteRenduService = compteRenduService;
         this.paiementService = paiementService;
     }
-
+    // creation de'une nouvelle facture
     public FactureMedicale creerFacture(String idRdv) {
         try {
             FactureMedicale facture = factureService.creerFacture(idRdv);
@@ -45,7 +48,7 @@ public class FactureController {
         }
         return null;
     }
-
+    //la creation d'une facture depuis  un rdv
     public FactureMedicale genererDepuisRdv(RendezVous rendezVous) {
         try {
             FactureMedicale facture = factureService.genererDepuisRdv(rendezVous);
@@ -61,41 +64,42 @@ public class FactureController {
         return null;
     }
 
-    public void ajouterFacture(FactureMedicale facture) {
+    
+    public String ajouterFacture(FactureMedicale facture) {
         try {
             factureService.ajouter(facture);
-            System.out.println("La facture a ete ajoutee.");
+            return "La facture a ete ajoutee.";
         } catch (ValidationException e) {
-            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Entite introuvable : " + e.getMessage());
+            return "Entite introuvable : " + e.getMessage();
         } catch (ConflitException e) {
-            System.out.println("Conflit de facturation : " + e.getMessage());
+            return "Conflit de facturation : " + e.getMessage();
         }
     }
-
-    public void modifierFacture(String id, FactureMedicale facture) {
+//la modification d'une facture
+    public String modifierFacture(String id, FactureMedicale facture) {
         try {
             factureService.modifier(id, facture);
-            System.out.println("La facture a ete modifiee.");
+            return "La facture a ete modifiee.";
         } catch (ValidationException e) {
-            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Facture introuvable : " + e.getMessage());
+            return "Facture introuvable : " + e.getMessage();
         }
     }
 
-    public void supprimerFacture(String id) {
+    public String supprimerFacture(String id) {
         try {
             factureService.supprimer(id);
-            System.out.println("La facture a ete supprimee.");
+            return "La facture a ete supprimee.";
         } catch (ValidationException e) {
-            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
         } catch (EntiteIntrouvableException e) {
-            System.out.println("Facture introuvable : " + e.getMessage());
+            return "Facture introuvable : " + e.getMessage();
         }
     }
-
+//Rechercher une facture par son numéro
     public FactureMedicale rechercherFacture(String id) {
         try {
             return factureService.rechercher(id);
@@ -106,15 +110,7 @@ public class FactureController {
         }
         return null;
     }
-
-    public FactureMedicale rechercherFacture(int numFacture) {
-        FactureMedicale facture = factureService.rechercher(numFacture);
-        if (facture == null) {
-            System.out.println("Facture introuvable : n° " + numFacture);
-        }
-        return facture;
-    }
-
+//Afficher toutes les factures
     public List<FactureMedicale> listerFactures() {
         return factureService.lister();
     }
@@ -123,7 +119,6 @@ public class FactureController {
         List<FactureMedicale> factures = listerFactures();
         if (factures.isEmpty()) {
             System.out.println("Aucune facture enregistree.");
-            return;
         }
         System.out.println("Liste des factures (" + factures.size() + ") :");
         for (FactureMedicale facture : factures) {
@@ -151,12 +146,12 @@ public class FactureController {
         }
     }
 
-    public void marquerFacturesEnRetard(int nombreJours) {
+    public String marquerFacturesEnRetard(int nombreJours) {
         try {
             factureService.marquerEnRetard(nombreJours);
-            System.out.println("Les factures en retard ont ete mises à jour.");
+            return "Les factures en retard ont ete mises à jour.";
         } catch (ValidationException e) {
-            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
         }
     }
 
@@ -168,6 +163,77 @@ public class FactureController {
             return 0;
         }
     }
+    //Enregistrer le paiement d'une facture
+    public String enregistrerPaiement(Paiement paiement){
+        if (paiement == null) {
+            System.out.println("Erreur : le paiement est obligatoire.");
+            return "Erreur : paiement obligatoire";
+        }
+        try {
+            paiementService.enregistrerPaiment(
+                    paiement.getNumFacture(),
+                    paiement.getMontantRecu(),
+                    paiement.getModePaiement(),
+                    paiement.getReferenceTextuellePreuve());
+            System.out.println("Le paiement a ete enregistre.");
+            return "Paiement enregistre";
+        } catch (ValidationException e) {
+            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
+        } catch (EntiteIntrouvableException e) {
+            System.out.println("Entite introuvable : " + e.getMessage());
+            return "Entite introuvable : " + e.getMessage();
+        }
+    }
 
-
+    //Consulter le montant restant à payer
+    public double getResteAPayer(String NumFacture){
+        if (NumFacture == null || NumFacture.isBlank()) {
+            System.out.println("Erreur : le numero de facture est obligatoire.");
+            return 0;
+        }
+        try {
+            int numFacture = Integer.parseInt(NumFacture);
+            FactureMedicale facture = factureService.rechercher(String.valueOf(numFacture));
+            double totalPaye = 0;
+            for (Paiement paiement : paiementDao.findAll()) {
+                if (paiement.getNumFacture() == numFacture) {
+                    totalPaye += paiement.getMontantRecu();
+                }
+            }
+            double reste = facture.getPartPatient() - totalPaye;
+            return reste < 0 ? 0 : reste;
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : le numero de facture doit etre numerique.");
+        } catch (ValidationException e) {
+            System.out.println("Erreur de validation : " + e.getMessage());
+        } catch (EntiteIntrouvableException e) {
+            System.out.println("Facture introuvable : " + e.getMessage());
+        }
+        return 0;
+    }
+    //Créer un compte rendu médical associé à un RDV
+    public String creerCompteRendu(CompteRenduMedical compteRenduMedical){
+        if (compteRenduMedical == null) {
+            System.out.println("Erreur : le compte rendu medical est obligatoire.");
+            return "Erreur : compte rendu obligatoire";
+        }
+        try {
+            compteRenduService.creerPourRdv(
+                    compteRenduMedical.getID_RDV(),
+                    compteRenduMedical.getRefOrdonnanceTextuelle(),
+                    compteRenduMedical.getTranscriptionDiagnosticTextuel(),
+                    compteRenduMedical.getCodeResultat());
+            CompteRenduMedical cree = compteRenduService.CompteRenduParRdv(
+                    compteRenduMedical.getID_RDV());
+            System.out.println("Le compte rendu medical a ete cree.");
+            return cree.getID_CompteRenduMedical();
+        } catch (ValidationException e) {
+            System.out.println("Erreur de validation : " + e.getMessage());
+            return "Erreur de validation : " + e.getMessage();
+        } catch (EntiteIntrouvableException e) {
+            System.out.println("Entite introuvable : " + e.getMessage());
+            return "Entite introuvable : " + e.getMessage();
+        }
+    }
 }

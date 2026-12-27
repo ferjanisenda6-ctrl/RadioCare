@@ -122,10 +122,6 @@ public class FactureService implements CRUDService<FactureMedicale>{
         return facture;
     }
 
-    public FactureMedicale rechercher(int numFacture) {
-        return factureDao.findById(String.valueOf(numFacture));
-    }
-
     public List<FactureMedicale> lister() {
         return factureDao.findAll();
     }

@@ -93,7 +93,7 @@ public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
             return null;
         }
         for (ManipulateurRadio m: lireFichier()){
-            if (cin.equals(m.getCIN())){
+            if (cin.equals(String.valueOf(m.getCIN()))){
                 return m;
             }
         }

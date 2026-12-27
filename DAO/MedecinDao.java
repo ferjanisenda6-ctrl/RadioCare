@@ -104,7 +104,7 @@ public class MedecinDao implements GenericDao<MedecinRadiologue> {
     public List<MedecinRadiologue> findBySpecialite(String specialite) {
         List<MedecinRadiologue> result = new ArrayList<>();
         for (MedecinRadiologue m : lireFichier()) {
-            if (specialite.equals(m.getSpecialite())) {
+            if (specialite.equals(m.getSpecialite().toString())) {
                 result.add(m);
             }
         }
