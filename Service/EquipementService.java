@@ -11,12 +11,11 @@ import DAO.RdvDao;
 import DAO.SalleDao;
 
 import Service.ExceptionsServices.*;
-import Service.ExceptionsServices.ConflitException;
-import Service.ExceptionsServices.EntiteIntrouvableException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import util.*;
 
 
 public class EquipementService implements CRUDService<EquipementImagerie> {
@@ -43,6 +42,15 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
 
     @Override
     public void ajouter(EquipementImagerie E) throws ValidationException, ConflitException {
+        //generation de l'id 
+        String id = IdGenerator.genererIdString(
+            "ED",
+            equipementDao.findAll(),
+            EquipementImagerie::getID_Equipement
+        );
+        E.setID_Iquipement(id);
+
+        
         validerEquipement(E);
         if(equipementDao.findById(E.getID_Equipement())!=null){
             throw new ConflitException("l'equipement E ayant l'id "+E.getID_Equipement()+" deja existe!");

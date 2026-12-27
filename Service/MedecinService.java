@@ -11,6 +11,7 @@ import Service.ExceptionsServices.ValidationException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
 
 import java.util.List;
+import util.*;
  
 
 public class MedecinService implements CRUDService<MedecinRadiologue>{
@@ -29,8 +30,16 @@ public class MedecinService implements CRUDService<MedecinRadiologue>{
     // CRUD 
     @Override
     public void ajouter(MedecinRadiologue medecin) throws ValidationException{
-        validerMedecin(medecin);// on va verifier la validite du medecin qui est en parametre
 
+        //generation de l'ID
+        String id=IdGenerator.genererIdString(
+            "MED", 
+            medecinDao.findAll(), 
+            MedecinRadiologue::getID_Medecin
+        );
+        medecin.setID_Medecin(id);
+        
+        validerMedecin(medecin);// on va verifier la validite du medecin qui est en parametre
         // Un même medecin ne doit pas etre ajoute deux fois avec le meme CIN.
         for (MedecinRadiologue existing : medecinDao.findAll()) {
             if (existing.getCIN() == medecin.getCIN()) {

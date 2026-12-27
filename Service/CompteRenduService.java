@@ -13,6 +13,7 @@ import Entity.enums.CodeResultat;
 import java.time.LocalDate;
 import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
+import util.IdGenerator;
 
 public class CompteRenduService {
     private final CompteRenduDao compteRenduDao;
@@ -45,6 +46,15 @@ public class CompteRenduService {
             throw new ValidationException("La reference de l'ordonnance doit commencer par ORD-.");
         }
         CompteRenduMedical compteRendu = new CompteRenduMedical();
+        
+        //generation de l'id
+        String id = IdGenerator.genererIdString(
+                "CRD",
+                compteRenduDao.findAll(),
+                CompteRenduMedical::getID_CompteRenduMedical
+        );
+        compteRendu.setID_CompteRenduMedical(id);
+
         compteRendu.setID_CompteRenduMedical("CR-" + System.currentTimeMillis());
         compteRendu.setID_RDV(idRdv);
         compteRendu.setDate(LocalDate.now());

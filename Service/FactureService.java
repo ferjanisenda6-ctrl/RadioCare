@@ -19,6 +19,7 @@ import Entity.Patient;
 import Entity.enums.StatutPaiement;
 import Entity.Constantes;
 import java.time.LocalDate;
+import util.*;
 
 public class FactureService implements CRUDService<FactureMedicale>{
     private final FactureDao factureDao ;
@@ -26,6 +27,7 @@ public class FactureService implements CRUDService<FactureMedicale>{
     private final ExamenDao examenDao ;
     private final PatientDao patientDao ;
     private final PaiementDao paiementDao;
+
     
 
     public FactureService(FactureDao factureDao, RdvDao rdvDao, ExamenDao examenDao, PatientDao patientDao) {
@@ -73,7 +75,10 @@ public class FactureService implements CRUDService<FactureMedicale>{
         }
         double partPatient = montantTTC - partAssurance;
         FactureMedicale facture = new FactureMedicale();
-        int numeroFacture = 1;
+        int numeroFacture = IdGenerator.genererIdInt(
+            factureDao.findAll(), 
+            FactureMedicale::getNumFacture);
+        facture.setNumFacture(numeroFacture);
         while (factureDao.findById(String.valueOf(numeroFacture)) != null) {
             numeroFacture++;
         }

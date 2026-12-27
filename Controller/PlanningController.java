@@ -113,9 +113,7 @@ public class PlanningController {
         List<RendezVous> planning = getPlanningHebdomadaire(lundi);
         if (planning.isEmpty()) {
             System.out.println();
-            
         }
-
         System.out.println("Planning hebdomadaire (" + planning.size() + " rendez-vous) :");
         for (RendezVous rendezVous : planning) {
             System.out.println(rendezVous);

@@ -7,11 +7,9 @@ import DAO.ManipulateurDao;
 import DAO.RdvDao;
 
 import Service.ExceptionsServices.*;
-import Service.ExceptionsServices.ConflitException;
-import Service.ExceptionsServices.EntiteIntrouvableException;
 
 import java.util.List;
-
+import util.*;
 
 public class ManipService implements CRUDService<ManipulateurRadio> {
     private final ManipulateurDao manipulateurDao;
@@ -24,8 +22,16 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
     //crud
     @Override
     public void ajouter(ManipulateurRadio manipulateurRadio) throws ValidationException, ConflitException {
+        
+        //generation de l'id 
+        String id =IdGenerator.genererIdString(
+            "MAN",
+            manipulateurDao.findAll() ,
+            ManipulateurRadio::getID_manip
+        );
+        manipulateurRadio.setID_manip(id);
+        //les contraintes sur manip 
         validerManipRadio(manipulateurRadio);
-
         // Verification du CIN pour eviter les doublons dans les manipulateurs.
         for (ManipulateurRadio existing : manipulateurDao.findAll()) {
             if (existing.getCIN() == manipulateurRadio.getCIN()) {
