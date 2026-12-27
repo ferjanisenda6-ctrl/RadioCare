@@ -186,6 +186,28 @@ public class FacturationController {
         }
     }
 
+<<<<<<< HEAD
+<<<<<<< Updated upstream:Controller/FacturationController.java
+=======
+    public String getBilanMensuel(YearMonth mois) {
+        try{
+            return comptabiliteService.bilanMensuel(mois);
+
+        }catch (ValidationException e){
+            return e.getMessage();
+        }
+        
+    }
+
+    public void afficherBilanMensuel(YearMonth mois) {
+        String bilan = getBilanMensuel(mois);
+        if (!bilan.isEmpty()) {
+            System.out.println(bilan);
+        }
+    }
+>>>>>>> Stashed changes:Controller/FactureController.java
+
+=======
     //Consulter le montant restant à payer
     public double getResteAPayer(String NumFacture){
         if (NumFacture == null || NumFacture.isBlank()) {
@@ -236,4 +258,5 @@ public class FacturationController {
             return "Entite introuvable : " + e.getMessage();
         }
     }
+>>>>>>> 18f86ae352e4cccf45d70bd545106fca3b45e5da
 }
