@@ -24,14 +24,20 @@ public class CompteRenduService {
         this.rdvDao = rdvDao;
     }
 
-    public CompteRenduMedical CompteRenduParRdv(String idRdv) throws EntiteIntrouvableException, ValidationException {
-        CompteRenduMedical compteRendu = compteRenduDao.findByIdRdv(idRdv);
-        validerCompteRendu(compteRendu);
-        return compteRendu;
+    public CompteRenduMedical getCompteRenduParRdv(String idRdv) throws EntiteIntrouvableException, ValidationException {
+    if (idRdv == null ) {
+        throw new ValidationException("L'ID du rendez-vous est obligatoire.");
+    }
+    CompteRenduMedical compteRendu = compteRenduDao.findByIdRdv(idRdv);
+    if (compteRendu == null) {
+        throw new EntiteIntrouvableException("Aucun compte rendu trouve pour le RDV : " + idRdv);
+    }
+    validerCompteRendu(compteRendu);
+    return compteRendu;
     }
 
-    public void creerPourRdv(String idRdv, String ordonnance, String diagnostic, CodeResultat code)
-            throws EntiteIntrouvableException, ValidationException {
+    public void creerPourRdv(String idRdv, String ordonnance, String diagnostic, CodeResultat code) throws EntiteIntrouvableException, ValidationException {
+        
         if (compteRenduDao.findByIdRdv(idRdv) != null) {
             throw new ValidationException("Un compte rendu existe dejà pour ce rendez-vous.");
         }
