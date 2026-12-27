@@ -151,7 +151,7 @@ public class FacturationController {
             factureService.marquerEnRetard(nombreJours);
             return "Les factures en retard ont ete mises à jour.";
         } catch (ValidationException e) {
-            return "Erreur de validation : " + e.getMessage();
+            return"Erreur de validation : " + e.getMessage();
         }
     }
 

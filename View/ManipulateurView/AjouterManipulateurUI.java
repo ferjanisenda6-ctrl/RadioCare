@@ -5,7 +5,7 @@ import java.util.Scanner;
 import Controller.PersonneController;
 import Entity.ManipulateurRadio;
 import Entity.enums.Habilitations;
-import View.IdGenerator;
+import util.IdGenerator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,9 +19,7 @@ public class AjouterManipulateurUI {
             for (ManipulateurRadio manipulateurExistant : controller.listerManipulateurs()) {
                 ids.add(manipulateurExistant.getID_manip());
             }
-            IdGenerator<ManipulateurRadio> idGenerator =
-                    new IdGenerator<>(ManipulateurRadio.class);
-            String id = idGenerator.generateId(ids);
+            String id = IdGenerator.genererIdString("MAN", ids, null);
 
             System.out.print("Entrez le CIN : ");
             int cin = Integer.parseInt(clavier.nextLine());
