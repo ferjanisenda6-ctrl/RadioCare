@@ -19,7 +19,8 @@ public class AjouterManipulateurUI {
             for (ManipulateurRadio manipulateurExistant : controller.listerManipulateurs()) {
                 ids.add(manipulateurExistant.getID_manip());
             }
-            String id = IdGenerator.genererIdString("MAN", ids, null);
+            
+            String id = IdGenerator.genererIdString("MAN", ids, value -> value);
 
             System.out.print("Entrez le CIN : ");
             int cin = Integer.parseInt(clavier.nextLine());

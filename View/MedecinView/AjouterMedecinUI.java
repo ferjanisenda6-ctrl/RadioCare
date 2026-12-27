@@ -19,9 +19,8 @@ public class AjouterMedecinUI {
             for (MedecinRadiologue medecinExistant : controller.listerMedecins()) {
                 ids.add(medecinExistant.getID_Medecin());
             }
-            IdGenerator<MedecinRadiologue> idGenerator =
-                    new IdGenerator<>(MedecinRadiologue.class);
-            String id = idGenerator.generateId(ids);
+            
+            String id = IdGenerator.genererIdString("MED",ids,value -> value);
 
             System.out.print("Entrez le CIN : ");
             int cin = Integer.parseInt(clavier.nextLine());
