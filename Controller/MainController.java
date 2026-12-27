@@ -24,7 +24,7 @@ public class MainController {
         MedecinService medecinService=new MedecinService(medecinDao, rdvDao);
         ManipService manipService=new ManipService(manipulateurDao, rdvDao);
         FactureService factureService=new FactureService(factureDao, rdvDao, examenDao, patientDao);
-        Examenservice examenservice=new Examenservice(examenDao,rdvDao);
+        Examenservice examenservice=new Examenservice(examenDao);
         ConflitService conflitService=new ConflitService(rdvDao, equipementDao, salleDao, manipulateurDao, patientDao);
         EquipementService equipementService=new EquipementService(equipementDao, rdvDao, salleDao);
         CompteRenduService compteRenduService=new CompteRenduService(compteRenduDao, rdvDao);
@@ -40,11 +40,15 @@ public class MainController {
         PlanningController planningController=new PlanningController(rendezVousService, conflitService);
         ExamenController examenController=new ExamenController(examenservice);
         ComptabiliteController comptabiliteController=new ComptabiliteController(comptabiliteService);
-        FacturationController factureController=new FacturationController(factureService, comptabiliteService);
+        FacturationController facturationController=new FacturationController(factureService, compteRenduService, paiementService);
+        //4.Menu principal:
+        this.menuPrincipal=new MenuPrincipal(patientController,personneController,materielController,planningController,examenController,comptabiliteController,facturationController);
+        
         
 
-        
-
+    }
+    public void lancer(){
+        menuPrincipal.afficherMenu();
     }
 
 
