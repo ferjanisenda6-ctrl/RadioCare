@@ -16,13 +16,13 @@ import java.util.Arrays;
 import java.util.List;
 
 
-
 public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
     private final Path fichier=Paths.get("Data/CompteRendu.json");
     private final Gson gson=GsonUtil.creerGson();
     public CompteRenduDao(){
         initialiserFichier();
     }
+    
     public void initialiserFichier(){
          try{
             if(fichier.getParent()!=null){
@@ -93,19 +93,21 @@ public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
         return null;
     }
     
-    /*** */
+    /* */
     public boolean existsById(String id){
         return findById(id)!=null;
     }
-    public void save(CompteRenduMedical CompteRendu){
-        List<CompteRenduMedical> ComptesRendu=lireFichier();
-        for(CompteRenduMedical CpteRendu:ComptesRendu){
-            if(CpteRendu.getID_CompteRenduMedical().equals(CompteRendu.getID_CompteRenduMedical())){
-                throw new IllegalArgumentException("le rendez vous ayant l'id  "+CompteRendu.getID_CompteRenduMedical()+"existe deja");
+   @Override
+    public void save(CompteRenduMedical compteRendu) {
+        List<CompteRenduMedical> comptesRendu = lireFichier();
+        for (CompteRenduMedical cpteRendu : comptesRendu) {
+            if (compteRendu.getID_CompteRenduMedical().equals(cpteRendu.getID_CompteRenduMedical())) {
+                throw new IllegalArgumentException("Le compte rendu ayant l'id " + compteRendu.getID_CompteRenduMedical() + " existe deja");
         }
-        ComptesRendu.add(CompteRendu);
-        ecrireFichier(ComptesRendu);}
     }
+    comptesRendu.add(compteRendu);
+    ecrireFichier(comptesRendu);
+}
     public void update(CompteRenduMedical cpteRendu){
         List<CompteRenduMedical> compteRenduMedicals=lireFichier();
         for(int i=0;i<compteRenduMedicals.size();i++){
