@@ -40,11 +40,15 @@ public class MainController {
         PlanningController planningController=new PlanningController(rendezVousService, conflitService);
         ExamenController examenController=new ExamenController(examenservice);
         ComptabiliteController comptabiliteController=new ComptabiliteController(comptabiliteService);
-        FactureController factureController=new FactureController(factureService, comptabiliteService);
+        FacturationController facturationController=new FacturationController(factureService, compteRenduService, paiementService);
+        //4.Menu principal:
+        this.menuPrincipal=new MenuPrincipal(patientController,personneController,materielController,planningController,examenController,comptabiliteController,facturationController);
+        
         
 
-        
-
+    }
+    public void lancer(){
+        menuPrincipal.afficherMenu();
     }
 
 
