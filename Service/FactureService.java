@@ -75,10 +75,12 @@ public class FactureService implements CRUDService<FactureMedicale>{
         }
         double partPatient = montantTTC - partAssurance;
         FactureMedicale facture = new FactureMedicale();
+        
         int numeroFacture = IdGenerator.genererIdInt(
             factureDao.findAll(), 
             FactureMedicale::getNumFacture);
         facture.setNumFacture(numeroFacture);
+
         while (factureDao.findById(String.valueOf(numeroFacture)) != null) {
             numeroFacture++;
         }
