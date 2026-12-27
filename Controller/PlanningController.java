@@ -46,7 +46,7 @@ public class PlanningController {
 
     public String modifierRendezVous(RendezVous rendezVous) {
         try {
-            rendezVousService.modifier(rendezVous);
+            rendezVousService.modifier(rendezVous.getID_RDV(),rendezVous);
             return "Le rendez-vous a ete modifie avec succès";
         } catch (ValidationException e) {
             return "Erreur de validation : " + e.getMessage();
@@ -55,6 +55,21 @@ public class PlanningController {
         } catch (ConflitException e) {
             return "Conflit de planning : " + e.getMessage();
         }
+    }
+
+    public String supprimerRendezVous(String id) {
+        try {
+            rendezVousService.supprimer(id);
+            return "Le rendez-vous a ete supprime";
+        } catch (EntiteIntrouvableException e) {
+            return "Rendez-vous introuvable : " + e.getMessage();
+        } catch (ValidationException e) {
+            return "Erreur de validation : " + e.getMessage();
+        }
+    }
+
+    public List<RendezVous> listerRendezVous() {
+        return rendezVousService.lister();
     }
 
     public String annulerRendezVous(String id) {

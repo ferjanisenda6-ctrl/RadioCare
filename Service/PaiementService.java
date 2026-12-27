@@ -1,90 +1,219 @@
 package Service;
+
+import DAO.PaiementDao;
+import DAO.FactureDao;
+import DAO.PatientDao;
 import Entity.Paiement;
 import Entity.FactureMedicale;
 import Entity.Patient;
 import Entity.enums.ModePaiement;
 import Entity.enums.StatutPaiement;
-import DAO.PaiementDao;
-import DAO.FactureDao;
-import DAO.PatientDao;
 import Service.ExceptionsServices.ValidationException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
-import java.time.LocalDate;
 import util.IdGenerator;
+
+import java.time.LocalDate;
 import java.util.List;
 
-public class PaiementService {
+public class PaiementService implements CRUDService<Paiement> {
     private final PaiementDao paiementDao;
     private final FactureDao factureDao;
     private final PatientDao patientDao;
-    public PaiementService(PaiementDao paiementDao, FactureDao factureDao, PatientDao patientDao) {
+
+    public PaiementService(PaiementDao paiementDao, FactureDao factureDao,
+            PatientDao patientDao) {
         this.paiementDao = paiementDao;
         this.factureDao = factureDao;
         this.patientDao = patientDao;
     }
-    public Paiement enregistrerPaiment(int numFacture,double montantRecu,ModePaiement modePaiement, String referencePreuve) throws ValidationException,EntiteIntrouvableException{
-        //1.validations
-        if(montantRecu<=0){
-            throw new ValidationException("le montant recu doit etre superieur strictement a 0!");
+
+    @Override
+    public void ajouter(Paiement paiement)
+            throws ValidationException, EntiteIntrouvableException {
+        validerPaiement(paiement);
+
+        FactureMedicale facture =
+                factureDao.findById(String.valueOf(paiement.getNumFacture()));
+        if (facture == null) {
+            throw new EntiteIntrouvableException(
+                    "La facture " + paiement.getNumFacture() + " est introuvable");
         }
-        if(modePaiement==null){
-            throw new ValidationException("le mode de paiement ne peut pas etre null!");
+        if (facture.getStatutPaiement() == StatutPaiement.REGLEE) {
+            throw new ValidationException("La facture est deja reglee");
         }
-        if( referencePreuve==null ||referencePreuve.isBlank()){
-            throw new ValidationException("la reference textuelle preuve ne doit etre nulle");
-        }
-        if(!referencePreuve.startsWith("PRV-")){
-            throw new ValidationException("la reference textuelle de la preuve doit respecter le format PRV-! ");
-        }
-        //2.verifier la facture(existance et statut)
-        FactureMedicale facture=factureDao.findById(String.valueOf(numFacture));
-        if(facture==null){
-            throw new EntiteIntrouvableException("la facture "+numFacture+" est introuvable");
-        }
-         if(facture.getStatutPaiement()==StatutPaiement.REGLEE){
-            throw new ValidationException("la facture est deja reglee");
-        }
-        //3.verifier le patient avant d'enregistrer
-        Patient patient=patientDao.findById(facture.getID_Patient());
-        if(patient==null){
-            throw new EntiteIntrouvableException("le patient "+facture.getID_Patient()+" ets introuvable!");
-        }
-        //4.calcul le deja paye et verifier que le montantRecu<=le reste a payer
-        List<Paiement> paiements=paiementDao.findAll();
-        double totalDejaPaye=0.0;
-        for(Paiement P:paiements){
-            if(P.getNumFacture()==numFacture){
-                totalDejaPaye+=P.getMontantRecu();
-            }
-        }
-        double resteAPayer=facture.getPartPatient()-totalDejaPaye;
-        if(montantRecu> resteAPayer){
+
+        double totalDejaPaye = getTotalPaye(paiement.getNumFacture());
+        double resteAPayer = facture.getPartPatient() - totalDejaPaye;
+        if (paiement.getMontantRecu() > resteAPayer) {
             throw new ValidationException("Montant superieur au reste a payer");
         }
-       
-        //5.creer le paiement et le sauvegarder
-        Paiement paiement=new Paiement(
-            IdGenerator.genererIdString("PAI",paiements,Paiement::getID_Paiement),
-            numFacture,
-            LocalDate.now(),
-            montantRecu,
-            modePaiement,
-            referencePreuve
 
-        );
+        if (paiement.getID_Paiement() == null
+                || paiement.getID_Paiement().isBlank()) {
+            paiement.setID_Paiement(IdGenerator.genererIdString(
+                    "PAI",
+                    paiementDao.findAll(),
+                    Paiement::getID_Paiement));
+        }
+
         paiementDao.save(paiement);
 
-        //6.metre a jour le solde de patient
-        patient.setSoldeCompte(patient.getSoldeCompte()-montantRecu);
+        Patient patient = patientDao.findById(facture.getID_Patient());
+        if (patient == null) {
+            throw new EntiteIntrouvableException(
+                    "Le patient " + facture.getID_Patient() + " est introuvable");
+        }
+
+        patient.setSoldeCompte(
+                patient.getSoldeCompte() - paiement.getMontantRecu());
         patientDao.update(patient);
 
-        //7.Passer la facture a reglle si totalement payee
-        if(totalDejaPaye+montantRecu>=facture.getPartPatient()){
+        if (totalDejaPaye + paiement.getMontantRecu()
+                >= facture.getPartPatient()) {
             facture.setStatutPaiement(StatutPaiement.REGLEE);
             factureDao.update(facture);
+        }
+    }
+
+    @Override
+    public Paiement rechercher(String id)
+            throws EntiteIntrouvableException {
+        Paiement paiement = paiementDao.findById(id);
+        if (paiement == null) {
+            throw new EntiteIntrouvableException(
+                    "Le paiement " + id + " est introuvable");
         }
         return paiement;
     }
     
 
+    @Override
+    public List<Paiement> lister() {
+        return paiementDao.findAll();
+    }
+
+    @Override
+    public void modifier(String id, Paiement nouveauPaiement)
+            throws ValidationException, EntiteIntrouvableException {
+        Paiement ancien = rechercher(id);
+        validerPaiement(nouveauPaiement);
+        nouveauPaiement.setID_Paiement(id);
+
+        FactureMedicale facture =
+                factureDao.findById(String.valueOf(nouveauPaiement.getNumFacture()));
+        if (facture == null) {
+            throw new EntiteIntrouvableException(
+                    "La facture " + nouveauPaiement.getNumFacture()
+                            + " est introuvable");
+        }
+
+        double totalSansAncien =
+                getTotalPaye(nouveauPaiement.getNumFacture())
+                        - ancien.getMontantRecu();
+        if (totalSansAncien + nouveauPaiement.getMontantRecu()
+                > facture.getPartPatient()) {
+            throw new ValidationException(
+                    "Montant superieur au reste a payer");
+        }
+
+        Patient patient = patientDao.findById(facture.getID_Patient());
+        if (patient == null) {
+            throw new EntiteIntrouvableException(
+                    "Le patient " + facture.getID_Patient()
+                            + " est introuvable");
+        }
+
+        patient.setSoldeCompte(
+                patient.getSoldeCompte()
+                        + ancien.getMontantRecu()
+                        - nouveauPaiement.getMontantRecu());
+        patientDao.update(patient);
+        paiementDao.update(nouveauPaiement);
+
+        double nouveauTotal =
+                totalSansAncien + nouveauPaiement.getMontantRecu();
+        facture.setStatutPaiement(
+                nouveauTotal >= facture.getPartPatient()
+                        ? StatutPaiement.REGLEE
+                        : StatutPaiement.EN_ATTENTE);
+        factureDao.update(facture);
+    }
+
+    @Override
+    public void supprimer(String id)
+            throws ValidationException, EntiteIntrouvableException {
+        Paiement paiement = rechercher(id);
+        FactureMedicale facture =
+                factureDao.findById(String.valueOf(paiement.getNumFacture()));
+        if (facture == null) {
+            throw new EntiteIntrouvableException(
+                    "La facture " + paiement.getNumFacture()
+                            + " est introuvable");
+        }
+
+        if (!paiementDao.delete(id)) {
+            throw new EntiteIntrouvableException(
+                    "Impossible de supprimer le paiement " + id);
+        }
+
+        Patient patient = patientDao.findById(facture.getID_Patient());
+        if (patient == null) {
+            throw new EntiteIntrouvableException(
+                    "Le patient " + facture.getID_Patient()
+                            + " est introuvable");
+        }
+
+        patient.setSoldeCompte(
+                patient.getSoldeCompte() + paiement.getMontantRecu());
+        patientDao.update(patient);
+
+        facture.setStatutPaiement(StatutPaiement.EN_ATTENTE);
+        factureDao.update(facture);
+    }
+
+    public void enregistrerPaiment(int numFacture, double montantRecu,
+            ModePaiement modePaiement, String referencePreuve)
+            throws ValidationException, EntiteIntrouvableException {
+        Paiement paiement = new Paiement(
+                null,
+                numFacture,
+                LocalDate.now(),
+                montantRecu,
+                modePaiement,
+                referencePreuve);
+        ajouter(paiement);
+    }
+
+    private double getTotalPaye(int numFacture) {
+        double total = 0.0;
+        for (Paiement paiement : paiementDao.findAll()) {
+            if (paiement.getNumFacture() == numFacture) {
+                total += paiement.getMontantRecu();
+            }
+        }
+        return total;
+    }
+
+    private void validerPaiement(Paiement paiement)
+            throws ValidationException {
+        if (paiement == null) {
+            throw new ValidationException("Le paiement est obligatoire");
+        }
+        if (paiement.getMontantRecu() <= 0) {
+            throw new ValidationException(
+                    "Le montant recu doit etre strictement superieur a 0");
+        }
+        if (paiement.getModePaiement() == null) {
+            throw new ValidationException("Le mode de paiement est obligatoire");
+        }
+        if (paiement.getReferenceTextuellePreuve() == null
+                || paiement.getReferenceTextuellePreuve().isBlank()) {
+            throw new ValidationException(
+                    "La reference textuelle est obligatoire");
+        }
+        if (!paiement.getReferenceTextuellePreuve().startsWith("PRV-")) {
+            throw new ValidationException(
+                    "La reference textuelle doit commencer par PRV-");
+        }
+    }
 }

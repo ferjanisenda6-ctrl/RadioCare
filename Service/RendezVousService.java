@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class RendezVousService {
+public class RendezVousService implements CRUDService<RendezVous> {
     private final RdvDao rdvDao;
     private final ConflitService conflitService;
     private final EquipementService equipementService;
@@ -45,6 +45,9 @@ public class RendezVousService {
     }
 
     public void planifier(RendezVous rdv) throws ValidationException, EntiteIntrouvableException, ConflitException {
+        if (rdv == null) {
+            throw new ValidationException("Le rendez-vous est obligatoire");
+        }
         String id=IdGenerator.genererIdString("RDV",rdvDao.findAll(),RendezVous::getID_RDV);
         rdv.setID_RDV(id);
         validerIds(rdv);
@@ -63,7 +66,40 @@ public class RendezVousService {
         rdvDao.save(rdv);
     }
 
-    public void modifier(RendezVous rdv) throws ValidationException, EntiteIntrouvableException, ConflitException {
+    @Override
+    public void ajouter(RendezVous rdv)
+            throws ValidationException, EntiteIntrouvableException, ConflitException {
+        planifier(rdv);
+    }
+
+    @Override
+    public RendezVous rechercher(String id)
+            throws EntiteIntrouvableException {
+        return chercher(id);
+    }
+
+    @Override
+    public List<RendezVous> lister() {
+        return rdvDao.findAll();
+    }
+
+    @Override
+    public void supprimer(String id)
+            throws EntiteIntrouvableException, ValidationException {
+        RendezVous rdv = chercher(id);
+        if (rdv.getStatut() != StatutRDV.PLANIFIEE
+                && rdv.getStatut() != StatutRDV.ANNULE) {
+            throw new ValidationException(
+                    "Seul un rendez-vous planifie ou annule peut etre supprime");
+        }
+        if (!rdvDao.delete(id)) {
+            throw new EntiteIntrouvableException(
+                    "Impossible de supprimer le rendez-vous " + id);
+        }
+    }
+
+    @Override
+    public void modifier(String id,RendezVous rdv) throws ValidationException, EntiteIntrouvableException, ConflitException {
         RendezVous ancien = rdvDao.findById(rdv.getID_RDV());
         if (ancien == null) throw new EntiteIntrouvableException("Le rendez-vous est introuvable.");
         if (ancien.getStatut() != StatutRDV.PLANIFIEE) {
@@ -73,6 +109,8 @@ public class RendezVousService {
         conflitService.verifier(rdv);
         rdvDao.update(rdv);
     }
+
+    
 
     public void annuler(String id) throws EntiteIntrouvableException, ValidationException {
         RendezVous rdv = chercher(id);
@@ -104,7 +142,14 @@ public class RendezVousService {
         String idSalle = rdv.getId_Salle();
         Entity.SalleRadiologie salle = salleDao.findById(idSalle);
         if (salle != null && salle.getIDEquipementAttribue() != null) {
-            equipementService.decompterHeures(salle.getIDEquipementAttribue(), rdv.getDureeMinutes());
+            try {
+                equipementService.decompterHeures(
+                        salle.getIDEquipementAttribue(),
+                        rdv.getDureeMinutes());
+            } catch (Exception e) {
+                throw new ValidationException(
+                        "Erreur lors du decompte des heures : " + e.getMessage());
+            }
         }
         factureService.creerFacture(id);
     }

@@ -1,5 +1,6 @@
 import Controller.PlanningController;
 import Controller.PersonneController;
+import Controller.MainController;
 import DAO.ExamenDao;
 import DAO.EquipementDao;
 import DAO.FactureDao;
@@ -19,6 +20,7 @@ import Service.RendezVousService;
 
 public class Main {
     public static void main(String[] args) {
-        
+        MainController mainController = new MainController();
+        mainController.lancer();
     }
 }

@@ -23,6 +23,10 @@ public class Examenservice implements CRUDService<Examen> {
         this.rdvDao = rdvDao;
     }
 
+    public Examenservice(ExamenDao examenDao) {
+        this(examenDao, new RdvDao());
+    }
+
     @Override
     public void ajouter(Examen examen) throws ValidationException, ConflitException {
         //generation de l'id dans la couche service:

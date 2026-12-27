@@ -4,7 +4,6 @@ package Controller;
 import java.util.ArrayList;
 import java.util.List;
 
-import DAO.PaiementDao;
 import Entity.CompteRenduMedical;
 import Entity.FactureMedicale;
 import Entity.Paiement;
@@ -22,7 +21,6 @@ public class FacturationController {
     private final FactureService factureService;
     private final CompteRenduService compteRenduService;
     private final PaiementService paiementService;
-   
     
     public FacturationController(FactureService factureService, CompteRenduService compteRenduService,
             PaiementService paiementService) {
@@ -183,6 +181,41 @@ public class FacturationController {
         }
     }
 
+    public String modifierPaiement(String id, Paiement paiement) {
+        try {
+            paiementService.modifier(id, paiement);
+            return "Le paiement a ete modifie";
+        } catch (ValidationException e) {
+            return "Erreur de validation : " + e.getMessage();
+        } catch (EntiteIntrouvableException e) {
+            return "Paiement introuvable : " + e.getMessage();
+        }
+    }
+
+    public String supprimerPaiement(String id) {
+        try {
+            paiementService.supprimer(id);
+            return "Le paiement a ete supprime";
+        } catch (ValidationException e) {
+            return "Erreur de validation : " + e.getMessage();
+        } catch (EntiteIntrouvableException e) {
+            return "Paiement introuvable : " + e.getMessage();
+        }
+    }
+
+    public Paiement rechercherPaiement(String id) {
+        try {
+            return paiementService.rechercher(id);
+        } catch (EntiteIntrouvableException e) {
+            System.out.println("Paiement introuvable : " + e.getMessage());
+            return null;
+        }
+    }
+
+    public List<Paiement> listerPaiements() {
+        return paiementService.lister();
+    }
+
     //Consulter le montant restant à payer
     public double getResteAPayer(String NumFacture){
         if (NumFacture == null || NumFacture.isBlank()) {
@@ -193,7 +226,8 @@ public class FacturationController {
             int numFacture = Integer.parseInt(NumFacture);
             FactureMedicale facture = factureService.rechercher(String.valueOf(numFacture));
             double totalPaye = 0;
-            for (Paiement paiement : paiementDao.findAll()) {
+            
+            for (Paiement paiement : paiementService.lister()) {
                 if (paiement.getNumFacture() == numFacture) {
                     totalPaye += paiement.getMontantRecu();
                 }
@@ -221,7 +255,7 @@ public class FacturationController {
                     compteRenduMedical.getRefOrdonnanceTextuelle(),
                     compteRenduMedical.getTranscriptionDiagnosticTextuel(),
                     compteRenduMedical.getCodeResultat());
-            CompteRenduMedical cree = compteRenduService.CompteRenduParRdv(
+            CompteRenduMedical cree = compteRenduService.getCompteRenduParRdv(
                     compteRenduMedical.getID_RDV());
             System.out.println("Le compte rendu medical a ete cree.");
             return cree.getID_CompteRenduMedical();
@@ -232,5 +266,44 @@ public class FacturationController {
             System.out.println("Entite introuvable : " + e.getMessage());
             return "Entite introuvable : " + e.getMessage();
         }
+    }
+
+    public String modifierCompteRendu(String id,
+            CompteRenduMedical compteRendu) {
+        try {
+            compteRenduService.modifier(id, compteRendu);
+            return "Le compte rendu a ete modifie";
+        } catch (ValidationException e) {
+            return "Erreur de validation : " + e.getMessage();
+        } catch (EntiteIntrouvableException e) {
+            return "Compte rendu introuvable : " + e.getMessage();
+        }
+    }
+
+    public String supprimerCompteRendu(String id) {
+        try {
+            compteRenduService.supprimer(id);
+            return "Le compte rendu a ete supprime";
+        } catch (ValidationException e) {
+            return "Erreur de validation : " + e.getMessage();
+        } catch (EntiteIntrouvableException e) {
+            return "Compte rendu introuvable : " + e.getMessage();
+        }
+    }
+
+    public CompteRenduMedical rechercherCompteRendu(String id) {
+        try {
+            return compteRenduService.rechercher(id);
+        } catch (ValidationException e) {
+            System.out.println("Erreur de validation : " + e.getMessage());
+            return null;
+        } catch (EntiteIntrouvableException e) {
+            System.out.println("Compte rendu introuvable : " + e.getMessage());
+            return null;
+        }
+    }
+
+    public List<CompteRenduMedical> listerComptesRendus() {
+        return compteRenduService.lister();
     }
 }
