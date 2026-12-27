@@ -1,5 +1,51 @@
 package Controller;
+import DAO.*;
+import Controller.*;
+import Service.*;
+import Entity.*;
+import View.MenuPrincipal;
 
 public class MainController {
+    private MenuPrincipal menuPrincipal;
+    public MainController(){
+        //1.DAO:on va creer les instances des dao
+        PatientDao patientDao=new PatientDao();
+        MedecinDao medecinDao=new MedecinDao();
+        ManipulateurDao manipulateurDao=new ManipulateurDao();
+        FactureDao factureDao=new FactureDao();
+        ExamenDao examenDao=new ExamenDao();
+        RdvDao rdvDao=new RdvDao();
+        CompteRenduDao compteRenduDao=new CompteRenduDao();
+        PaiementDao paiementDao=new PaiementDao();
+        EquipementDao equipementDao=new EquipementDao();
+        SalleDao salleDao=new SalleDao();
+        //2.Services:on cree les services ,en les instancies en leur passant les dao dans leur constructeur
+        PatientService patientService=new PatientService(patientDao, rdvDao, factureDao, paiementDao, examenDao);
+        MedecinService medecinService=new MedecinService(medecinDao, rdvDao);
+        ManipService manipService=new ManipService(manipulateurDao, rdvDao);
+        FactureService factureService=new FactureService(factureDao, rdvDao, examenDao, patientDao);
+        Examenservice examenservice=new Examenservice(examenDao);
+        ConflitService conflitService=new ConflitService(rdvDao, equipementDao, salleDao, manipulateurDao, patientDao);
+        EquipementService equipementService=new EquipementService(equipementDao, rdvDao, salleDao);
+        CompteRenduService compteRenduService=new CompteRenduService(compteRenduDao, rdvDao);
+        PaiementService paiementService=new PaiementService(paiementDao, factureDao, patientDao);
+        SalleService salleService=new SalleService(salleDao, equipementDao, rdvDao);
+        RendezVousService rendezVousService =new RendezVousService(rdvDao, conflitService, equipementService, factureService, patientDao, medecinDao, manipulateurDao, salleDao, examenDao);
+        RemunerationService remunerationService=new RemunerationService(medecinDao, rdvDao, examenDao, manipulateurDao);
+        ComptabiliteService comptabiliteService=new ComptabiliteService(factureDao, paiementDao, remunerationService);
+        //3.controleurs:
+        PatientController patientController=new PatientController(patientService);
+        PersonneController personneController=new PersonneController(medecinService, manipService, remunerationService);
+        MaterielController materielController=new MaterielController(equipementService, salleService);
+        PlanningController planningController=new PlanningController(rendezVousService, conflitService);
+        ExamenController examenController=new ExamenController(examenservice);
+        ComptabiliteController comptabiliteController=new ComptabiliteController(comptabiliteService);
+        FactureController factureController=new FactureController(factureService, comptabiliteService);
+        
+
+        
+
+    }
+
 
 }
