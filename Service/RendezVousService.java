@@ -12,7 +12,7 @@ import Entity.enums.StatutRDV;
 import Service.ExceptionsServices.ConflitException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
-
+import util.IdGenerator;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -45,6 +45,8 @@ public class RendezVousService {
     }
 
     public void planifier(RendezVous rdv) throws ValidationException, EntiteIntrouvableException, ConflitException {
+        String id=IdGenerator.genererIdString("RDV",rdvDao.findAll(),RendezVous::getID_RDV);
+        rdv.setID_RDV(id);
         validerIds(rdv);
         if (rdv.getDate() == null || rdv.getDate().isBefore(LocalDate.now())) {
             throw new ValidationException("La date du rendez-vous ne doit pas être passee.");
