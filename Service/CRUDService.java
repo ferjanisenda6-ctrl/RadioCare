@@ -8,7 +8,7 @@ import Service.ExceptionsServices.EntiteIntrouvableException;
 
 public interface CRUDService<T>{
     void ajouter(T entite) throws ValidationException,ConflitException, EntiteIntrouvableException;
-    void modifier(String id,T entite) throws EntiteIntrouvableException,ValidationException;
+    void modifier(String id,T entite) throws EntiteIntrouvableException,ValidationException,ConflitException;
     void supprimer(String id) throws ValidationException,EntiteIntrouvableException;
     T rechercher(String id) throws EntiteIntrouvableException, ValidationException;
     List<T> lister();

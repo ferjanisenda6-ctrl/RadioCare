@@ -1,15 +1,16 @@
 package Service;
-import Entity.ManipulateurRadio;
-import Entity.RendezVous;
-import Entity.enums.StatutRDV;
 
 import DAO.ManipulateurDao;
 import DAO.RdvDao;
-
+import Entity.ManipulateurRadio;
+import Entity.RendezVous;
+import Entity.enums.StatutRDV;
 import Service.ExceptionsServices.*;
+import Service.ExceptionsServices.ConflitException;
+import Service.ExceptionsServices.EntiteIntrouvableException;
 
 import java.util.List;
-import util.*;
+
 
 public class ManipService implements CRUDService<ManipulateurRadio> {
     private final ManipulateurDao manipulateurDao;
@@ -22,23 +23,7 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
     //crud
     @Override
     public void ajouter(ManipulateurRadio manipulateurRadio) throws ValidationException, ConflitException {
-        
-        //generation de l'id 
-        String id =IdGenerator.genererIdString(
-            "MAN",
-            manipulateurDao.findAll() ,
-            ManipulateurRadio::getID_manip
-        );
-        manipulateurRadio.setID_manip(id);
-        //les contraintes sur manip 
         validerManipRadio(manipulateurRadio);
-        // Verification du CIN pour eviter les doublons dans les manipulateurs.
-        for (ManipulateurRadio existing : manipulateurDao.findAll()) {
-            if (existing.getCIN() == manipulateurRadio.getCIN()) {
-                throw new ConflitException("Un manipulateur avec ce CIN existe dejà.");
-            }
-        }
-
         if(manipulateurDao.existsById(manipulateurRadio.getID_manip())){
             throw new ConflitException("le manipulateurRadio exsiste deja! ");
         }
@@ -58,7 +43,7 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
 
     @Override
     public void supprimer(String id) throws ValidationException, EntiteIntrouvableException {
-        List<RendezVous> rendezVous=rdvDao.findAll();//la liste des rendez vous
+        List<RendezVous> rendezVous=rdvDao.findAll();//on doit verifier que le manipulateur radio n'admet pas du rdv planifie
         boolean RDVactif=false;
         for(RendezVous R: rendezVous){
             if(R.getID_manip().equals(id) && R.getStatut()!=StatutRDV.ANNULE){
@@ -100,6 +85,7 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
         }
 
     }
+    
     
 
 }

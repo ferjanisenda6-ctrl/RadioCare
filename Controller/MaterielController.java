@@ -24,9 +24,7 @@ public class MaterielController {
         try{
             equipementService.ajouter(E);
             return "l'equipement est ajoute avec succes";
-        }catch(ValidationException e){
-            return e.getMessage();
-        }catch(ConflitException e){
+        }catch(Exception e){
             return e.getMessage();
         }
 
@@ -35,10 +33,7 @@ public class MaterielController {
         try{
             equipementService.modifier(id, equipement);
             return "equipement modifié avec succes!";
-        }catch(ValidationException e){
-            return e.getMessage();
-
-        }catch(EntiteIntrouvableException e){
+        }catch(Exception e){
             return e.getMessage();
         }
     }
@@ -46,9 +41,7 @@ public class MaterielController {
         try{
             equipementService.supprimer(id);
             return "equipement supprimé avec succes!";
-        }catch(ValidationException e){
-            return e.getMessage();
-        }catch(EntiteIntrouvableException e){
+        }catch(Exception e){
             return e.getMessage();
         }
     }
@@ -56,7 +49,7 @@ public class MaterielController {
     public EquipementImagerie rechercherEquipement(String id){
         try{
             return equipementService.rechercher(id);
-        }catch(EntiteIntrouvableException e){
+        }catch(Exception e){
             return null;
         }
     }
@@ -67,9 +60,7 @@ public class MaterielController {
         try{
             equipementService.decompterHeures(id, minutes);
             return "Heures decompté avec succes!";
-        }catch(EntiteIntrouvableException e){
-            return e.getMessage();
-        }catch(ValidationException e){
+        }catch(Exception e){
             return e.getMessage();
         }
     
@@ -86,9 +77,7 @@ public class MaterielController {
         try{
             equipementService.effectuerMaintenance(id, quota);
             return "maintenance effectuee";
-        }catch(EntiteIntrouvableException e){
-            return e.getMessage();
-        }catch(ValidationException e){
+        }catch(Exception e){
             return e.getMessage();
         }
 
@@ -97,7 +86,7 @@ public class MaterielController {
         try{
             equipementService.declarerPanne(id);
             return "Panne declaré!";
-        }catch(EntiteIntrouvableException e){
+        }catch(Exception e){
             return e.getMessage();
         }
     }

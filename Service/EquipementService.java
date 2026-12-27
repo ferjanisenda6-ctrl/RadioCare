@@ -18,7 +18,7 @@ import java.util.List;
 import util.*;
 
 
-public class EquipementService implements CRUDService<EquipementImagerie> {
+public class EquipementService {
     private final EquipementDao equipementDao;
     private final RdvDao rdvDao;
     private final SalleDao salleDao;
@@ -40,8 +40,8 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
 
 
 
-    @Override
-    public void ajouter(EquipementImagerie E) throws ValidationException, ConflitException {
+
+    public void ajouter(EquipementImagerie E) throws ValidationException {
         //generation de l'id 
         String id = IdGenerator.genererIdString(
             "ED",
@@ -53,7 +53,7 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
         
         validerEquipement(E);
         if(equipementDao.findById(E.getID_Equipement())!=null){
-            throw new ConflitException("l'equipement E ayant l'id "+E.getID_Equipement()+" deja existe!");
+            throw new ValidationException("l'equipement E ayant l'id "+E.getID_Equipement()+" deja existe!");
 
         }
         equipementDao.save(E);
@@ -61,8 +61,7 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
      
     }
 
-    @Override
-    public void modifier(String id, EquipementImagerie E) throws EntiteIntrouvableException, ValidationException {
+    public void modifier(String id, EquipementImagerie E) throws EntiteIntrouvableException,ValidationException,ConflitException{
         validerEquipement(E);
         if(rechercher(id)==null){
             throw new EntiteIntrouvableException("l'equipement ayant l'id "+id+" n'existe pas!");
@@ -71,7 +70,6 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
         equipementDao.update(E);
     }
 
-    @Override
     public void supprimer(String id) throws ValidationException, EntiteIntrouvableException {
         List<SalleRadiologie> salleRadiologies=salleDao.findAll();
         for(SalleRadiologie s:salleRadiologies){
@@ -88,8 +86,8 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
 
     }
 
-    @Override
-    public EquipementImagerie rechercher(String id) throws EntiteIntrouvableException {
+    public EquipementImagerie rechercher(String id)
+            throws EntiteIntrouvableException, ValidationException {
         EquipementImagerie E=equipementDao.findById(id);
         if(E==null){
             throw new EntiteIntrouvableException("l'equipement n'existe pas!");
@@ -99,7 +97,6 @@ public class EquipementService implements CRUDService<EquipementImagerie> {
     }
 
 
-    @Override
     public List<EquipementImagerie> lister() {
         return equipementDao.findAll();
       

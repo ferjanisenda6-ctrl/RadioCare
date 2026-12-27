@@ -84,9 +84,7 @@ public class PersonneController {
         try {
             manipulateurService.ajouter(manipulateur);
             return "Le manipulateur radio a ete ajoute";
-        } catch (ValidationException e) {
-            return "Erreur : " + e.getMessage();
-        } catch (ConflitException e) {
+        } catch (Exception e) {
             return "Erreur : " + e.getMessage();
         }
     }
@@ -95,10 +93,8 @@ public class PersonneController {
         try {
             manipulateurService.modifier(id, manipulateur);
             return "Les informations du manipulateur ont ete modifiees";
-        } catch (ValidationException e) {
+        } catch (Exception e) {
             return "Erreur : " + e.getMessage();
-        } catch (EntiteIntrouvableException e) {
-            return "Manipulateur introuvable : " + e.getMessage();
         }
     }
 
@@ -106,18 +102,16 @@ public class PersonneController {
         try {
             manipulateurService.supprimer(id);
             return "Le manipulateur radio a ete supprime";
-        } catch (ValidationException e) {
+        } catch (Exception e) {
             return "Erreur : " + e.getMessage();
-        } catch (EntiteIntrouvableException e) {
-            return "Manipulateur introuvable : " + e.getMessage();
         }
     }
 
     public ManipulateurRadio rechercherManipulateur(String id) {
         try {
             return manipulateurService.rechercher(id);
-        } catch (EntiteIntrouvableException e) {
-            System.out.println("Manipulateur introuvable : " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Erreur : " + e.getMessage());
             return null;
         }
     }
