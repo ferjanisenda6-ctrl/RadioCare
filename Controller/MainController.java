@@ -24,7 +24,7 @@ public class MainController {
         MedecinService medecinService=new MedecinService(medecinDao, rdvDao);
         ManipService manipService=new ManipService(manipulateurDao, rdvDao);
         FactureService factureService=new FactureService(factureDao, rdvDao, examenDao, patientDao);
-        Examenservice examenservice=new Examenservice(examenDao);
+        Examenservice examenservice=new Examenservice(examenDao,rdvDao);
         ConflitService conflitService=new ConflitService(rdvDao, equipementDao, salleDao, manipulateurDao, patientDao);
         EquipementService equipementService=new EquipementService(equipementDao, rdvDao, salleDao);
         CompteRenduService compteRenduService=new CompteRenduService(compteRenduDao, rdvDao);

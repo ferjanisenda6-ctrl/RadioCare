@@ -5,7 +5,7 @@ import java.util.Scanner;
 import Controller.PersonneController;
 import Entity.MedecinRadiologue;
 import Entity.enums.Specialite;
-import View.IdGenerator;
+import util.IdGenerator;
 
 import java.util.ArrayList;
 import java.util.List;

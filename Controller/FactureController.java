@@ -1,26 +1,34 @@
 package Controller;
 
-import java.time.YearMonth;
+
 import java.util.ArrayList;
 import java.util.List;
 
+import DAO.CompteRenduDao;
 import Entity.FactureMedicale;
 import Entity.RendezVous;
 import Entity.enums.StatutPaiement;
 import Service.ComptabiliteService;
+import Service.CompteRenduService;
 import Service.FactureService;
+import Service.PaiementService;
 import Service.ExceptionsServices.ConflitException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
 
 public class FactureController {
     private final FactureService factureService;
-    private final ComptabiliteService comptabiliteService;
+    private final CompteRenduService compteRenduService;
+    private final PaiementService paiementService;
+    
 
-    public FactureController(FactureService factureService, ComptabiliteService comptabiliteService) {
-        
+    
+
+    public FactureController(FactureService factureService, CompteRenduService compteRenduService,
+            PaiementService paiementService) {
         this.factureService = factureService;
-        this.comptabiliteService = comptabiliteService;
+        this.compteRenduService = compteRenduService;
+        this.paiementService = paiementService;
     }
 
     public FactureMedicale creerFacture(String idRdv) {
@@ -161,26 +169,5 @@ public class FactureController {
         }
     }
 
-    public String getBilanMensuel(YearMonth mois) {
-        try{
-<<<<<<< HEAD
-            return comptabiliteService.bilanMensuel(mois);
-
-        }catch (ValidationException e){
-=======
-            return comptabiliteService.bilanMensuel(mois) ;
-        }catch(ValidationException e){
->>>>>>> e77c308d59398a685ea578eb5ddf6ecafe8b7d40
-            return e.getMessage();
-        }
-        
-    }
-
-    public void afficherBilanMensuel(YearMonth mois) {
-        String bilan = getBilanMensuel(mois);
-        if (!bilan.isEmpty()) {
-            System.out.println(bilan);
-        }
-    }
 
 }
