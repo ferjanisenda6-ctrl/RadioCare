@@ -162,11 +162,13 @@ public class FactureController {
     }
 
     public String getBilanMensuel(YearMonth mois) {
-        if (mois == null) {
-            System.out.println("Erreur : le mois est obligatoire.");
-            return "";
+        try{
+            return comptabiliteService.bilanMensuel(mois);
+
+        }catch (ValidationException e){
+            return e.getMessage();
         }
-        return comptabiliteService.bilanMensuel(mois);
+        
     }
 
     public void afficherBilanMensuel(YearMonth mois) {
