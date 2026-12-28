@@ -6,6 +6,8 @@ import Entity.SalleRadiologie;
 import Service.EquipementService;
 import Service.SalleService;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 import Service.ExceptionsServices.*;
@@ -135,8 +137,17 @@ public class MaterielController {
     public List<SalleRadiologie> listerSalles(){
         return salleService.lister();
     }
+    public boolean verifierDisponibiliteSalle(String id, LocalDate date, LocalTime debut, int dureeMinutes) {
+        try {
+            return salleService.estDisponible(id, date, debut, dureeMinutes);
+        } catch (EntiteIntrouvableException e) {
+            return false;
+        }
+   }
 
-
+    public boolean verifierConformiteSalle(SalleRadiologie salle) {
+        return salleService.estConforme(salle);
+    }
 
 
 }
