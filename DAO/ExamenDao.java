@@ -29,7 +29,7 @@ public class ExamenDao implements GenericDao<Examen> {
     }
 
     // Methode pour initialiser le fichier JSON
-    private void initialiserFichier(){
+    public void initialiserFichier(){
         try{
             if(fichier.getParent()!= null){
                 Files.createDirectories(fichier.getParent());
@@ -40,7 +40,7 @@ public class ExamenDao implements GenericDao<Examen> {
     }
 
     // Methode pour lire le fichier JSON et retourner une liste d'examens
-    private List<Examen> lireFichier(){
+    public List<Examen> lireFichier(){
         try (Reader reader = Files.newBufferedReader(fichier, StandardCharsets.UTF_8)){
             Examen[] tableau = gson.fromJson(reader, Examen[].class);
             if (tableau == null){
@@ -56,7 +56,7 @@ public class ExamenDao implements GenericDao<Examen> {
     }
 
     // Methode pour ecrire une liste d'examens dans le fichier JSON
-    private void ecrireFichier(List<Examen> examens){
+    public void ecrireFichier(List<Examen> examens){
         try{
             Files.newBufferedWriter(fichier, StandardCharsets.UTF_8);
         }catch (IOException e){

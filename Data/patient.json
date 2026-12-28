@@ -10,5 +10,17 @@
     "SoldeCompte": 500.0,
     "contreIndication": "aucune",
     "historiqueExamensIDs": []
+  },
+  {
+    "CIN_Matricule": "12345678",
+    "nom": "eya",
+    "prenom": "fatnassi",
+    "dateNaissance": "2006-12-23",
+    "telephone": "99184834",
+    "Email": "feya@gmail.com",
+    "NumAssurance": 12,
+    "SoldeCompte": 1000.0,
+    "contreIndication": "aucune",
+    "historiqueExamensIDs": []
   }
 ]
