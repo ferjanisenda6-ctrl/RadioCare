@@ -17,6 +17,7 @@ import View.SalleView.MenuSalleUI;
 import View.RendezVousView.MenuPlanningUI;
 import View.FacturationView.MenuFacturationUI;
 import View.ComptabiliteView.MenuComptabiliteUI;
+import View.FacturationView.MenuPaiementUI;
 
 import java.util.Scanner;
 
@@ -73,7 +74,7 @@ public class MenuPrincipal {
 
             switch (choix) {
                 case 1:
-                    new MenuPatientUI(patientController).start();
+                    new MenuPatientUI(patientController, clavier).start();
                     break;
                 case 2:
                     new MenuMedecinUI(personneController, clavier).start();
@@ -82,7 +83,7 @@ public class MenuPrincipal {
                     new MenuManipulateurUI(personneController, clavier).start();
                     break;
                 case 4:
-                    new MenuExamenUI(examenController).start();
+                    new MenuExamenUI(examenController, clavier).start();
                     break;
                 case 5:
                     new MenuEquipementUI(materielController, clavier).start();
@@ -97,7 +98,7 @@ public class MenuPrincipal {
                     new MenuFacturationUI(facturationController, clavier).start();
                     break;
                 case 9:
-                    new MenuFacturationUI(facturationController, clavier).start();
+                    new MenuPaiementUI(facturationController, clavier).start();
                     break;
                 case 10:
                     new MenuCompteRenduUI(facturationController, clavier).start();

@@ -12,6 +12,10 @@ public class MenuPatientUI {
         this.controller = controller;
         this.clavier = new Scanner(System.in);
     }
+    public MenuPatientUI(PatientController controller, Scanner clavier) {
+        this.controller = controller;
+        this.clavier = clavier;
+    }
 
     public void start(){
         int choix=-1;
@@ -30,35 +34,33 @@ public class MenuPatientUI {
 
             // On lit le choix (on convertit le texte tape en chiffre)
             String texteSaisi = clavier.nextLine();
-            choix = Integer.parseInt(texteSaisi);
+            try {
+                choix = Integer.parseInt(texteSaisi);
+            } catch (NumberFormatException e) {
+                choix = -1;
+            }
 
             if(choix==1){
                 AjouterPatientUI ui=new AjouterPatientUI();
                 ui.afficher(controller, clavier);
-            }
-            if(choix==2){
+            } else if(choix==2){
                 RecherchePatientUI ui=new RecherchePatientUI();
                 ui.afficher(controller, clavier);
-            }
-            if(choix==3){
+            } else if(choix==3){
                 ListerPatientUI ui=new ListerPatientUI();
                 ui.afficher(controller);
-            }
-            if(choix==4){
+            } else if(choix==4){
                 FichePatientUI ui=new FichePatientUI();
                 ui.afficher(controller, clavier);
-            }
-            if(choix==5){
+            } else if(choix==5){
                 SupprimerPatientUI ui=new SupprimerPatientUI();
                 ui.afficher(controller, clavier);
-            }
-            if(choix==6){
+            } else if(choix==6){
                 ModifierPatientUI ui=new ModifierPatientUI();
                 ui.afficher(controller, clavier);
-            }
-            if(choix==0){
+            } else if(choix==0){
                 System.out.println("***quitter***");
-            }else{
+            } else{
                 System.out.println("choix invalide ,reessayez encore .");
             }
 
