@@ -14,11 +14,6 @@ public class AjouterMedecinUI {
     public void afficher(PersonneController controller, Scanner clavier) {
         try {
             System.out.println("\n--- AJOUTER UN MEDECIN ---");
-            // On recupere tous les identifiants pour ne pas reprendre un numero deja utilise.
-            List<String> ids = new ArrayList<>();
-            for (MedecinRadiologue medecinExistant : controller.listerMedecins()) {
-                ids.add(medecinExistant.getID_Medecin());
-            }
 
             System.out.print("Entrez le CIN : ");
             int cin = Integer.parseInt(clavier.nextLine());
