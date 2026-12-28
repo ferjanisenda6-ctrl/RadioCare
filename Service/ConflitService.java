@@ -50,22 +50,32 @@ public class ConflitService {
             throw new EntiteIntrouvableException("la salle est introuvable");
 
         }
-        for(RendezVous rdv : rdvDao.findAll()){
-            if(rdv.getId_Salle().equals(salle.getId_Salle()) && rdv.getStatut()!=StatutRDV.ANNULE && rdv.getDate().equals(rendezVous.getDate())){
-                LocalTime finRdv=rdv.getHeureDebut().plusMinutes(rdv.getDureeMinutes());
-                boolean chevauchement =debut.isBefore(finRdv) && fin.isAfter(rdv.getHeureDebut());
-                if(chevauchement){
-                    throw new ConflitException("la salle est dejà reserve de  "+ rdv.getHeureDebut()+" à "+finRdv);
-                }
-            }
-        }
-        if(salle.getIDEquipementAttribue()==null){
+        String idEquipement=salle.getIDEquipementAttribue();
+        if(idEquipement==null){
             throw new EntiteIntrouvableException("l'equipement est introuvable!");
         }
         EquipementImagerie equipementImagerie=equipementDao.findById(salle.getIDEquipementAttribue());
         if(equipementImagerie==null){
             throw new EntiteIntrouvableException("l'equipement est introuvable!");
         }
+        for(RendezVous rdv : rdvDao.findAll()){
+            LocalTime finRdv=rdv.getHeureDebut().plusMinutes(rdv.getDureeMinutes());
+            boolean chevauchement =debut.isBefore(finRdv) && fin.isAfter(rdv.getHeureDebut());
+            if(rdv.getStatut()!=StatutRDV.ANNULE && rdv.getDate().equals(rendezVous.getDate()) && chevauchement){
+                if(rendezVous.getId_Salle().equals(rdv.getId_Salle())){
+                    throw new ConflitException("la salle est deja reservé de "+rdv.getHeureDebut()+" à"+ finRdv);
+                }
+                
+            SalleRadiologie autreSalle = salleDao.findById(rdv.getId_Salle());
+            if (autreSalle != null && idEquipement.equals(autreSalle.getIDEquipementAttribue())) {
+                throw new ConflitException(
+                        "L'equipement " + idEquipement + " est deja reserve dans la salle "
+                        + rdv.getId_Salle() + " de " + rdv.getHeureDebut() + " a " + finRdv);
+            }
+            }
+
+        }
+       
 
     }
     //Conflit 2: Chevauchement d'Agenda du Medecin/Manip:
