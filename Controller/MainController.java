@@ -3,10 +3,12 @@ import DAO.*;
 import Controller.*;
 import Service.*;
 import Entity.*;
+import java.util.Scanner;
 import View.MenuPrincipal;
 
 public class MainController {
     private MenuPrincipal menuPrincipal;
+    private final Scanner clavier;
     public MainController(){
         //1.DAO:on va creer les instances des dao
         PatientDao patientDao=new PatientDao();
@@ -42,13 +44,15 @@ public class MainController {
         ComptabiliteController comptabiliteController=new ComptabiliteController(comptabiliteService);
         FacturationController facturationController=new FacturationController(factureService, compteRenduService, paiementService);
         //4.Menu principal:
-        this.menuPrincipal=new MenuPrincipal(patientController,personneController,materielController,planningController,examenController,comptabiliteController,facturationController);
+        this.clavier=new Scanner(System.in);
+        this.menuPrincipal=new MenuPrincipal(patientController,personneController,planningController,examenController,facturationController,materielController,comptabiliteController,clavier);
         
         
 
     }
     public void lancer(){
-        menuPrincipal.afficherMenu();
+        menuPrincipal.start();
+        clavier.close();//fermé une seule fois a la sortie de l'app
     }
 
 
