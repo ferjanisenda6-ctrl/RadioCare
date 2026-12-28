@@ -61,9 +61,11 @@ public class FactureDao implements GenericDao<FactureMedicale> {
         }
     }
     //LES METHODES CRUD:
+    @Override 
     public List<FactureMedicale> findAll(){
         return lireFichier();
     }
+    @Override 
     public FactureMedicale findById(String numFacture){
         if(numFacture==null)
             return null;
@@ -73,6 +75,7 @@ public class FactureDao implements GenericDao<FactureMedicale> {
         }
         return null;
     }
+ 
     public FactureMedicale findByIdRdv(String idRdv){
         if(idRdv==null)
             return null;
@@ -82,6 +85,7 @@ public class FactureDao implements GenericDao<FactureMedicale> {
         }
         return null;
     }
+    
     public List<FactureMedicale> findByIdPatient(String idPatient){
         if(idPatient==null)
             return new ArrayList<>();
@@ -94,9 +98,11 @@ public class FactureDao implements GenericDao<FactureMedicale> {
     }
     
     //********** */ */
+    @Override 
     public boolean existsById(String id){
         return findById(id)!=null;
     }
+    @Override 
     public void save(FactureMedicale facture){
         List<FactureMedicale> factures=lireFichier();
         for(FactureMedicale Facture :factures){
@@ -107,6 +113,7 @@ public class FactureDao implements GenericDao<FactureMedicale> {
         factures.add(facture);
         ecrireFichier(factures);
     }
+    @Override 
     public void update(FactureMedicale facture){
         List<FactureMedicale> factures=lireFichier();
         for(int i=0;i<factures.size();i++){
@@ -118,7 +125,9 @@ public class FactureDao implements GenericDao<FactureMedicale> {
         }
         throw new IllegalArgumentException("¨facture introuvable: "+facture.getNumFacture());
 
+
     }
+    @Override 
     public boolean delete(String id){
         List<FactureMedicale> factureMedicales=lireFichier();
         boolean supprime =false;

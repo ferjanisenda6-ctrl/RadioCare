@@ -60,9 +60,11 @@ public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
         }
     }
       //LES METHODES CRUD:
+    @Override 
     public List<CompteRenduMedical>findAll(){
         return lireFichier();
     }
+    @Override 
     public CompteRenduMedical findById(String id){
         if(id==null)
             return null;
@@ -94,6 +96,7 @@ public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
     }
     
     /* */
+    @Override 
     public boolean existsById(String id){
         return findById(id)!=null;
     }
@@ -107,7 +110,8 @@ public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
     }
     comptesRendu.add(compteRendu);
     ecrireFichier(comptesRendu);
-}
+} 
+   @Override 
     public void update(CompteRenduMedical cpteRendu){
         List<CompteRenduMedical> compteRenduMedicals=lireFichier();
         for(int i=0;i<compteRenduMedicals.size();i++){
@@ -120,6 +124,7 @@ public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
         throw new IllegalArgumentException("CompteRendu introuvable: "+cpteRendu.getID_CompteRenduMedical());
 
     }
+    @Override 
     public boolean delete(String id){
         List<CompteRenduMedical> compteRenduMedicals=lireFichier();
         boolean supprime =false;
@@ -134,8 +139,7 @@ public class CompteRenduDao implements GenericDao<CompteRenduMedical> {
             ecrireFichier(compteRenduMedicals);
         }
         return supprime;
-    }
-
+    } 
     public long count(){
         return lireFichier().size();
     }

@@ -59,10 +59,12 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
     }
 
      //LES METHODES CRUD:
+     @Override
     public List<EquipementImagerie>findAll(){
         return lireFichier();
     }
-    //les methodes findById
+    //les méthodes findById
+    @Override 
     public EquipementImagerie findById(String id){
         if(id==null)
             return null;
@@ -72,7 +74,7 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
         }
         return null;
     }
-
+    
     public List<EquipementImagerie> findByMarque(String marque){
         if(marque==null)
             return null;
@@ -94,20 +96,23 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
         }
         return result;  
     }
-     //********************* */
+     //******* */
+     @Override 
     public boolean existsById(String id){
         return findById(id)!=null;
     }
+    @Override 
     public void save(EquipementImagerie equipement){
         List<EquipementImagerie> equipements=lireFichier();
         for(EquipementImagerie E:equipements){
             if(E.getID_Equipement().equals(equipement.getID_Equipement())){
-                throw new IllegalArgumentException("l'equipement ayant l'id  "+equipement.getID_Equipement()+" existe dejà");
+                throw new IllegalArgumentException("l'equipement ayant l'id  "+equipement.getID_Equipement()+" existe déjà");
             }
         }
         equipements.add(equipement);
         ecrireFichier(equipements);
     }
+    @Override 
     public void update(EquipementImagerie equipement){
         List<EquipementImagerie> equipements=lireFichier();
         for(int i=0;i<equipements.size();i++){
@@ -120,7 +125,7 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
         throw new IllegalArgumentException("¨Equipement introuvable: "+equipement.getID_Equipement());
     }
 
-
+    @Override 
     public boolean delete(String id){
         List<EquipementImagerie> equipementImageries=lireFichier();
         boolean supprime =false;
@@ -136,6 +141,5 @@ public class EquipementDao implements GenericDao<EquipementImagerie> {
         }
         return supprime;
     }
-
 
 }
