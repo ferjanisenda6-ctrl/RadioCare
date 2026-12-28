@@ -123,7 +123,9 @@ public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
         }
         return result;
     }
-//***********
+
+    //***********
+
     public boolean existsById(String id){
         return findById(id) != null;
     }
