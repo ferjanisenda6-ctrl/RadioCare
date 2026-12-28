@@ -28,7 +28,7 @@ public class AjouterMedecinUI {
 
             MedecinRadiologue medecin =
                     new MedecinRadiologue(null, cin, nom, prenom, specialite, tarif, disponible);
-            controller.ajouterMedecin(medecin);
+            System.out.println(controller.ajouterMedecin(medecin));
         } catch (NumberFormatException e) {
             System.out.println("Erreur : vous devez entrer des nombres valides.");
         } catch (IllegalArgumentException e) {

@@ -39,7 +39,7 @@ public class AjouterManipulateurUI {
 
             ManipulateurRadio manipulateur = new ManipulateurRadio(
                     null, cin, nom, prenom, habilitation, tarif, disponible, gardes);
-            controller.ajouterManipulateur(manipulateur);
+            System.out.println(controller.ajouterManipulateur(manipulateur));
         } catch (NumberFormatException e) {
             System.out.println("Erreur : vous devez entrer des nombres valides.");
         } catch (IllegalArgumentException e) {

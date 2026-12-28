@@ -4,7 +4,6 @@ package View.PatientView;
 import Controller.PatientController;
 import Entity.Patient;
 import java.util.Scanner;
-import java.util.InputMismatchException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -42,10 +41,11 @@ public class ModifierPatientUI{
             String contreInd = clavier.nextLine();
 
             System.out.print("Nouveau Numero d'Assurance : ");
-            int numAssurance = clavier.nextInt(); 
+            int numAssurance = Integer.parseInt(clavier.nextLine().trim());
 
             System.out.print("Nouveau Solde du compte : ");
-            double solde = clavier.nextDouble(); 
+            double solde = Double.parseDouble(
+                    clavier.nextLine().trim().replace(',', '.'));
 
 
             //la mise a jour du patient
@@ -63,13 +63,12 @@ public class ModifierPatientUI{
             updPatient.setSoldeCompte(solde);
 
             // On envoie la demande de modification au contrôleur
-            controller.modifierPatient(cinAModifier, updPatient);
+            System.out.println(controller.modifierPatient(cinAModifier, updPatient));
 
         } catch (DateTimeParseException e) {
             System.out.println("Erreur : Format de date incorrect (utilisez JJ/MM/AAAA).");
-        } catch (InputMismatchException e) {
+        } catch (NumberFormatException e) {
             System.out.println("Erreur : Vous devez taper des chiffres pour l'assurance et le solde !");
-            clavier.nextLine(); 
         } catch (Exception e) {
             System.out.println("Erreur : " + e.getMessage());
         }
