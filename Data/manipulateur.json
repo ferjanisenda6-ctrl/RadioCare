@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "ID_manip": "MAN-001",
+    "CIN": 12345678,
+    "nom": "Test",
+    "prenom": "User",
+    "habilitations": [
+      "IRM"
+    ],
+    "TarifHoraire": 250.0,
+    "StatutDispo": true,
+    "nbGardesMois": 2
+  }
+]

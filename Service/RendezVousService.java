@@ -67,15 +67,15 @@ public class RendezVousService implements CRUDService<RendezVous> {
     }
 
     @Override
-    public void ajouter(RendezVous rdv)
-            throws ValidationException, EntiteIntrouvableException, ConflitException {
+    public void ajouter(RendezVous rdv) throws ValidationException, EntiteIntrouvableException, ConflitException {
         planifier(rdv);
     }
 
     @Override
-    public RendezVous rechercher(String id)
-            throws EntiteIntrouvableException {
-        return chercher(id);
+    public RendezVous rechercher(String id)throws EntiteIntrouvableException {
+        RendezVous rdv = rdvDao.findById(id);
+        if (rdv == null) throw new EntiteIntrouvableException("Le rendez-vous est introuvable : " + id);
+        return rdv;
     }
 
     @Override
@@ -86,7 +86,7 @@ public class RendezVousService implements CRUDService<RendezVous> {
     @Override
     public void supprimer(String id)
             throws EntiteIntrouvableException, ValidationException {
-        RendezVous rdv = chercher(id);
+        RendezVous rdv = rechercher(id);
         if (rdv.getStatut() != StatutRDV.PLANIFIEE
                 && rdv.getStatut() != StatutRDV.ANNULE) {
             throw new ValidationException(
@@ -113,7 +113,7 @@ public class RendezVousService implements CRUDService<RendezVous> {
     
 
     public void annuler(String id) throws EntiteIntrouvableException, ValidationException {
-        RendezVous rdv = chercher(id);
+        RendezVous rdv = rechercher(id);
         if (rdv.getStatut() != StatutRDV.PLANIFIEE) {
             throw new ValidationException("Seul un rendez-vous planifie peut être annule.");
         }
@@ -122,7 +122,7 @@ public class RendezVousService implements CRUDService<RendezVous> {
     }
 
     public void demarrer(String id) throws EntiteIntrouvableException, ValidationException {
-        RendezVous rdv = chercher(id);
+        RendezVous rdv = rechercher(id);
         if (rdv.getStatut() != StatutRDV.PLANIFIEE) {
             throw new ValidationException("Seul un rendez-vous planifie peut demarrer.");
         }
@@ -131,7 +131,7 @@ public class RendezVousService implements CRUDService<RendezVous> {
     }
 
     public void terminer(String id) throws EntiteIntrouvableException, ValidationException, ConflitException {
-        RendezVous rdv = chercher(id);
+        RendezVous rdv = rechercher(id);
         if (rdv.getStatut() != StatutRDV.EN_COURS) {
             throw new ValidationException("Seul un rendez-vous en cours peut être termine.");
         }
@@ -154,11 +154,6 @@ public class RendezVousService implements CRUDService<RendezVous> {
         factureService.creerFacture(id);
     }
 
-    public RendezVous chercher(String id) throws EntiteIntrouvableException {
-        RendezVous rdv = rdvDao.findById(id);
-        if (rdv == null) throw new EntiteIntrouvableException("Le rendez-vous est introuvable : " + id);
-        return rdv;
-    }
 
     public List<RendezVous> getPlanningHebdo(LocalDate lundi) {
         LocalDate dimanche = lundi.plusDays(6);
