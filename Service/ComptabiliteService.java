@@ -4,7 +4,6 @@ import DAO.FactureDao;
 import DAO.PaiementDao;
 import Entity.FactureMedicale;
 import Entity.Paiement;
-
 import Service.ExceptionsServices.ValidationException;
 
 import java.time.YearMonth;
@@ -16,21 +15,20 @@ public class ComptabiliteService {
     private final RemunerationService remunerationService;
     
 
-    public ComptabiliteService(FactureDao factureDao, PaiementDao paiementDao,
-            RemunerationService remunerationService) {
+    public ComptabiliteService(FactureDao factureDao, PaiementDao paiementDao,RemunerationService remunerationService) {
         this.factureDao = factureDao;
         this.paiementDao = paiementDao;
         this.remunerationService = remunerationService;
-        
     }
 
     public String bilanMensuel(YearMonth mois) throws ValidationException{
+        if(mois==null){
+            throw new ValidationException("le mois ne peut pas etre null!");
+        }
         double recettesPatients = 0;
         double recettesAssurances = 0;
         double tvaCollectee = 0;
 
-        if(mois==null)
-            throw new ValidationException("le mois ne peut pas etre nul");
         for (Paiement paiement : paiementDao.findAll()) {
             if (paiement.getDatePaiement() != null
                     && YearMonth.from(paiement.getDatePaiement()).equals(mois)) {
@@ -54,7 +52,7 @@ public class ComptabiliteService {
                 + " | Recettes assurances : " + recettesAssurances
                 + " | Honoraires : " + honoraires
                 + " | Salaires : " + salaires
-                + " | TVA collectee : " + tvaCollectee
-                + " | Resultat : " + resultat;
+                + " | TVA collectée : " + tvaCollectee
+                + " | Résultat : " + resultat;
     }
 }

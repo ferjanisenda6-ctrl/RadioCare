@@ -268,8 +268,7 @@ public class FacturationController {
         }
     }
 
-    public String modifierCompteRendu(String id,
-            CompteRenduMedical compteRendu) {
+    public String modifierCompteRendu(String id,CompteRenduMedical compteRendu) {
         try {
             compteRenduService.modifier(id, compteRendu);
             return "Le compte rendu a ete modifie";
