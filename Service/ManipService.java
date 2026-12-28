@@ -6,8 +6,8 @@ import Entity.ManipulateurRadio;
 import Entity.RendezVous;
 import Entity.enums.StatutRDV;
 import Service.ExceptionsServices.*;
-import Service.ExceptionsServices.ConflitException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
+import util.IdGenerator;
 
 import java.util.List;
 
@@ -23,6 +23,13 @@ public class ManipService implements CRUDService<ManipulateurRadio> {
     //crud
     @Override
     public void ajouter(ManipulateurRadio manipulateurRadio) throws ValidationException, ConflitException {
+        
+        String id = IdGenerator.genererIdString(
+            "MAN",
+            manipulateurDao.findAll(), 
+            ManipulateurRadio::getID_manip);
+        manipulateurRadio.setID_manip(id);
+
         validerManipRadio(manipulateurRadio);
         if(manipulateurDao.existsById(manipulateurRadio.getID_manip())){
             throw new ConflitException("le manipulateurRadio exsiste deja! ");
