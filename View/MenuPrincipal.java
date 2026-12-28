@@ -9,6 +9,14 @@ import Controller.PersonneController;
 import Controller.PlanningController;
 import View.ExamenView.MenuExamenUI;
 import View.CompteRenduView.MenuCompteRenduUI;
+import View.PatientView.MenuPatientUI;
+import View.MedecinView.MenuMedecinUI;
+import View.ManipulateurView.MenuManipulateurUI;
+import View.EquipementView.MenuEquipementUI;
+import View.SalleView.MenuSalleUI;
+import View.RendezVousView.MenuPlanningUI;
+import View.FacturationView.MenuFacturationUI;
+import View.ComptabiliteView.MenuComptabiliteUI;
 
 import java.util.Scanner;
 
@@ -43,8 +51,17 @@ public class MenuPrincipal {
 
         do {
             System.out.println("\n===== RADIOCARE =====");
-            System.out.println("1. Gestion des examens");
-            System.out.println("2. Gestion des comptes rendus");
+            System.out.println("1. Gestion des patients");
+            System.out.println("2. Gestion des medecins");
+            System.out.println("3. Gestion des manipulateurs");
+            System.out.println("4. Gestion des examens");
+            System.out.println("5. Gestion des equipements");
+            System.out.println("6. Gestion des salles");
+            System.out.println("7. Gestion des rendez-vous");
+            System.out.println("8. Gestion des factures");
+            System.out.println("9. Gestion des paiements");
+            System.out.println("10. Gestion des comptes rendus");
+            System.out.println("11. Comptabilite");
             System.out.println("0. Quitter");
             System.out.print("Choix : ");
 
@@ -56,10 +73,37 @@ public class MenuPrincipal {
 
             switch (choix) {
                 case 1:
-                    new MenuExamenUI(examenController).start();
+                    new MenuPatientUI(patientController).start();
                     break;
                 case 2:
+                    new MenuMedecinUI(personneController, clavier).start();
+                    break;
+                case 3:
+                    new MenuManipulateurUI(personneController, clavier).start();
+                    break;
+                case 4:
+                    new MenuExamenUI(examenController).start();
+                    break;
+                case 5:
+                    new MenuEquipementUI(materielController, clavier).start();
+                    break;
+                case 6:
+                    new MenuSalleUI(materielController, clavier).start();
+                    break;
+                case 7:
+                    new MenuPlanningUI(planningController, clavier).start();
+                    break;
+                case 8:
+                    new MenuFacturationUI(facturationController, clavier).start();
+                    break;
+                case 9:
+                    new MenuFacturationUI(facturationController, clavier).start();
+                    break;
+                case 10:
                     new MenuCompteRenduUI(facturationController, clavier).start();
+                    break;
+                case 11:
+                    new MenuComptabiliteUI(comptabiliteController, clavier).start();
                     break;
                 case 0:
                     System.out.println("Au revoir.");
