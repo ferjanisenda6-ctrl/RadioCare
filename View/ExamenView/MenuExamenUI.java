@@ -12,6 +12,10 @@ public class MenuExamenUI {
         this.controller = controller;
         this.clavier = new Scanner(System.in);
     }
+    public MenuExamenUI(ExamenController controller, Scanner clavier) {
+        this.controller = controller;
+        this.clavier = clavier;
+    }
 
     public void start() {
         int choix = -1;
