@@ -8,6 +8,7 @@ import Controller.PatientController;
 import Controller.PersonneController;
 import Controller.PlanningController;
 import View.ExamenView.MenuExamenUI;
+import View.CompteRenduView.MenuCompteRenduUI;
 
 import java.util.Scanner;
 
@@ -43,6 +44,7 @@ public class MenuPrincipal {
         do {
             System.out.println("\n===== RADIOCARE =====");
             System.out.println("1. Gestion des examens");
+            System.out.println("2. Gestion des comptes rendus");
             System.out.println("0. Quitter");
             System.out.print("Choix : ");
 
@@ -55,6 +57,9 @@ public class MenuPrincipal {
             switch (choix) {
                 case 1:
                     new MenuExamenUI(examenController).start();
+                    break;
+                case 2:
+                    new MenuCompteRenduUI(facturationController, clavier).start();
                     break;
                 case 0:
                     System.out.println("Au revoir.");

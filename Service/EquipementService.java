@@ -39,8 +39,6 @@ public class EquipementService {
     }
 
 
-
-
     public void ajouter(EquipementImagerie E) throws ValidationException {
         //generation de l'id 
         String id = IdGenerator.genererIdString(
@@ -57,8 +55,6 @@ public class EquipementService {
 
         }
         equipementDao.save(E);
-
-     
     }
 
     public void modifier(String id, EquipementImagerie E) throws EntiteIntrouvableException,ValidationException,ConflitException{
@@ -76,7 +72,6 @@ public class EquipementService {
             if(s.getIDEquipementAttribue()==id){
                 throw new ValidationException("Impossible de supprimer l'equipement car il est attribue à une salle!");
             }
-
         }
         if(!equipementDao.existsById(id)){
             throw new EntiteIntrouvableException("l'equipement n'existe pas!");
