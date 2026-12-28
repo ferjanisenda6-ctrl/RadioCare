@@ -109,7 +109,7 @@ public class PlanningController {
 
     public RendezVous rechercherRendezVous(String id) {
         try {
-            return rendezVousService.chercher(id);
+            return rendezVousService.rechercher(id);
         } catch (EntiteIntrouvableException e) {
             System.out.println("Rendez-vous introuvable : " + e.getMessage());
             return null;
