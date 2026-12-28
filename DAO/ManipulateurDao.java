@@ -100,7 +100,7 @@ public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
         return null;
     }
 
-    public List<ManipulateurRadio> findByHabilitations(Habilitations habilitations){
+    public List<ManipulateurRadio> findByHabilitations(List<Habilitations> habilitations){
         if (habilitations== null){
             return null;
         }

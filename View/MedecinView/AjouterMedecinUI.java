@@ -7,8 +7,6 @@ import Entity.MedecinRadiologue;
 import Entity.enums.Specialite;
 
 
-import java.util.ArrayList;
-import java.util.List;
 
 public class AjouterMedecinUI {
     public void afficher(PersonneController controller, Scanner clavier) {

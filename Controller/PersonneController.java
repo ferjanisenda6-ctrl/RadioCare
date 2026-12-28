@@ -8,7 +8,6 @@ import Entity.MedecinRadiologue;
 import Service.ManipService;
 import Service.MedecinService;
 import Service.RemunerationService;
-import Service.ExceptionsServices.ConflitException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
 
