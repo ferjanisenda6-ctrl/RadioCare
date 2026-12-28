@@ -10,7 +10,9 @@ import DAO.EquipementDao;
 import DAO.RdvDao;
 import DAO.SalleDao;
 
-import Service.ExceptionsServices.*;
+import Service.ExceptionsServices.ConflitException;
+import Service.ExceptionsServices.EntiteIntrouvableException;
+import Service.ExceptionsServices.ValidationException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -83,9 +85,7 @@ public class EquipementService {
 
     public EquipementImagerie rechercher(String id) throws EntiteIntrouvableException, ValidationException {
         EquipementImagerie E=equipementDao.findById(id);
-        if(E==null){
-            throw new EntiteIntrouvableException("l'equipement n'existe pas!");
-        }
+        
         return E;
 
     }
@@ -118,6 +118,22 @@ public class EquipementService {
 
 
     }
+
+    public void restaurerEtat(String id,double heuresCumulees,double heuresRestantes,Entity.enums.StatutEquip statut) throws EntiteIntrouvableException {
+
+        EquipementImagerie equipement =equipementDao.findById(id);
+
+        if (equipement == null) {
+            throw new EntiteIntrouvableException(
+                    "L'equipement est introuvable.");
+        }
+
+        equipement.setHeurescumulees(heuresCumulees);
+        equipement.setHeuresRestantesMaintenance(heuresRestantes);
+        equipement.setStatut(statut);
+        equipementDao.update(equipement);
+    }
+
     public List<EquipementImagerie> getAlertesMaintenance(){
         List<EquipementImagerie> equipementImageries=equipementDao.findAll();
         List<EquipementImagerie> alertes=new ArrayList<>();

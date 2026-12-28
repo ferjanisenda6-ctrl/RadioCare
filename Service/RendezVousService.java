@@ -6,8 +6,11 @@ import DAO.MedecinDao;
 import DAO.PatientDao;
 import DAO.RdvDao;
 import DAO.SalleDao;
+import Entity.EquipementImagerie;
 import Entity.Examen;
 import Entity.RendezVous;
+import Entity.SalleRadiologie;
+import Entity.enums.StatutEquip;
 import Entity.enums.StatutRDV;
 import Service.ExceptionsServices.ConflitException;
 import Service.ExceptionsServices.EntiteIntrouvableException;
@@ -55,6 +58,9 @@ public class RendezVousService implements CRUDService<RendezVous> {
             throw new ValidationException("La date du rendez-vous ne doit pas être passee.");
         }
         Examen examen = examenDao.findById(rdv.getID_Examen());
+        if(examen ==null)
+            throw new EntiteIntrouvableException("l'examen associe au rendez vous est introuvable");
+
         if (rdv.getDureeMinutes() <= 0) {
             rdv.setDureeMinutes(examen.getDureeMinutes());
         }
@@ -131,27 +137,54 @@ public class RendezVousService implements CRUDService<RendezVous> {
     }
 
     public void terminer(String id) throws EntiteIntrouvableException, ValidationException, ConflitException {
+        
         RendezVous rdv = rechercher(id);
         if (rdv.getStatut() != StatutRDV.EN_COURS) {
-            throw new ValidationException("Seul un rendez-vous en cours peut être termine.");
+            throw new ValidationException("Seul un rendez-vous en cours peut être termine");
         }
-        rdv.setStatut(StatutRDV.REALISE);
-        rdvDao.update(rdv);
 
+        StatutRDV ancienStatut =rdv.getStatut();
+        SalleRadiologie salle = salleDao.findById(rdv.getId_Salle());
+        EquipementImagerie equip=null;
+        double anciennesHeuresCumulees = 0;
+        double anciennesHeuresRestantes = 0;
+        StatutEquip ancienStatutEquipement=null;
+
+
+        if (salle == null || salle.getIDEquipementAttribue() == null)
+            throw new EntiteIntrouvableException();
         
-        String idSalle = rdv.getId_Salle();
-        Entity.SalleRadiologie salle = salleDao.findById(idSalle);
+        
         if (salle != null && salle.getIDEquipementAttribue() != null) {
-            try {
-                equipementService.decompterHeures(
-                        salle.getIDEquipementAttribue(),
-                        rdv.getDureeMinutes());
-            } catch (Exception e) {
-                throw new ValidationException(
-                        "Erreur lors du decompte des heures : " + e.getMessage());
-            }
+            equip = equipementService.rechercher(salle.getIDEquipementAttribue());
+            anciennesHeuresCumulees =equip.getHeurescumulees();
+            anciennesHeuresRestantes =equip.getHeuresRestantesMaintenance();
+            ancienStatutEquipement =equip.getStatut();
+
+            
         }
-        factureService.creerFacture(id);
+        try {
+
+            rdv.setStatut(StatutRDV.REALISE);
+            rdvDao.update(rdv);
+            if(equip != null){
+                equipementService.decompterHeures(salle.getIDEquipementAttribue(),rdv.getDureeMinutes());
+            }
+            factureService.creerFacture(id);
+        } catch (ValidationException| EntiteIntrouvableException| ConflitException e) {
+            rdv.setStatut(ancienStatut);
+            rdvDao.update(rdv);
+
+            if(equip!=null){
+                equipementService.restaurerEtat(equip.getID_Equipement(),
+                    anciennesHeuresCumulees,
+                    anciennesHeuresRestantes,
+                    ancienStatutEquipement);
+            }
+            throw e;
+
+        }
+        
     }
 
 
@@ -170,10 +203,12 @@ public class RendezVousService implements CRUDService<RendezVous> {
     private void validerIds(RendezVous rdv) throws ValidationException, EntiteIntrouvableException {
         if (rdv == null) throw new ValidationException("Le rendez-vous est obligatoire.");
         if (rdv.getHeureDebut() == null) throw new ValidationException("L'heure du rendez-vous est obligatoire.");
+        if(rdv.getID_Examen() == null || !examenDao.existsById(rdv.getID_Examen())) throw new EntiteIntrouvableException("examen introuvable");
         if (!patientDao.existsById(rdv.getId_Patient())) throw new EntiteIntrouvableException("Patient introuvable.");
         if (!medecinDao.existsById(rdv.getID_Medecin())) throw new EntiteIntrouvableException("Medecin introuvable.");
         if (!manipulateurDao.existsById(rdv.getID_manip())) throw new EntiteIntrouvableException("Manipulateur introuvable.");
         if (!salleDao.existsById(rdv.getId_Salle())) throw new EntiteIntrouvableException("Salle introuvable.");
         if (!examenDao.existsById(rdv.getID_Examen())) throw new EntiteIntrouvableException("Examen introuvable.");
+        
     }
 }
