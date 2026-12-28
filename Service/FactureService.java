@@ -266,4 +266,3 @@ public class FactureService implements CRUDService<FactureMedicale>{
     
     
 }
-

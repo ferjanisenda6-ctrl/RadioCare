@@ -14,14 +14,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 
 
-public class PatientDao implements GenericDao<Patient> {
+public class PatientDao {
     private final Path fichier=Paths.get("Data/patient.json");//le chemin du fichier json
     private final Gson gson=GsonUtil.creerGson(); //on va creer un json personalisee
     
@@ -41,7 +40,7 @@ public class PatientDao implements GenericDao<Patient> {
             throw new RuntimeException("erreur lors de l'initialisation de "+fichier,e) ;
         }
     }
-    private List<Patient> lireFichier(){
+    public  List<Patient> lireFichier(){
         try(Reader reader=Files.newBufferedReader(fichier,StandardCharsets.UTF_8)){
             //GSON lit le fichier json sous forme de tableau
             Patient[] tableau=gson.fromJson(reader,Patient[].class);
@@ -58,7 +57,7 @@ public class PatientDao implements GenericDao<Patient> {
         }
 
         }
-    private void ecrireFichier(List<Patient> patients){
+    public void ecrireFichier(List<Patient> patients){
         Path tempFile=Paths.get(fichier.toString()+".tmp"); // cree un autre fichier temporaire dans le mm endroit mais avec une autre extension .tmp
         try{
             try(Writer writer =Files.newBufferedWriter(tempFile, StandardCharsets.UTF_8)){
@@ -71,13 +70,10 @@ public class PatientDao implements GenericDao<Patient> {
  
     }
     //LES METHODES CRUD:
-    @Override
+    
     public List<Patient>findAll(){
         return lireFichier();
     }
-
-    //methodes pour trouver un patient
-    @Override
     public Patient findById(String cin){
         if(cin==null)
             return null;
@@ -86,61 +82,21 @@ public class PatientDao implements GenericDao<Patient> {
                 return p;
         }
         return null;
-    }
 
-    public Patient findBytelephone(String telephone){
-        if(telephone==null)
-            return null;
-        for(Patient p:lireFichier()){
-            if(telephone.equals(p.getTelephone()))
-                return p;
-        }
-        return null;
     }
-    public Patient findByEmail(String email){
-        if(email==null)
-            return null;
-        for(Patient p:lireFichier()){
-            if(email.equals(p.getEmail()))
-                return p;
-        }
-        return null;
-    }
-    public Patient findByNumAssurance(int numAssurance){
-        for(Patient p:lireFichier()){
-            if(numAssurance==p.getNumAssurance())
-                return p;
-        }
-        return null;
-    }
-
-    public Patient findByContreIndication(String contreIndication){
-        if(contreIndication==null)
-            return null;
-        for(Patient p:lireFichier()){
-            if(contreIndication.equals(p.getContreIndication()))
-                return p;
-        }
-        return null;
-    }
-
-    //***************** */
-    @Override
     public boolean existsById(String cin){
         return findById(cin)!=null;
     }
-    @Override
     public void save(Patient patient){
         List<Patient> patients=lireFichier();
         for(Patient p: patients){
             if(p.getCIN_Matricule().equals(patient.getCIN_Matricule())){
-                throw new IllegalArgumentException("un patient avec le CIN "+patient.getCIN_Matricule()+" existe dejà");
+                throw new IllegalArgumentException("un patient avec le CIN "+patient.getCIN_Matricule()+" existe déjà");
             }
         }
         patients.add(patient);//si le patient n'existe pas on l'ajoute dans patients
         ecrireFichier(patients);//on reecrit le fichier patients
     }
-    @Override
     public void update(Patient patient){
         List<Patient> patients=lireFichier();
         for(int i=0;i<patients.size();i++){
@@ -153,24 +109,17 @@ public class PatientDao implements GenericDao<Patient> {
         throw new IllegalArgumentException("¨Patient introuvable pour mise a jour : "+patient.getCIN_Matricule());
 
     }
-    @Override
-    public boolean delete(String id){
+    public boolean delete(String cin){
         List<Patient> patients=lireFichier();
-        boolean supprime =false;
-        for(int i=0;i<patients.size();i++){
-            if(patients.get(i).getCIN_Matricule().equals(id)){
-                patients.remove(i);
-                supprime=true;
-                break;
-            }
-        }
-        if(supprime){
+        boolean supprime =patients.removeIf(p->p.getCIN_Matricule().equals(cin));
+        if(supprime)
             ecrireFichier(patients);
-        }
         return supprime;
+
+
     }
 
-    // Methode pour compter le nombre de patients dans le fichier JSON
+    // Méthode pour compter le nombre de patients dans le fichier JSON
     public long count(){
         return lireFichier().size();
     }

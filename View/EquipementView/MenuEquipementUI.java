@@ -42,7 +42,7 @@ public class MenuEquipementUI {
                     new SupprimerEquipementUI().afficher(controller, clavier);
                     break;
                 case 4:
-                    new RechercherEquipementUI().afficher(controller, clavier);
+                    new RechercherEquipementUI().afficher(controller,clavier);
                     break;
                 case 5:
                     new ListerEquipementsUI().afficher(controller);

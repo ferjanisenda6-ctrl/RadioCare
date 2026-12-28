@@ -26,11 +26,10 @@ public class CompteRenduService implements CRUDService<CompteRenduMedical> {
     }
 
     @Override
-    public void ajouter(CompteRenduMedical compteRendu)
-            throws EntiteIntrouvableException, ValidationException {
-        if (compteRendu == null) {
-            throw new ValidationException("Le compte rendu medical est obligatoire");
-        }
+    public void ajouter(CompteRenduMedical compteRendu)throws EntiteIntrouvableException, ValidationException {
+        //generation de l'id:
+        String id=IdGenerator.genererIdString("CRD",compteRenduDao.findAll(),CompteRenduMedical::getID_CompteRenduMedical);
+        compteRendu.setID_CompteRenduMedical(id);
         validerCompteRendu(compteRendu);
         if (compteRenduDao.findByIdRdv(compteRendu.getID_RDV()) != null) {
             throw new ValidationException(
