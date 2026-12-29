@@ -2,11 +2,14 @@ package Service;
 
 import Entity.Constantes;
 import Entity.EquipementImagerie;
+import Entity.JustificatifEquipement;
 import Entity.RendezVous;
 import Entity.SalleRadiologie;
 import Entity.enums.StatutEquip;
 import Entity.enums.StatutRDV;
+import Entity.enums.TypeJustificatif;
 import DAO.EquipementDao;
+import DAO.JustificatifEquipementDao;
 import DAO.RdvDao;
 import DAO.SalleDao;
 
@@ -24,10 +27,12 @@ public class EquipementService {
     private final EquipementDao equipementDao;
     private final RdvDao rdvDao;
     private final SalleDao salleDao;
-    public EquipementService(EquipementDao equipementDao, RdvDao rdvDao, SalleDao salleDao) {
+    private final JustificatifEquipementDao justificatifEquipementDao;
+    public EquipementService(EquipementDao equipementDao, RdvDao rdvDao, SalleDao salleDao,JustificatifEquipementDao justificatifEquipementDao) {
         this.equipementDao = equipementDao;
         this.rdvDao = rdvDao;
         this.salleDao = salleDao;
+        this.justificatifEquipementDao=justificatifEquipementDao;
     }
 
     private void validerEquipement(EquipementImagerie E) throws ValidationException{
@@ -198,6 +203,36 @@ public class EquipementService {
             
         }
         return rendezVousImpactes;
+
+
+    }
+
+    public void ajouterJustificatif(JustificatifEquipement j) throws EntiteIntrouvableException,ValidationException{
+        if(equipementDao.findById(j.getID_Equipement())==null)
+            throw new EntiteIntrouvableException("l'equipement introuvable");
+        if(j.getReference()==null || j.getReference().length()==0 ||  (j.getReference().substring(0, 3)=="PJ-" || j.getReference().substring(0, 7)=="FAC-PR") )
+            throw new ValidationException("la reference doit commancer PJ-(piece justificatif) ou FAC-PR(facture piece rechange)");
+        if(j.getDescription()==null || j.getDescription().length()==0)
+            throw new  ValidationException("la description est non vide");
+        if(j.getMontant()<0)
+            throw new  ValidationException("le mantant doit etre positif");
+
+        if(j.getId()==null){
+            if (j.getTypeJustificatif()==TypeJustificatif.PIECE_JUSTIFICATIF){
+            String id = IdGenerator.genererIdString(
+                j.getReference().substring(0, 3),
+                justificatifEquipementDao.findAll(), 
+                JustificatifEquipement::getId);
+            j.setId(id);
+            }
+            if (j.getTypeJustificatif()==TypeJustificatif.FACTURE_PIECE_RECHANGFE){
+            String id = IdGenerator.genererIdString(
+                j.getReference().substring(0, 7),
+                justificatifEquipementDao.findAll(), 
+                JustificatifEquipement::getId);
+            j.setId(id);
+            }
+        }
 
 
     }
