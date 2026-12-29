@@ -237,4 +237,11 @@ public class EquipementService {
 
     }
 
+
+    public List<JustificatifEquipement> listerJustificatifsEquipement(String idEquipement){
+
+        return justificatifEquipementDao.findByEquipement(idEquipement);
+    }
+
+
 }
