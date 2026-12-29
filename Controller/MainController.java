@@ -1,6 +1,5 @@
 package Controller;
 import DAO.*;
-
 import Service.*;
 
 import java.util.Scanner;
@@ -21,6 +20,7 @@ public class MainController {
         PaiementDao paiementDao=new PaiementDao();
         EquipementDao equipementDao=new EquipementDao();
         SalleDao salleDao=new SalleDao();
+        JustificatifEquipementDao justificatifEquipementDao=new JustificatifEquipementDao();
         //2.Services:on cree les services ,en les instancies en leur passant les dao dans leur constructeur
         PatientService patientService=new PatientService(patientDao, rdvDao, factureDao, paiementDao, examenDao);
         MedecinService medecinService=new MedecinService(medecinDao, rdvDao);
@@ -28,7 +28,7 @@ public class MainController {
         FactureService factureService=new FactureService(factureDao, rdvDao, examenDao, patientDao);
         Examenservice examenservice=new Examenservice(examenDao,rdvDao);
         ConflitService conflitService=new ConflitService(rdvDao, equipementDao, salleDao, manipulateurDao, patientDao);
-        EquipementService equipementService=new EquipementService(equipementDao, rdvDao, salleDao);
+        EquipementService equipementService=new EquipementService(equipementDao, rdvDao, salleDao,justificatifEquipementDao);
         CompteRenduService compteRenduService=new CompteRenduService(compteRenduDao, rdvDao);
         PaiementService paiementService=new PaiementService(paiementDao, factureDao, patientDao);
         SalleService salleService=new SalleService(salleDao, equipementDao, rdvDao);
