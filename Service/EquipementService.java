@@ -226,7 +226,7 @@ public class EquipementService {
                 JustificatifEquipement::getId);
             j.setId(id);
             }
-            if (j.getTypeJustificatif()==TypeJustificatif.FACTURE_PIECE_RECHANGFE){
+            if (j.getTypeJustificatif()==TypeJustificatif.FACTURE_PIECE_RECHANGE){
             String id = IdGenerator.genererIdString(
                 j.getReference().substring(0, 7),
                 justificatifEquipementDao.findAll(), 
@@ -254,7 +254,7 @@ public class EquipementService {
 
         double total = 0.0;
         for (JustificatifEquipement justificatif : justificatifEquipementDao.findAll()) {
-            if (justificatif.getTypeJustificatif()== TypeJustificatif.FACTURE_PIECE_RECHANGFE 
+            if (justificatif.getTypeJustificatif()== TypeJustificatif.FACTURE_PIECE_RECHANGE 
                     && justificatif.getDateSaisie() != null
                     && YearMonth.from(justificatif.getDateSaisie()).equals(mois)) {
                 total += justificatif.getMontant();
