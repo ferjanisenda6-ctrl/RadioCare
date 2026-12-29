@@ -211,7 +211,7 @@ public class EquipementService {
     public void ajouterJustificatif(JustificatifEquipement j) throws EntiteIntrouvableException,ValidationException{
         if(equipementDao.findById(j.getID_Equipement())==null)
             throw new EntiteIntrouvableException("l'equipement introuvable");
-        if(j.getReference()==null || j.getReference().length()==0 ||  !(j.getReference().substring(0, 3)=="PJ-" || j.getReference().substring(0, 7)=="FAC-PR") )
+        if(j.getReference()==null || j.getReference().length()==0 ||  !(j.getReference().substring(0, 3).equals("PJ-") || j.getReference().substring(0, 7).equals("FAC-PR")) )
             throw new ValidationException("la reference doit commancer PJ-(piece justificatif) ou FAC-PR(facture piece rechange)");
         if(j.getDescription()==null || j.getDescription().length()==0)
             throw new  ValidationException("la description est non vide");
