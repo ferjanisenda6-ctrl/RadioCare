@@ -18,6 +18,7 @@ import Service.ExceptionsServices.EntiteIntrouvableException;
 import Service.ExceptionsServices.ValidationException;
 
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.List;
 import util.*;
@@ -210,7 +211,7 @@ public class EquipementService {
     public void ajouterJustificatif(JustificatifEquipement j) throws EntiteIntrouvableException,ValidationException{
         if(equipementDao.findById(j.getID_Equipement())==null)
             throw new EntiteIntrouvableException("l'equipement introuvable");
-        if(j.getReference()==null || j.getReference().length()==0 ||  (j.getReference().substring(0, 3)=="PJ-" || j.getReference().substring(0, 7)=="FAC-PR") )
+        if(j.getReference()==null || j.getReference().length()==0 ||  !(j.getReference().substring(0, 3)=="PJ-" || j.getReference().substring(0, 7)=="FAC-PR") )
             throw new ValidationException("la reference doit commancer PJ-(piece justificatif) ou FAC-PR(facture piece rechange)");
         if(j.getDescription()==null || j.getDescription().length()==0)
             throw new  ValidationException("la description est non vide");
@@ -233,7 +234,10 @@ public class EquipementService {
             j.setId(id);
             }
         }
-
+        if (j.getDateSaisie() == null) {
+            j.setDateSaisie(LocalDate.now());
+        }
+        justificatifEquipementDao.save(j);
 
     }
 
@@ -243,5 +247,22 @@ public class EquipementService {
         return justificatifEquipementDao.findByEquipement(idEquipement);
     }
 
+    public double totalFacturePiecesRechargeMois(YearMonth mois) {
+        if (mois == null) {
+            throw new IllegalArgumentException("Le mois est obligatoire.");
+        }
+
+        double total = 0.0;
+        for (JustificatifEquipement justificatif : justificatifEquipementDao.findAll()) {
+            if (justificatif.getTypeJustificatif()== TypeJustificatif.FACTURE_PIECE_RECHANGFE 
+                    && justificatif.getDateSaisie() != null
+                    && YearMonth.from(justificatif.getDateSaisie()).equals(mois)) {
+                total += justificatif.getMontant();
+            }
+        }
+        
+        return total;
+
+    }
 
 }
