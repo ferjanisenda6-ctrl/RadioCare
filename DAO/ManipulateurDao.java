@@ -71,11 +71,12 @@ public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
     }
 
     //CRUD operations for ManipulateurRadio can be added here, similar to PatientDao and MedecinDao
-
+    @Override 
     public List<ManipulateurRadio> findAll() {
         return lireFichier();
     }
 // Methods to find a ManipulateurRadio 
+    @Override 
     public ManipulateurRadio findById(String id){
         if (id== null){
             return null;
@@ -125,11 +126,11 @@ public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
     }
 
     //***********
-
+    @Override 
     public boolean existsById(String id){
         return findById(id) != null;
     }
-
+    @Override 
     public void save(ManipulateurRadio manipulateur){
         List<ManipulateurRadio> listeManip = lireFichier();
         for(ManipulateurRadio m: listeManip){
@@ -140,7 +141,7 @@ public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
         listeManip.add(manipulateur);
         ecrireFichier(listeManip);
     }
-
+    @Override 
     public void update(ManipulateurRadio manipulateur){
         List<ManipulateurRadio> listeManip = lireFichier();
         for (int i = 0; i < listeManip.size(); i++){
@@ -152,6 +153,7 @@ public class ManipulateurDao implements GenericDao<ManipulateurRadio> {
         }
         throw new RuntimeException("Manipulateur avec l'ID " + manipulateur.getID_manip() + " n'existe pas.");
     }
+    @Override 
     public boolean delete(String id){
         List<ManipulateurRadio> manipulateurRadios=lireFichier();
         boolean supprime =false;

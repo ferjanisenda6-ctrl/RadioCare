@@ -68,6 +68,7 @@ public class ExamenDao implements GenericDao<Examen> {
     //LES METHODES CRUD:
 
     // Methode pour ajouter un examen à la liste et l'ecrire dans le fichier JSON
+    @Override 
     public void save(Examen examen) {
         List<Examen> examens = lireFichier();
         examens.add(examen);
@@ -75,11 +76,13 @@ public class ExamenDao implements GenericDao<Examen> {
     }
 
     // Methode pour recuperer tous les examens depuis le fichier JSON
+    @Override 
     public List<Examen> findAll() {
         return lireFichier();
     }
 
     //Methodes pour recuperer un examen 
+    @Override 
     public Examen findById(String id){
         for(Examen examen : lireFichier()){
             if(examen.getId().equals(id)){
@@ -107,11 +110,13 @@ public class ExamenDao implements GenericDao<Examen> {
     }
 
     // Methode pour verifier si un examen existe par son ID
+    @Override 
     public boolean existsById(String id){
         return findById(id) != null;
     }
 
     // Methode pour mettre à jour un examen existant dans le fichier JSON
+    @Override 
     public void update(Examen examen) {
         List<Examen> examens = lireFichier();
         for (int i = 0; i < examens.size(); i++) {
@@ -125,6 +130,7 @@ public class ExamenDao implements GenericDao<Examen> {
     }
 
     // Methode pour supprimer un examen par son ID depuis le fichier JSON
+    @Override 
     public boolean delete(String id){
         List<Examen> examens=lireFichier();
         boolean supprime =false;
