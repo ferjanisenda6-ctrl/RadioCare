@@ -1,6 +1,7 @@
 package Controller;
 
 import Entity.EquipementImagerie;
+import Entity.JustificatifEquipement;
 import Entity.SalleRadiologie;
 
 import Service.EquipementService;
@@ -92,6 +93,16 @@ public class MaterielController {
             return e.getMessage();
         }
     }
+    public String ajouterJustificatif(JustificatifEquipement j){
+        try{
+            equipementService.ajouterJustificatif(null);
+            return "justificatif ajouté avec succes!";
+        }catch(ValidationException e){
+            return e.getMessage();
+        }catch(EntiteIntrouvableException e){
+            return e.getMessage();
+        }
+    }
     //crud Salle
     public String ajouterSalle(SalleRadiologie salle){
         try{
@@ -148,6 +159,7 @@ public class MaterielController {
     public boolean verifierConformiteSalle(SalleRadiologie salle) {
         return salleService.estConforme(salle);
     }
+
 
 
 }
