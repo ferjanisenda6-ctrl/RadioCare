@@ -22,6 +22,9 @@ public class MenuEquipementUI {
             System.out.println("7. Declarer une panne");
             System.out.println("8. Voir les alertes de maintenance");
             System.out.println("9. Voir le rapport d'usure");
+            System.out.println("10. Ajouter un justificatif");
+            System.out.println("11. Lister les justificatifs d'un equipement");
+            System.out.println("12. Voir le total des factures de pieces du mois");
             System.out.println("0. Retour");
             System.out.print("Votre choix : ");
 
@@ -59,11 +62,20 @@ public class MenuEquipementUI {
                 case 9:
                     afficherRapportUsure(controller);
                     break;
+                case 10:
+                    new AjouterJustificatifUI().afficher(controller, clavier);
+                    break;
+                case 11:
+                    new ListerJustificatifsEquipementUI().afficher(controller, clavier);
+                    break;
+                case 12:
+                    new TotalFacturesPiecesRechargeMoisUI().afficher(controller, clavier);
+                    break;
                 case 0:
                     System.out.println("Retour au menu principal...");
                     break;
                 default:
-                    System.out.println("Choix invalide. Veuillez entrer un chiffre entre 0 et 9.");
+                    System.out.println("Choix invalide. Veuillez entrer un chiffre entre 0 et 12.");
                     break;
             }
         } while (choix != 0);

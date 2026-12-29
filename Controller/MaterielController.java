@@ -9,6 +9,7 @@ import Service.SalleService;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.YearMonth;
 import java.util.List;
 
 import Service.ExceptionsServices.*;
@@ -95,12 +96,25 @@ public class MaterielController {
     }
     public String ajouterJustificatif(JustificatifEquipement j){
         try{
-            equipementService.ajouterJustificatif(null);
+            equipementService.ajouterJustificatif(j);
             return "justificatif ajouté avec succes!";
         }catch(ValidationException e){
             return e.getMessage();
         }catch(EntiteIntrouvableException e){
             return e.getMessage();
+        }
+    }
+
+    public List<JustificatifEquipement> listerJustificatifsEquipement(String idE){
+        return equipementService.listerJustificatifsEquipement(idE);
+
+    }
+
+    public double totalFacturePiecesRechargeMois(YearMonth mois){
+        try{
+            return equipementService.totalFacturePiecesRechargeMois(mois);
+        }catch(Exception e){
+            return 0.0;
         }
     }
     //crud Salle
