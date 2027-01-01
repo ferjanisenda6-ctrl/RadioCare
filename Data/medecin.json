@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "ID_Medecin": "MED-001",
+    "CIN": 11448877,
+    "nom": "dhhdqbbcf",
+    "prenom": "fdjsdjsiv",
+    "specialite": "NEURORADIOLOGIE",
+    "TarifPourcentageActe": 0.11,
+    "DispoPlanning": true
+  }
+]
