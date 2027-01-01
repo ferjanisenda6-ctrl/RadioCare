@@ -109,7 +109,7 @@ public class MedecinService implements CRUDService<MedecinRadiologue>{
 
     // on doit verifier la validite des attributs du medecin et cette methode affiche les exceptions 
     private void validerMedecin(MedecinRadiologue m) throws ValidationException {
-        if (m.getCIN() <10000000 || m.getCIN()>99999999 )
+        if (m.getCIN() <1000000 || m.getCIN()>99999999 )
             throw new ValidationException("Le CIN du medecin est obligatoire et comporte 8 chiffres.");
         if( m.getNom() == null || m.getPrenom() == null  )
             throw new ValidationException("Le nom et le prenom ne peuvent pas être vides.");
